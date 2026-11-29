@@ -32,31 +32,50 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  Future<Either<Failure, Unit>> addReview({
-    required String herafiId,
-    required String userId,
-    required String userName,
-    required int rating,
-    required String comment,
-  }) async {
-    final result = await profileRepo.addReview(
-      herafiId: herafiId,
-      userId: userId,
-      userName: userName,
-      rating: rating,
-      comment: comment,
-    );
-
-    final failure = result.fold<Failure?>((failure) => failure, (_) => null);
-    if (failure != null) {
-      return Left(failure);
-    }
-
-    // بعد الإضافة نحدّث حالة التقييم عشان الزرار يتخفي
-    await checkHerafiReview(herafiId: herafiId);
-    return const Right(unit);
+  Future<void> getHerafiById({required String herafiId}) async {
+    final herafiResult = await profileRepo.getHerafiById(herafiId: herafiId);
+    herafiResult.fold((failure) => emit(ProfileError(failure: failure)), (
+      herafi,
+    ) {
+      emit(ProfileLoaded(herafi: herafi));
+    });
   }
 
+  Future<Either<Failure, Unit>> addReview({
+  required String herafiId,
+  required String userId,
+  required String userName,
+  required int rating,
+  required String comment,
+}) async {
+  final result = await profileRepo.addReview(
+    herafiId: herafiId,
+    userId: userId,
+    userName: userName,
+    rating: rating,
+    comment: comment,
+  );
+
+  final failure = result.fold<Failure?>((failure) => failure, (_) => null);
+  if (failure != null) {
+    return Left(failure);
+  }
+
+  // نجيب بيانات الحرفي المحدّثة من غير ما نطلّع state في النص
+  final herafiResult = await profileRepo.getHerafiById(herafiId: herafiId);
+  final updatedHerafi = herafiResult.fold<HerafiModel?>((_) => null, (h) => h);
+
+  // state واحد بيحمل حالة التقييم والبيانات الجديدة، فالـ selector ما يرجعش null
+  emit(
+    CheckUserReviewedLoaded(
+      herafiId: herafiId,
+      isReviwed: true,
+      herafi: updatedHerafi,
+    ),
+  );
+
+  return const Right(unit);
+}
   Future<void> updateProfileData({
     required HerafiModel herafi,
     Uint8List? selectedImage,

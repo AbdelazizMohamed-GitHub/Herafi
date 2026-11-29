@@ -30,11 +30,11 @@ class CustomCategorySearchItem extends StatelessWidget {
         child: Text(
           herfaList[index].herfaName,
           style: currentIndex == index
-              ? HerafiStyles.text16WhiteBold
+              ? HerafiStyles.text16BoldWhite
               : HerafiStyles.text16BlackBold,
         ),
       ),
     );
-    ;
+    
   }
 }

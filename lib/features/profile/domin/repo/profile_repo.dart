@@ -18,7 +18,7 @@ abstract class ProfileRepo {
 
   Future<Either<Failure, bool>> hasUserReviewed({required String herafiId});
 
-  Future<Either<Failure, void>> addReview({
+  Future<Either<Failure, bool>> addReview({
     required String herafiId,
     required String userId,
     required String userName,

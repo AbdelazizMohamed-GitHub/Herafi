@@ -20,8 +20,9 @@ class CheckUserReviewedLoading extends ProfileState {}
 class CheckUserReviewedLoaded extends ProfileState {
   final bool isReviwed;
   final String herafiId;
+  final HerafiModel? herafi;
 
-  CheckUserReviewedLoaded({required this.isReviwed,required this.herafiId});
+  CheckUserReviewedLoaded({required this.isReviwed, required this.herafiId,  this.herafi});
 }
 
 class ProfileError extends ProfileState {

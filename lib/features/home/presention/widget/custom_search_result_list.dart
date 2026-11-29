@@ -161,7 +161,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
         Expanded(
           child: ListView.separated(
             itemCount: widget.recentHerafis.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 4),
+            separatorBuilder: (_, _) => const SizedBox(height: 4),
             itemBuilder: (context, index) {
               final herafi = widget.recentHerafis[index];
 

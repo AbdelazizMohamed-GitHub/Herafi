@@ -26,7 +26,7 @@ class CustomHomeLoadingWidget extends StatelessWidget {
                 width: 250,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.black,
+                    color: Colors.white,
                     borderRadius: BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
@@ -36,7 +36,7 @@ class CustomHomeLoadingWidget extends StatelessWidget {
                 width: 180,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.black,
+                    color: Colors.white,
                     borderRadius: BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
@@ -46,7 +46,7 @@ class CustomHomeLoadingWidget extends StatelessWidget {
                 width: 50,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.black,
+                    color: Colors.white,
                     borderRadius: BorderRadius.all(Radius.circular(4)),
                   ),
                 ),

@@ -1,58 +1,44 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:herafi_app/app/funcation/funcation.dart';
 import 'package:herafi_app/app/model/herafi_model.dart';
-import 'package:herafi_app/app/router/hearfi_routes.dart';
 import 'package:herafi_app/app/theme/herafi_colors.dart';
 import 'package:herafi_app/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
-import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
 
-class CustomAnotherUserBodyWidget extends StatelessWidget {
+class CustomAnotherUserBodyWidget extends StatefulWidget {
   const CustomAnotherUserBodyWidget({super.key, required this.herafi});
-
   final HerafiModel herafi;
 
-  void _openReviewSheet(BuildContext context) {
-    final currentUser = FirebaseAuth.instance.currentUser;
+  @override
+  State<CustomAnotherUserBodyWidget> createState() =>
+      _CustomAnotherUserBodyWidgetState();
+}
 
-    if (currentUser == null) {
-      CustomSnackBarWidget.show(
-        context,
-        message: 'سجّل الدخول لإضافة تقييم',
-        type: SnackBarType.warning,
-        onTap: () => context.push(HerafiRoutes.signIn),
-        textButton: 'تسجيل الدخول',
-      );
-      return;
-    }
+class _CustomAnotherUserBodyWidgetState
+    extends State<CustomAnotherUserBodyWidget> {
+  late HerafiModel currentHerafi;
 
-    if (currentUser.uid == herafi.id) {
-      CustomSnackBarWidget.show(
-        context,
-        message: 'لا يمكنك تقييم ملفك الشخصي',
-        type: SnackBarType.warning,
-      );
-      return;
-    }
-
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => AddReviewBottomSheet(herafiId: herafi.id),
-    );
+  @override
+  void initState() {
+    super.initState();
+    currentHerafi = widget.herafi;
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<ProfileCubit, ProfileState>(
       listener: (context, state) {
-        if (state is ProfileError) {
+        if (state is CheckUserReviewedLoaded &&
+            state.herafi != null &&
+            state.herafiId == widget.herafi.id) {
+          // setState عشان الشاشة تتعمل rebuild ببيانات الحرفي الجديدة
+          setState(() => currentHerafi = state.herafi!);
+        } else if (state is ProfileError) {
           CustomSnackBarWidget.show(
             context,
             message: state.failure.message,
@@ -63,10 +49,11 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            CustomHerafiDataWidget(herafi: herafi),
+            CustomHerafiDataWidget(herafi: currentHerafi),
             BlocSelector<ProfileCubit, ProfileState, bool?>(
               selector: (state) =>
-                  state is CheckUserReviewedLoaded && state.herafiId == herafi.id
+                  state is CheckUserReviewedLoaded &&
+                      state.herafiId == widget.herafi.id
                   ? state.isReviwed
                   : null,
               builder: (context, hasReviewed) {
@@ -88,8 +75,10 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
                     child: CustomButton(
                       onPressed: null,
                       text: 'تم التقييم',
+                      iconColor: Colors.white,
                       color: HerafiColors.darkBlueColor,
-                      textStyle: HerafiStyles.text16WhiteBold,
+                      textStyle: HerafiStyles.text16BoldWhite,
+                      icon: Icons.check_circle_outline,
                     ),
                   );
                 }
@@ -101,10 +90,14 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
                     vertical: 16,
                   ),
                   child: CustomButton(
-                    onPressed: () => _openReviewSheet(context),
+                    onPressed: () => HerafiFunctions.openReviewSheet(
+                      context,
+                      currentHerafi.id,
+                    ),
                     text: 'أضف تقييم',
                     color: HerafiColors.goldColor,
                     textStyle: HerafiStyles.text20Black,
+                    icon: Icons.edit_outlined,
                   ),
                 );
               },

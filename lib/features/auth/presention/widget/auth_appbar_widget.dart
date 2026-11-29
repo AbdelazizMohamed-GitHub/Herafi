@@ -27,8 +27,8 @@ class AuthAppBarWidget extends StatelessWidget {
         title: Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: appbarTitle, style: HerafiStyles.text26boldWhite),
-              TextSpan(text: ' حرفي', style: HerafiStyles.text26boldGold),
+              TextSpan(text: appbarTitle, style: HerafiStyles.text26BoldWhite),
+              TextSpan(text: ' حرفي', style: HerafiStyles.text26BoldGold),
             ],
           ),
         ),

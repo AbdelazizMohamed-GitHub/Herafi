@@ -186,6 +186,7 @@ class _CustomEditProfileBodyWidgetState
             builder: (context, state) {
               final isLoading = state is UpdateProfileDataLoading;
               return CustomButton(
+                icon: Icons.done,
                 onPressed: isLoading
                     ? null
                     : () async {

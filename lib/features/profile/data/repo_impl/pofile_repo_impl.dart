@@ -89,7 +89,7 @@ class ProfileRepoImpl implements ProfileRepo {
   }
 
   @override
-  Future<Either<Failure, void>> addReview({
+  Future<Either<Failure, bool>> addReview({
     required String herafiId,
     required String userId,
     required String userName,
@@ -112,7 +112,7 @@ class ProfileRepoImpl implements ProfileRepo {
         rating: rating,
         comment: comment,
       );
-      return const Right(null);
+      return const Right(true);
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {

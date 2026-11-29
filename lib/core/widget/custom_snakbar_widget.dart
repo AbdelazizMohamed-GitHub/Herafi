@@ -48,7 +48,7 @@ class CustomSnackBarWidget {
               ),
               TextButton(
                 onPressed: onTap,
-                child: Text(textButton, style: HerafiStyles.text14Goldold),
+                child: Text(textButton, style: HerafiStyles.text14BoldGold),
               ),
             ],
           ),

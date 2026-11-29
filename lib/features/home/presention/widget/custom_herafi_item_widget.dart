@@ -64,7 +64,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${herafi.rating.toStringAsFixed(1)} (${herafi.reviewsCount})',
-                            style: HerafiStyles.text14BlackBold,
+                            style: HerafiStyles.text14BoldBlack,
                           ),
                         ],
                       ),
@@ -85,7 +85,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                                             herafi.longitude != null
                                       ? 'موقع على الخريطة'
                                       : 'لا يوجد عنوان',
-                                  style: HerafiStyles.text12BlackBold,
+                                  style: HerafiStyles.text12BoldBlack,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),

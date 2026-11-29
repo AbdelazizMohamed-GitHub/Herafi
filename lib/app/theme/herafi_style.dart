@@ -2,20 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:herafi_app/app/theme/herafi_colors.dart';
 
 class HerafiStyles {
-  static const TextStyle text26boldGold = TextStyle(
+  static const TextStyle text26BoldGold = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: HerafiColors.goldColor,
   );
-  static const TextStyle text26boldWhite = TextStyle(
+  static const TextStyle text26BoldWhite = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
-  static const TextStyle text26boldDarkBlue = TextStyle(
+  static const TextStyle text26BoldDarkBlue = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: HerafiColors.darkBlueColor,
+  );
+  static const TextStyle text20BoldBlack = TextStyle(
+    fontSize: 20,
+    color: Colors.black,
+    fontWeight: FontWeight.bold
+  );
+  static const TextStyle text20BoldWhite = TextStyle(
+    fontSize: 20,
+    color: Colors.white,
+    fontWeight: FontWeight.bold
+  );
+  static const TextStyle text20BoldGold = TextStyle(
+    fontSize: 20,
+    color: HerafiColors.goldColor,
+    fontWeight: FontWeight.bold
   );
   static const TextStyle text20Black = TextStyle(
     fontSize: 20,
@@ -39,37 +54,37 @@ class HerafiStyles {
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  static const TextStyle text16WhiteBold = TextStyle(
+  static const TextStyle text16BoldWhite = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
-  static const TextStyle text14Goldold = TextStyle(
+  static const TextStyle text14BoldGold = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.bold,
     color: HerafiColors.goldColor,
   );
-  static const TextStyle text14BlackBold = TextStyle(
+  static const TextStyle text14BoldBlack = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  static const TextStyle text14WhiteBold = TextStyle(
+  static const TextStyle text14BoldWhite = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
-  static const TextStyle text12Goldold = TextStyle(
+  static const TextStyle text12BoldGold = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,
     color: HerafiColors.goldColor,
   );
-  static const TextStyle text12BlackBold = TextStyle(
+  static const TextStyle text12BoldBlack = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  static const TextStyle text12WhiteBold = TextStyle(
+  static const TextStyle text12BoldWhite = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,
     color: Colors.white,

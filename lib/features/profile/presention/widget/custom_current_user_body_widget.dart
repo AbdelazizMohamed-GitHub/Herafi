@@ -17,7 +17,6 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
         if (state is GetProfileDataLoading) {
@@ -65,12 +64,15 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                                 extra: state.herafi,
                               );
                             },
+                            icon: Icons.edit,
                             text: 'تعديل الملف الشخصي',
                             color: HerafiColors.darkBlueColor,
                             textStyle: HerafiStyles.text20White,
+                            iconColor: Colors.white,
                           ),
                           const SizedBox(height: 20),
                           CustomButton(
+                            icon: Icons.logout,
                             onPressed: () async {
                               await context.read<ProfileCubit>().userLogout();
                               if (context.mounted) {
@@ -96,5 +98,4 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
       },
     );
   }
-
 }

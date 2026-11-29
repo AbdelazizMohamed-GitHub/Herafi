@@ -42,7 +42,6 @@ class SupabaseService {
 
     final removed = await supabase.storage.from(bucket).remove([path]);
     if (removed.isEmpty) {
-      print(path);
       throw StateError('Supabase did not delete an image at "$path".');
     }
   }

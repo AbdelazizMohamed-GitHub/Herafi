@@ -13,7 +13,6 @@ class CustomHerafiDataWidget extends StatelessWidget {
 
   final HerafiModel herafi;
 
-  /// الزرار بيتحكم فيه الـ BlocSelector من الشاشة الأم، والـ widget ده ما يعرفش عن الـ Cubit
   
 
   @override

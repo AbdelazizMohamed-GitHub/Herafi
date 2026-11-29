@@ -16,8 +16,8 @@ class WelcomeScreen extends StatelessWidget {
         title: Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: 'حِـ', style: HerafiStyles.text26boldWhite),
-              TextSpan(text: 'ـرفـي', style: HerafiStyles.text26boldGold),
+              TextSpan(text: 'حِـ', style: HerafiStyles.text26BoldWhite),
+              TextSpan(text: 'ـرفـي', style: HerafiStyles.text26BoldGold),
             ],
           ),
         ),
@@ -39,11 +39,11 @@ class WelcomeScreen extends StatelessWidget {
                           children: [
                             TextSpan(
                               text: 'مرحبا بك في ',
-                              style: HerafiStyles.text26boldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue,
                             ),
                             TextSpan(
                               text: 'حِــرفـي',
-                              style: HerafiStyles.text26boldGold,
+                              style: HerafiStyles.text26BoldGold,
                             ),
                           ],
                         ),
@@ -70,7 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               "أنا عـمـيـل",
-                              style: HerafiStyles.text26boldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue,
                             ),
                             trailing: Icon(
                               Icons.person_outlined,
@@ -84,12 +84,14 @@ class WelcomeScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 12),
                           CustomButton(
+                            icon: Icons.person_3_outlined,
                             onPressed: () {
                               context.push(HerafiRoutes.home);
                             },
                             text: 'اخـتـر كـعـمـيل',
                             color: HerafiColors.darkBlueColor,
-                            textStyle: HerafiStyles.text26boldWhite,
+                            iconColor: Colors.white,
+                            textStyle: HerafiStyles.text26BoldWhite,
                           ),
                           SizedBox(height: 12),
                         ],
@@ -109,7 +111,7 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               "أنا حـرفي",
-                              style: HerafiStyles.text26boldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue,
                             ),
                             trailing: Icon(
                               Icons.handyman_outlined,
@@ -123,12 +125,13 @@ class WelcomeScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 12),
                           CustomButton(
+                            icon: Icons.handyman,
                             onPressed: () {
                               context.push(HerafiRoutes.signUp);
                             },
                             text: 'اخـتـر كـحـرفي',
                             color: HerafiColors.goldColor,
-                            textStyle: HerafiStyles.text26boldDarkBlue,
+                            textStyle: HerafiStyles.text26BoldDarkBlue,
                           ),
                           SizedBox(height: 12),
                         ],

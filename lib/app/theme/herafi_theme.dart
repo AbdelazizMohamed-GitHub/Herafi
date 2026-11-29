@@ -10,7 +10,7 @@ class HerafiTheme {
       iconTheme: IconThemeData(color: Colors.white),
       backgroundColor: HerafiColors.darkBlueColor,
       centerTitle: true,
-      titleTextStyle: HerafiStyles.text26boldWhite,
+      titleTextStyle: HerafiStyles.text26BoldWhite,
     ),
   );
   // static final ThemeData darkTheme = ThemeData.dark().copyWith(

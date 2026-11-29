@@ -8,11 +8,16 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.color,
     required this.textStyle,
+    this.icon,
+    this.iconColor = Colors.black
+
   });
   final void Function()? onPressed;
   final String text;
   final Color color;
   final TextStyle textStyle;
+  final IconData? icon;
+  final Color? iconColor;
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
@@ -20,8 +25,17 @@ class CustomButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 12),
       onPressed: onPressed,
       color: color,
+      disabledColor: color,
+      disabledTextColor: textStyle.color,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Text(text, style: textStyle),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(text, style: textStyle),
+          SizedBox(width: 6),
+          Icon(icon,color:iconColor ,),
+        ],
+      ),
     );
   }
 }

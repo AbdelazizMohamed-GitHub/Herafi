@@ -70,6 +70,7 @@ class _CustomEditProfileHeaderWidgetState
                     widget.selectedImageCallback?.call(value);
                   } else {
                     CustomSnackBarWidget.show(
+                      // ignore: use_build_context_synchronously
                       context,
                       message: 'لم يتم اختيار صورة',
                       type: SnackBarType.warning,

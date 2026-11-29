@@ -25,11 +25,11 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
       child: ListTile(
         leading: IconButton(onPressed: ontap, icon: Icon(icon, size: 30)),
         contentPadding: const EdgeInsets.all(8),
-        title: Text(label, style: HerafiStyles.text14Goldold),
+        title: Text(label, style: HerafiStyles.text14BoldGold),
         subtitle: Text(
           overflow: TextOverflow.ellipsis,
         value,
-          maxLines: 2,style: HerafiStyles.text12BlackBold,
+          maxLines: 2,style: HerafiStyles.text12BoldBlack,
         ),
       ),
     );
