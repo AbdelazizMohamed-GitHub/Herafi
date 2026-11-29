@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomOtpWidget extends StatelessWidget {

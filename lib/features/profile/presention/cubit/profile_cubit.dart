@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/app/failure/herafi_failure.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 

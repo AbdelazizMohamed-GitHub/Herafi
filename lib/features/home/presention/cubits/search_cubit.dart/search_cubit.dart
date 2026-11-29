@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/features/home/domin/repo/search_repo.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_state.dart'
     show

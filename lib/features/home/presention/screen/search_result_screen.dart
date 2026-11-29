@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
 
 class SearchResultScreen extends StatelessWidget {

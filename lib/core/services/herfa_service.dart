@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 
 class HerfaService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

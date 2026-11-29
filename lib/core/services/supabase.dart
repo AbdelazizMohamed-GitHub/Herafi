@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:herafi_app/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {

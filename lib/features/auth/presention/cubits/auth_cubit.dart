@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/app/failure/herafi_failure.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/features/auth/domin/auth_repo.dart';
 
 import 'auth_state.dart';

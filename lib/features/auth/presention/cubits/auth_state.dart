@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:herafi_app/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 
 abstract class AuthState {}
 

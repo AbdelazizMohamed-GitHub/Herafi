@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:herafi_app/app/herafi_app.dart';
+import 'package:herafi_app/core/app/herafi_app.dart';
 
 void main() {
   testWidgets('shows welcome screen on launch', (WidgetTester tester) async {

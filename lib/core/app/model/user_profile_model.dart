@@ -1,4 +1,4 @@
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/core/constant/assets/herafi_image.dart';
 
 final HerafiModel currentUserProfile = HerafiModel(

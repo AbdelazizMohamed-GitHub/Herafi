@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/app/funcation/funcation.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
-import 'package:herafi_app/app/theme/herafi_colors.dart';
-import 'package:herafi_app/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/constant/assets/herafi_image.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';

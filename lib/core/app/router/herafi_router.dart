@@ -1,10 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/app/di/service_locator.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
-import 'package:herafi_app/app/router/hearfi_routes.dart';
-import 'package:herafi_app/app/theme/animation.dart';
+import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/app/theme/animation.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/app/router/herafi_router.dart';
-import 'package:herafi_app/app/theme/herafi_theme.dart';
+import 'package:herafi_app/core/app/router/herafi_router.dart';
+import 'package:herafi_app/core/app/theme/herafi_theme.dart';
 
 class HerafiApp extends StatelessWidget {
   const HerafiApp({super.key});

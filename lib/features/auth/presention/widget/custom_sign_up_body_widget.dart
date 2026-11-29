@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
-import 'package:herafi_app/app/router/hearfi_routes.dart';
-import 'package:herafi_app/app/theme/herafi_colors.dart';
-import 'package:herafi_app/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
 import 'package:herafi_app/core/widget/custom_otp_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';

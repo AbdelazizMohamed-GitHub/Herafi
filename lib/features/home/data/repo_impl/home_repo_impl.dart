@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:herafi_app/app/failure/herafi_failure.dart';
-import 'package:herafi_app/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/core/services/herfa_service.dart';
 import 'package:herafi_app/features/home/domin/repo/home_repo.dart';
 

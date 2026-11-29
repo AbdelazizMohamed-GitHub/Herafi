@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/app/theme/herafi_colors.dart';
-import 'package:herafi_app/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/herafi_style.dart';
 
 class HerafiTheme {
   static final ThemeData lightTheme = ThemeData.light().copyWith(

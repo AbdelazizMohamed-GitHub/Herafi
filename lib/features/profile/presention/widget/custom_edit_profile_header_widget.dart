@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/app/funcation/funcation.dart';
-import 'package:herafi_app/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 
