@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:herafi_app/app/router/hearfi_routes.dart';
+import 'package:herafi_app/app/theme/herafi_colors.dart';
+import 'package:herafi_app/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/widget/custom_error_widget.dart';
+import 'package:herafi_app/core/widget/custom_loading_widget.dart';
+import 'package:herafi_app/core/widget/cutom_button.dart';
+import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
+import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
+
+class CustomCurrentUserBodyWidget extends StatelessWidget {
+  const CustomCurrentUserBodyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+  
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        if (state is GetProfileDataLoading) {
+          return const Center(child: CustomLoadingWidget());
+        }
+
+        if (state is ProfileError) {
+          return CustomErrorWidget(
+            errorMessage: state.failure.message,
+            onRetry: () => context.read<ProfileCubit>().getHerafiData(),
+          );
+        }
+
+        if (state is ProfileLoaded) {
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    CustomProfileHeaderWidget(herafi: state.herafi),
+                    const SizedBox(height: 16),
+                    CustomProfileDetailTileWidget(
+                      icon: Icons.phone,
+                      label: 'رقم الهاتف',
+                      value: state.herafi.phoneNumber,
+                      ontap: () {},
+                    ),
+                    CustomProfileDetailTileWidget(
+                      icon: Icons.location_on,
+                      label: 'الموقع',
+                      value: state.herafi.location?.trim().isNotEmpty == true
+                          ? state.herafi.location!
+                          : 'لا يوجد عنوان',
+                      ontap: () {},
+                    ),
+                    const SizedBox(height: 32),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(
+                        children: [
+                          CustomButton(
+                            onPressed: () {
+                              context.push(
+                                HerafiRoutes.editProfile,
+                                extra: state.herafi,
+                              );
+                            },
+                            text: 'تعديل الملف الشخصي',
+                            color: HerafiColors.darkBlueColor,
+                            textStyle: HerafiStyles.text20White,
+                          ),
+                          const SizedBox(height: 20),
+                          CustomButton(
+                            onPressed: () async {
+                              await context.read<ProfileCubit>().userLogout();
+                              if (context.mounted) {
+                                context.go(HerafiRoutes.welcome);
+                              }
+                            },
+                            text: 'تسجيل الخروج',
+                            color: HerafiColors.goldColor,
+                            textStyle: HerafiStyles.text20Black,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
+
+        return const SizedBox.shrink();
+      },
+    );
+  }
+
+}

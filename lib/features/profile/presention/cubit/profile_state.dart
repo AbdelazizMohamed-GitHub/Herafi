@@ -11,9 +11,17 @@ class UpdateProfileDataLoading extends ProfileState {}
 
 class ProfileLoaded extends ProfileState {
   final HerafiModel herafi;
-  final bool hasReviewed;
 
-  ProfileLoaded({required this.herafi, this.hasReviewed = false});
+  ProfileLoaded({required this.herafi});
+}
+
+class CheckUserReviewedLoading extends ProfileState {}
+
+class CheckUserReviewedLoaded extends ProfileState {
+  final bool isReviwed;
+  final String herafiId;
+
+  CheckUserReviewedLoaded({required this.isReviwed,required this.herafiId});
 }
 
 class ProfileError extends ProfileState {

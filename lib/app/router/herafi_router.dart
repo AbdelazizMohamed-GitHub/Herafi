@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/app/di/service_locator.dart';
 import 'package:herafi_app/app/model/herafi_model.dart';
 import 'package:herafi_app/app/router/hearfi_routes.dart';
+import 'package:herafi_app/app/theme/animation.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
@@ -51,13 +52,16 @@ final herafiRouter = GoRouter(
         return SearchResultScreen(herafiResultList: herafiList ?? []);
       },
     ),
-    ShellRoute(
-      builder: (context, state, child) {
-        return BlocProvider(
-          create: (context) => getIt<ProfileCubit>(),
-          child: child,
-        );
-      },
+   ShellRoute(
+  pageBuilder: (context, state, child) {
+    return HearfiAnimation.buildFadeSlidePage(
+      state: state,
+      child: BlocProvider(
+        create: (context) => getIt<ProfileCubit>(),
+        child: child,
+      ),
+    );
+  },
       routes: [
         GoRoute(
           path: HerafiRoutes.profile,

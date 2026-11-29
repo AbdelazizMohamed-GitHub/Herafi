@@ -20,32 +20,19 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  Future<void> getHerafiById({required String herafiId}) async {
-    emit(GetProfileDataLoading());
-    final result = await _loadHerafiById(herafiId: herafiId);
-    result.fold((failure) => emit(ProfileError(failure: failure)), (_) {});
-  }
-
-  Future<Either<Failure, HerafiModel>> _loadHerafiById({
-    required String herafiId,
-  }) async {
-    final herafiResult = await profileRepo.getHerafiById(herafiId: herafiId);
-
-    return await herafiResult.fold<Future<Either<Failure, HerafiModel>>>(
-      (failure) async => Left(failure),
-      (herafi) async {
-        final reviewResult = await profileRepo.hasUserReviewed(
-          herafiId: herafiId,
-        );
-        return reviewResult.fold((failure) => Left(failure), (hasReviewed) {
-          emit(ProfileLoaded(herafi: herafi, hasReviewed: hasReviewed));
-          return Right(herafi);
-        });
-      },
+  /// بتجيب حالة التقييم بس لحرفي تاني، والبيانات نفسها جاية من الباراميتر
+  Future<void> checkHerafiReview({required String herafiId}) async {
+    emit(CheckUserReviewedLoading());
+    final result = await profileRepo.hasUserReviewed(herafiId: herafiId);
+    result.fold(
+      (failure) => emit(ProfileError(failure: failure)),
+      (hasReviewed) => emit(
+        CheckUserReviewedLoaded(herafiId: herafiId, isReviwed: hasReviewed),
+      ),
     );
   }
 
-  Future<Either<Failure, HerafiModel>> addReview({
+  Future<Either<Failure, Unit>> addReview({
     required String herafiId,
     required String userId,
     required String userName,
@@ -65,7 +52,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       return Left(failure);
     }
 
-    return _loadHerafiById(herafiId: herafiId);
+    // بعد الإضافة نحدّث حالة التقييم عشان الزرار يتخفي
+    await checkHerafiReview(herafiId: herafiId);
+    return const Right(unit);
   }
 
   Future<void> updateProfileData({
