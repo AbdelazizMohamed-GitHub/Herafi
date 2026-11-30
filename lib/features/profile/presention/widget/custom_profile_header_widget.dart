@@ -43,7 +43,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
           const SizedBox(height: 12),
           Text(herafi.name, style: HerafiStyles.text20White),
           const SizedBox(height: 4),
-          if (herafi.role == HerafiModel.craftsmanRole)
+          if (herafi.role == UserRole.herafi)
             CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle),
           const SizedBox(height: 4),
           Row(

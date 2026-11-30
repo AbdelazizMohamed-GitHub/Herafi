@@ -14,6 +14,8 @@ class CustomTextForm extends StatelessWidget {
     required this.kType,
     this.validator,
     this.enabled = true,
+    this.readOnly = false
+
   });
   final IconData? pIcon;
   final Widget? sIcon;
@@ -25,9 +27,11 @@ class CustomTextForm extends StatelessWidget {
   final void Function(String)? onChanged;
   final String? Function(String?)? validator;
   final bool enabled;
+  final bool readOnly;
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      readOnly: readOnly,
       enabled: enabled,
       maxLines: lines,
       onChanged: onChanged,

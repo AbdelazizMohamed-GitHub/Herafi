@@ -29,7 +29,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
             ontap: () {},
           ),
           CustomProfileDetailTileWidget(
-            icon: Icons.map_outlined,
+            icon: herafi.latitude != null && herafi.longitude != null?( Icons.location_on):Icons.location_off,
             label: 'الموقع',
             value: herafi.location?.trim().isNotEmpty == true
                 ? herafi.location!

@@ -27,7 +27,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
 
   final nameController = TextEditingController();
 
-  String selectedRole = HerafiModel.craftsmanRole;
+  UserRole selectedRole = UserRole.herafi;
   String? selectedJob;
   String otp = '';
   final _formKey = GlobalKey<FormState>();
@@ -54,7 +54,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 16),
 
           CheckboxListTile(
-            value: selectedRole == HerafiModel.craftsmanRole,
+            value: selectedRole == UserRole.herafi,
             title: const Text('أنا حرفي'),
             subtitle: const Text('اختَر هذا الخيار لإضافة مهنتك'),
             controlAffinity: ListTileControlAffinity.leading,
@@ -64,8 +64,8 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               if (isCraftsman == null) return;
               setState(() {
                 selectedRole = isCraftsman
-                    ? HerafiModel.craftsmanRole
-                    : HerafiModel.userRole;
+                    ? UserRole.herafi
+                    : UserRole.user;
                 if (!isCraftsman) {
                   selectedJob = null;
                 }
@@ -76,7 +76,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 16),
 
           /// JOB
-          if (selectedRole == HerafiModel.craftsmanRole) ...[
+          if (selectedRole == UserRole.herafi) ...[
             const Text('نوع الحرفة', style: HerafiStyles.text20Black),
             const SizedBox(height: 8),
             CustomDropdownFormField(

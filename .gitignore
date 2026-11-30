@@ -46,3 +46,4 @@ app.*.map.json
 lib/app/utils/app_keys.dart
 # Widget Preview related
 .widget_preview/
+lib/testApp

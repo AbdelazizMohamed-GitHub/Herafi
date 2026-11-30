@@ -9,6 +9,7 @@ import 'package:herafi_app/core/widget/custom_loading_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
@@ -36,22 +37,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Column(
                   children: [
-                    CustomProfileHeaderWidget(herafi: state.herafi),
-                    const SizedBox(height: 16),
-                    CustomProfileDetailTileWidget(
-                      icon: Icons.phone,
-                      label: 'رقم الهاتف',
-                      value: state.herafi.phoneNumber,
-                      ontap: () {},
-                    ),
-                    CustomProfileDetailTileWidget(
-                      icon: Icons.location_on,
-                      label: 'الموقع',
-                      value: state.herafi.location?.trim().isNotEmpty == true
-                          ? state.herafi.location!
-                          : 'لا يوجد عنوان',
-                      ontap: () {},
-                    ),
+                    CustomHerafiDataWidget(herafi: state.herafi),
                     const SizedBox(height: 32),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),

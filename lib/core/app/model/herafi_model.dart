@@ -1,10 +1,17 @@
+enum UserRole {
+  user,
+  herafi;
+
+ 
+  const UserRole();
+}
+
+
 class HerafiModel {
-  static const userRole = 'user';
-  static const craftsmanRole = 'craftsman';
 
   final String id;
   final String name;
-  final String role;
+  final UserRole role;
   final List<String> jobTitle;
   final String? location;
   final double? latitude;
@@ -18,13 +25,13 @@ class HerafiModel {
   const HerafiModel({
     required this.id,
     required this.name,
-    this.role = craftsmanRole,
+    this.role =UserRole.herafi,
     required this.jobTitle,
     required this.location,
     this.latitude,
     this.longitude,
     required this.phoneNumber,
-    required this.imageUrl,
+     this.imageUrl,
     this.rating = 0,
     this.reviewsCount = 0,
     required this.createdAt,
@@ -33,7 +40,7 @@ class HerafiModel {
   HerafiModel copyWith({
     String? id,
     String? name,
-    String? role,
+    UserRole? role,
     List<String>? jobTitle,
     String? location,
     double? latitude,
@@ -61,14 +68,14 @@ class HerafiModel {
   }
 
   Map<String, dynamic> toMap() {
-    return {...toProfileMap(), 'rating': rating, 'reviewsCount': reviewsCount};
+    return {...toProfileMap(),'role': role.name, 'rating': rating, 'reviewsCount': reviewsCount};
   }
 
   Map<String, dynamic> toProfileMap() {
     return {
       'id': id,
       'name': name,
-      'role': role,
+     
       'jobTitle': jobTitle,
       'location': location,
       'latitude': latitude,
@@ -83,7 +90,10 @@ class HerafiModel {
     return HerafiModel(
       id: map['id'] ?? '',
       name: map['name'] ?? '',
-      role: map['role'] as String? ?? craftsmanRole,
+     role: UserRole.values.firstWhere(
+  (e) => e.name == map['role'],
+  orElse: () => UserRole.herafi,
+),
       jobTitle: List<String>.from(map['jobTitle'] ?? []),
       location: map['location'] ?? 'لا يوجد عنوان',
       latitude: (map['latitude'] as num?)?.toDouble(),

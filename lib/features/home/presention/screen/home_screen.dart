@@ -53,23 +53,31 @@ class HomeScreen extends StatelessWidget {
               onRefresh: () async {
                 await context.read<HomeCubit>().getHomeData();
               },
-              child: SingleChildScrollView(
+              child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 16),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 16, bottom: 8),
-                      child: Text('التصنيفات', style: HerafiStyles.text20Black),
+
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 16),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 16, bottom: 8),
+                          child: Text(
+                            'التصنيفات',
+                            style: HerafiStyles.text20Black,
+                          ),
+                        ),
+
+                        SizedBox(height: 80, child: CustomCategoryList()),
+
+                        Divider(thickness: 1, color: Colors.black),
+                      ],
                     ),
-
-                    SizedBox(height: 80, child: CustomCategoryList()),
-
-                    Divider(thickness: 1, color: Colors.black),
-                    CustomHerafiList(),
-                  ],
-                ),
+                  ),
+                  SliverFillRemaining(child: CustomHerafiList()),
+                ],
               ),
             );
           },

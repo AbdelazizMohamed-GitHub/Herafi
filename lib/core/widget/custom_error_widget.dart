@@ -12,11 +12,16 @@ class CustomErrorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.error, size: 50, color: Colors.red),
           SizedBox(height: 10),
-          Text(errorMessage, style: TextStyle(fontSize: 18, color: Colors.red)),
+          Text(
+            errorMessage,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, color: Colors.red),
+          ),
           SizedBox(height: 20),
           ElevatedButton(onPressed: onRetry, child: Text('إعادة المحاولة')),
         ],

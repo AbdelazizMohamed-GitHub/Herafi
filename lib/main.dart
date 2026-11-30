@@ -6,6 +6,7 @@ import 'package:herafi_app/core/app/herafi_app.dart';
 import 'package:herafi_app/core/app/utils/app_keys.dart';
 import 'package:herafi_app/firebase_options.dart';
 import 'package:herafi_app/observer.dart';
+import 'package:herafi_app/testApp/signup.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {

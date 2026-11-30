@@ -36,15 +36,23 @@ class _CustomEditProfileBodyWidgetState
   @override
   void initState() {
     super.initState();
-    nameController.text = widget.herafi.name;
-    phoneController.text = widget.herafi.phoneNumber;
-    locationController.text = widget.herafi.location ?? '';
-    selectedJob1 = widget.herafi.jobTitle.first;
-    selectedJob2 = widget.herafi.jobTitle.length > 1
-        ? widget.herafi.jobTitle.last
-        : null;
-    selectedLatitude = widget.herafi.latitude;
-    selectedLongitude = widget.herafi.longitude;
+    if (widget.herafi.role == UserRole.herafi) {
+      nameController.text = widget.herafi.name;
+      phoneController.text = widget.herafi.phoneNumber;
+      locationController.text = widget.herafi.location ?? '';
+      selectedJob1 = widget.herafi.jobTitle.isNotEmpty
+          ? widget.herafi.jobTitle.first
+          : null;
+
+      selectedJob2 = widget.herafi.jobTitle.length > 1
+          ? widget.herafi.jobTitle.last
+          : null;
+      selectedLatitude = widget.herafi.latitude;
+      selectedLongitude = widget.herafi.longitude;
+    } else {
+      nameController.text = widget.herafi.name;
+      phoneController.text = widget.herafi.phoneNumber;
+    }
   }
 
   final TextEditingController nameController = TextEditingController();
@@ -101,6 +109,7 @@ class _CustomEditProfileBodyWidgetState
     return Form(
       key: _formKey,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 16),
           CustomTextForm(
@@ -113,12 +122,21 @@ class _CustomEditProfileBodyWidgetState
           ),
           const SizedBox(height: 16),
           CustomTextForm(
-            enabled: editMode,
+            readOnly: true,
+            enabled: false,
+
             text: 'تعديل الرقم',
             kType: TextInputType.phone,
             pIcon: Icons.phone,
             textController: phoneController,
             validator: AppValidate.phone,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              'رقم الهاتف مرتبط بحسابك ولا يمكن تغييره من هنا',
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+            ),
           ),
 
           // Job Title Dropdowns

@@ -105,7 +105,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> createAccount({
     required String name,
-    required String role,
+    required UserRole role,
     required String job,
     required String phoneNumber,
   }) async {
@@ -122,7 +122,7 @@ class AuthCubit extends Cubit<AuthState> {
       id: FirebaseAuth.instance.currentUser!.uid,
       name: name,
       role: role,
-      jobTitle: role == HerafiModel.craftsmanRole ? [job] : [],
+      jobTitle: role == UserRole.herafi ? [job] : [],
       location: '',
       phoneNumber: phoneNumber,
       imageUrl: '',
