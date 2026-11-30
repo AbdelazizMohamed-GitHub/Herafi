@@ -12,7 +12,7 @@ class HerafiModel {
   final String id;
   final String name;
   final UserRole role;
-  final List<String> jobTitle;
+  final List<String>? jobTitle;
   final String? location;
   final double? latitude;
   final double? longitude;
@@ -26,11 +26,11 @@ class HerafiModel {
     required this.id,
     required this.name,
     this.role =UserRole.herafi,
-    required this.jobTitle,
-    required this.location,
+     this.jobTitle,
+     this.location,
     this.latitude,
     this.longitude,
-    required this.phoneNumber,
+    required  this.phoneNumber,
      this.imageUrl,
     this.rating = 0,
     this.reviewsCount = 0,

@@ -10,8 +10,6 @@ import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});

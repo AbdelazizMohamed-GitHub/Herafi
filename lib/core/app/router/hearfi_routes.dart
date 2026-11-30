@@ -1,5 +1,9 @@
 class HerafiRoutes {
   static const String welcome = '/welcome';
+  
+  static const String checkAuth = '/checkAuth';
+
+  
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
   static const String home = '/home';

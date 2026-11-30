@@ -129,7 +129,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle.join(' & ')),
+                subtitle: Text(herafi.jobTitle!.join(' & ')),
               );
             },
           ),
@@ -175,7 +175,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle.join(' & ')),
+                subtitle: Text(herafi.jobTitle!.join(' & ')),
               );
             },
           ),

@@ -41,8 +41,8 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// NAME
-          const Text('الاسم ثلاثي', style: HerafiStyles.text20Black),
-          const SizedBox(height: 8),
+          const Text('الاسم ثلاثي', style: HerafiStyles.text16BlackBold),
+          const SizedBox(height: 4),
 
           CustomTextForm(
             textController: nameController,
@@ -51,7 +51,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             kType: TextInputType.name,
           ),
 
-          const SizedBox(height: 16),
+        
 
           CheckboxListTile(
             value: selectedRole == UserRole.herafi,
@@ -73,18 +73,18 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             },
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 6),
 
           /// JOB
           if (selectedRole == UserRole.herafi) ...[
-            const Text('نوع الحرفة', style: HerafiStyles.text20Black),
+            const Text('نوع الحرفة', style: HerafiStyles.text16BlackBold),
             const SizedBox(height: 8),
             CustomDropdownFormField(
               onChanged: (value) {
                 selectedJob = value;
               },
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
           ],
 
           /// PHONE + SEND OTP
@@ -101,7 +101,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               await context.read<AuthCubit>().verifyOtp(value);
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           /// CREATE ACCOUNT
           BlocConsumer<AuthCubit, AuthState>(

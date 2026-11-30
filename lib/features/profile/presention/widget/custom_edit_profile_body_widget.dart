@@ -32,24 +32,26 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
 class _CustomEditProfileBodyWidgetState
     extends State<CustomEditProfileBodyWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-
+  bool isHerafi = true;
   @override
   void initState() {
     super.initState();
+
     if (widget.herafi.role == UserRole.herafi) {
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
       locationController.text = widget.herafi.location ?? '';
-      selectedJob1 = widget.herafi.jobTitle.isNotEmpty
-          ? widget.herafi.jobTitle.first
+      selectedJob1 = widget.herafi.jobTitle!.isNotEmpty
+          ? widget.herafi.jobTitle!.first
           : null;
 
-      selectedJob2 = widget.herafi.jobTitle.length > 1
-          ? widget.herafi.jobTitle.last
+      selectedJob2 = widget.herafi.jobTitle!.length > 1
+          ? widget.herafi.jobTitle!.last
           : null;
       selectedLatitude = widget.herafi.latitude;
       selectedLongitude = widget.herafi.longitude;
     } else {
+      isHerafi = false;
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
     }
@@ -140,44 +142,51 @@ class _CustomEditProfileBodyWidgetState
           ),
 
           // Job Title Dropdowns
-          CustomJobWidget(
-            selectedJob1: selectedJob1,
-            selectedJob2: selectedJob2,
-            onJob1Changed: (value) {
-              setState(() {
-                selectedJob1 = value;
-              });
-            },
-            onJob2Changed: (value) {
-              setState(() {
-                selectedJob2 = value;
-              });
-            },
-          ),
+          isHerafi
+              ? Column(
+                  children: [
+                    CustomJobWidget(
+                      selectedJob1: selectedJob1,
+                      selectedJob2: selectedJob2,
+                      onJob1Changed: (value) {
+                        setState(() {
+                          selectedJob1 = value;
+                        });
+                      },
+                      onJob2Changed: (value) {
+                        setState(() {
+                          selectedJob2 = value;
+                        });
+                      },
+                    ),
 
-          CustomTextForm(
-            enabled: editMode,
-            text: 'تعديل الموقع',
-            kType: TextInputType.streetAddress,
-            pIcon: Icons.location_on,
-            textController: locationController,
-            validator: (value) =>
-                _hasValidSelectedLocation ? null : AppValidate.location(value),
-            sIcon: IconButton(
-              onPressed: editMode ? _selectLocation : null,
-              icon: const Icon(Icons.map_outlined),
-              tooltip: 'اختيار الموقع من الخريطة',
-            ),
-          ),
-          if (_hasValidSelectedLocation)
-            const Padding(
-              padding: EdgeInsetsDirectional.only(top: 6, start: 12),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text('تم تحديد موقع الورشة على الخريطة'),
-              ),
-            ),
-          const SizedBox(height: 16),
+                    CustomTextForm(
+                      enabled: editMode,
+                      text: 'تعديل الموقع',
+                      kType: TextInputType.streetAddress,
+                      pIcon: Icons.location_on,
+                      textController: locationController,
+                      validator: (value) => _hasValidSelectedLocation
+                          ? null
+                          : AppValidate.location(value),
+                      sIcon: IconButton(
+                        onPressed: editMode ? _selectLocation : null,
+                        icon: const Icon(Icons.map_outlined),
+                        tooltip: 'اختيار الموقع من الخريطة',
+                      ),
+                    ),
+                    if (_hasValidSelectedLocation)
+                      const Padding(
+                        padding: EdgeInsetsDirectional.only(top: 6, start: 12),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text('تم تحديد الموقع  على الخريطة'),
+                        ),
+                      ),
+                    const SizedBox(height: 16),
+                  ],
+                )
+              : SizedBox(height: 16),
           BlocConsumer<ProfileCubit, ProfileState>(
             listener: (context, state) {
               if (state is ProfileError) {
@@ -207,7 +216,8 @@ class _CustomEditProfileBodyWidgetState
                 icon: Icons.done,
                 onPressed: isLoading
                     ? null
-                    : () async {
+                    : isHerafi
+                    ? () async {
                         if (!_formKey.currentState!.validate()) {
                           return;
                         }
@@ -249,6 +259,15 @@ class _CustomEditProfileBodyWidgetState
                           herafi: updatedHerafi,
                           selectedImage: widget.selectedImage,
                         );
+                      }
+                    : () async {
+                        final updateUser = widget.herafi.copyWith(
+                          name: nameController.text.trim(),
+                        );
+                        await context.read<ProfileCubit>().updateProfileData(
+                          herafi: updateUser,
+                          selectedImage: widget.selectedImage,
+                        );
                       },
                 text: isLoading ? "جارٍ الحفظ..." : "حفظ التعديلات",
                 color: HerafiColors.goldColor,
@@ -256,6 +275,7 @@ class _CustomEditProfileBodyWidgetState
               );
             },
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

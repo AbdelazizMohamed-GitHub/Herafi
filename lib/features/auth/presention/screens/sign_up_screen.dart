@@ -33,7 +33,7 @@ class SignUpScreen extends StatelessWidget {
                     //CustomSignUpBodyWidget
                     CustomSignUpBodyWidget(),
 
-                    const SizedBox(height: 25),
+                 
 
                     SizedBox(height: 16),
                     Row(

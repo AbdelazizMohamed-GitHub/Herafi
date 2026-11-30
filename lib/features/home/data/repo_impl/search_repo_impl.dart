@@ -15,7 +15,7 @@ class SearchRepoImpl implements SearchRepo {
       );
       final matchesCategory =
           selectedCategory == 'الكل' ||
-          herafi.jobTitle.toList().contains(selectedCategory);
+          herafi.jobTitle!.toList().contains(selectedCategory);
       return matchesQuery && matchesCategory;
     }).toList();
 

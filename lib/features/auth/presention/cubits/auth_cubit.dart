@@ -77,6 +77,33 @@ class AuthCubit extends Cubit<AuthState> {
   /// =========================
   /// VERIFY OTP
   /// =========================
+
+  Future<void> verifyOtpForSignIn(String otp) async {
+  emit(VerifyOtpLoading());
+
+  final result = await authRepo.verifyOtp(otp: otp);
+
+  await result.fold(
+    (failure) async {
+      emit(AuthError(failure: failure));
+    },
+    (userCredential) async {
+      _timer?.cancel();
+      _timer = null;
+      _isResendActive = false;
+
+      final hasProfile = await authRepo.checkUserExists();
+
+      if (hasProfile) {
+        emit(OtpVerified(userCredential: userCredential));
+      } else {
+        await FirebaseAuth.instance.signOut(); // مهم
+        emit(AuthError(failure: Failure(message: 'لا يوجد حساب لهذا الرقم')));
+      }
+    },
+  );
+}
+
   Future<void> verifyOtp(String otp) async {
     final hasConnection = await authRepo.hasInternetConnection();
     if (!hasConnection) {

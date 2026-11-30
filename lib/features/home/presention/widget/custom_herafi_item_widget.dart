@@ -68,7 +68,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                      CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle),
+                      CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle??[]),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

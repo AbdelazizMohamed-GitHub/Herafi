@@ -76,7 +76,7 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                 SizedBox(height: 8),
                 Text(
                   herfaList[index].herfaName,
-                  style: HerafiStyles.text16BlackBold,
+                  style: HerafiStyles.text14BoldBlack,
                 ),
               ],
             );

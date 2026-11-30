@@ -5,6 +5,8 @@ import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/model/herafi_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/animation.dart';
+import 'package:herafi_app/features/auth/domin/auth_repo.dart';
+import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
@@ -16,10 +18,14 @@ import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 final herafiRouter = GoRouter(
-  initialLocation: FirebaseAuth.instance.currentUser != null
-      ? HerafiRoutes.home
-      : HerafiRoutes.welcome,
+  initialLocation: HerafiRoutes.checkAuth,
+
+
   routes: [
+      GoRoute(
+      path: HerafiRoutes.checkAuth,
+      builder: (context, state) => const CheckAuthScreen(),
+    ),
     GoRoute(
       path: HerafiRoutes.welcome,
       builder: (context, state) => const WelcomeScreen(),

@@ -81,8 +81,9 @@ class _CustomSignInBodyWidgetState extends State<CustomSignInBodyWidget> {
             child: CustomButton(
 
               onPressed: () async {
+
                 otpSent
-                    ? await context.read<AuthCubit>().verifyOtp(otp)
+                    ? await context.read<AuthCubit>().verifyOtpForSignIn(otp)
                     : CustomSnackBarWidget.show(
                         type: SnackBarType.warning,
                         context,

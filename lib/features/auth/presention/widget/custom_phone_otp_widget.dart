@@ -30,8 +30,8 @@ class _CustomPhoneOtpWidgetState extends State<CustomPhoneOtpWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('رقم الهاتف', style: HerafiStyles.text20Black),
-        const SizedBox(height: 8),
+        const Text('رقم الهاتف', style: HerafiStyles.text16BlackBold),
+        const SizedBox(height: 4),
 
         BlocListener<AuthCubit, AuthState>(
           listenWhen: (previous, current) =>

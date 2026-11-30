@@ -18,7 +18,7 @@ class CustomOtpWidget extends StatelessWidget {
           child: Text('كود التحقق', style: HerafiStyles.text20Black),
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
         /// OTP FIELD
         AbsorbPointer(
