@@ -7,6 +7,7 @@ import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
 class AddReviewBottomSheet extends StatefulWidget {
   const AddReviewBottomSheet({super.key, required this.herafiId});
@@ -28,121 +29,151 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
     super.dispose();
   }
 
-  Future<void> _submitReview() async {
-    if (_rating == 0) {
-      CustomSnackBarWidget.show(
-        context,
-        message: 'اختر عدد النجوم أولًا',
-        type: SnackBarType.warning,
-      );
-      return;
-    }
-
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) {
-      context.go(HerafiRoutes.signIn);
-      return;
-    }
-
-    setState(() => _isSubmitting = true);
-    final userName = user.displayName?.trim();
-    final result = await context.read<ProfileCubit>().addReview(
-      herafiId: widget.herafiId,
-      userId: user.uid,
-      userName: userName == null || userName.isEmpty ? 'مستخدم' : userName,
-      rating: _rating,
-      comment: _commentController.text.trim(),
+ Future<void> _submitReview() async {
+  if (_rating == 0) {
+    CustomSnackBarWidget.show(
+      context,
+      message: 'اختر عدد النجوم أولًا',
+      type: SnackBarType.warning,
     );
-
-    if (!mounted) return;
-
-    setState(() => _isSubmitting = false);
-    result.fold(
-      (failure) => CustomSnackBarWidget.show(
-        context,
-        message: failure.message,
-        type: SnackBarType.error,
-      ),
-      (_) {
-        CustomSnackBarWidget.show(
-          context,
-          message: 'تم إرسال تقييمك بنجاح',
-          type: SnackBarType.success,
-        );
-        Navigator.of(context).pop();
-      },
-    );
+    return;
   }
+
+  final user = FirebaseAuth.instance.currentUser;
+
+  if (user == null) {
+    context.go(HerafiRoutes.signIn);
+    return;
+  }
+
+  await context.read<ProfileCubit>().addReview(
+    herafiId: widget.herafiId,
+    userId: user.uid,
+    userName: user.displayName?.trim().isNotEmpty == true
+        ? user.displayName!.trim()
+        : 'مستخدم',
+    rating: _rating,
+    comment: _commentController.text.trim(),
+  );
+}
 
   @override
-  Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+ 
+@override
+Widget build(BuildContext context) {
+  final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(24, 24, 24, bottomInset + 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('أضف تقييمك', style: HerafiStyles.text20Black),
-            const SizedBox(height: 16),
-            const Text('اختر عدد النجوم'),
-            const SizedBox(height: 8),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(5, (index) {
-                  final value = index + 1;
-                  return IconButton(
-                    onPressed: _isSubmitting
-                        ? null
-                        : () => setState(() => _rating = value),
-                    icon: Icon(
-                      value <= _rating ? Icons.star : Icons.star_border,
-                      color: HerafiColors.goldColor,
-                      size: 36,
-                    ),
-                  );
-                }),
+  return BlocConsumer<ProfileCubit, ProfileState>(
+    listenWhen: (previous, current) =>
+        current is AddReviewSuccess ||
+        current is ProfileError,
+
+    listener: (context, state) {
+      if (state is AddReviewSuccess) {
+        Navigator.of(context).pop();
+
+        // رسالة النجاح يمكن عرضها من الصفحة الأم
+      }
+
+      if (state is ProfileError) {
+        CustomSnackBarWidget.show(
+          context,
+          message: state.failure.message,
+          type: SnackBarType.error,
+        );
+      }
+    },
+
+    builder: (context, state) {
+      final isLoading = state is AddReviewLoading;
+
+      return SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            24,
+            24,
+            24,
+            bottomInset + 24,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'أضف تقييمك',
+                style: HerafiStyles.text20Black,
               ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _commentController,
-              enabled: !_isSubmitting,
-              maxLines: 3,
-              textDirection: TextDirection.rtl,
-              decoration: const InputDecoration(
-                labelText: 'تعليقك (اختياري)',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              height: 48,
-              child: ElevatedButton(
-                onPressed: _isSubmitting ? null : _submitReview,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: HerafiColors.goldColor,
-                  foregroundColor: Colors.white,
+
+              const SizedBox(height: 16),
+
+              const Text('اختر عدد النجوم'),
+
+              const SizedBox(height: 8),
+
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(5, (index) {
+                    final value = index + 1;
+
+                    return IconButton(
+                      onPressed: isLoading
+                          ? null
+                          : () => setState(() => _rating = value),
+                      icon: Icon(
+                        value <= _rating
+                            ? Icons.star
+                            : Icons.star_border,
+                        color: HerafiColors.goldColor,
+                        size: 36,
+                      ),
+                    );
+                  }),
                 ),
-                child: _isSubmitting
-                    ? const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Text('إرسال التقييم'),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 8),
+
+              TextField(
+                controller: _commentController,
+                enabled: !isLoading,
+                maxLines: 3,
+                textDirection: TextDirection.rtl,
+                decoration: const InputDecoration(
+                  labelText: 'تعليقك (اختياري)',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              SizedBox(
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: isLoading ? null : _submitReview,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: HerafiColors.goldColor,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: isLoading
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('إرسال التقييم'),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
+}
+
 }

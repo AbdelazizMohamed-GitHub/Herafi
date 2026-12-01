@@ -6,12 +6,12 @@ import 'package:herafi_app/core/app/theme/herafi_style.dart';
 enum SnackBarType { success, error, warning }
 
 class CustomSnackBarWidget {
-  static Future<bool?> showToast({required String message}) {
+  static Future<bool?> showToast({required String message, SnackBarType type = SnackBarType.warning}) {
     return Fluttertoast.showToast(
       msg: message,
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
-      backgroundColor: HerafiColors.darkBlueColor,
+      backgroundColor:_backgroundColor(type),
       textColor: Colors.white,
     );
   }

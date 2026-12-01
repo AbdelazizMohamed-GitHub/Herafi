@@ -25,60 +25,63 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
           itemCount: herfaList.length,
 
           itemBuilder: (BuildContext context, int index) {
-            return Column(
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () async {
-                      setState(() {
-                        selectedIndex = index;
-                      });
-                      await context.read<HomeCubit>().setSelectedCategory(
-                        herfaList[index].herfaName,
-                      );
-                    },
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      alignment: Alignment.center,
-
-                      decoration: BoxDecoration(
-                        color: selectedIndex == index
-                            ? HerafiColors.darkBlueColor
-                            : herfaList[index].herfaColor,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          width: 0.5,
-                          color: Color.lerp(
-                            herfaList[index].herfaColor,
-                            Colors.black,
-                            0.3,
-                          )!,
+            return Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          selectedIndex = index;
+                        });
+                        await context.read<HomeCubit>().setSelectedCategory(
+                          herfaList[index].herfaName,
+                        );
+                      },
+                      child: Container(
+                        margin: EdgeInsets.only(left: 2),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
                         ),
-                      ),
-                      child: SvgPicture.asset(
-                        fit: BoxFit.cover,
-                        herfaList[index].herfaImagePath,
-                        colorFilter: selectedIndex == index
-                            ? const ColorFilter.mode(
-                                HerafiColors.goldColor,
-                                BlendMode.srcIn,
-                              )
-                            : null,
+                        alignment: Alignment.center,
+
+                        decoration: BoxDecoration(
+                          color: selectedIndex == index
+                              ? HerafiColors.darkBlueColor
+                              : herfaList[index].herfaColor,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            width: 0.5,
+                            color: Color.lerp(
+                              herfaList[index].herfaColor,
+                              Colors.black,
+                              0.3,
+                            )!,
+                          ),
+                        ),
+                        child: SvgPicture.asset(
+                          fit: BoxFit.cover,
+                          herfaList[index].herfaImagePath,
+                          colorFilter: selectedIndex == index
+                              ? const ColorFilter.mode(
+                                  HerafiColors.goldColor,
+                                  BlendMode.srcIn,
+                                )
+                              : null,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  herfaList[index].herfaName,
-                  style: HerafiStyles.text14BoldBlack,
-                ),
-              ],
+                  SizedBox(height: 8),
+                  Text(
+                    herfaList[index].herfaName,
+                    style: HerafiStyles.text14BoldBlack,
+                  ),
+                ],
+              ),
             );
           },
         );

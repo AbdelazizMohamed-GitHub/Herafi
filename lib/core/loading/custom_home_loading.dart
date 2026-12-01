@@ -8,11 +8,14 @@ class CustomHomeLoadingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Skeletonizer(
       enabled: true,
+      effect: const ShimmerEffect(
+        baseColor: Color.fromARGB(255, 211, 206, 206),
+        //   highlightColor: Color.fromARGB(255, 206, 203, 203),
+        duration: Duration(milliseconds: 1200),
+      ),
       child: ListView.separated(
         shrinkWrap: true,
-
         itemCount: 10,
-
         separatorBuilder: (context, index) {
           return const Divider(thickness: 0.8, height: 20);
         },
@@ -20,7 +23,7 @@ class CustomHomeLoadingWidget extends StatelessWidget {
           return const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: ListTile(
-              leading: Icon(Icons.image, size: 30),
+              leading: Icon(Icons.image, size: 50),
               title: SizedBox(
                 height: 20,
                 width: 250,
@@ -32,8 +35,8 @@ class CustomHomeLoadingWidget extends StatelessWidget {
                 ),
               ),
               subtitle: SizedBox(
-                height: 16,
-                width: 180,
+                height: 12,
+                width: 60,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: Colors.black,

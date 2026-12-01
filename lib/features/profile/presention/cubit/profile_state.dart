@@ -15,15 +15,21 @@ class ProfileLoaded extends ProfileState {
   ProfileLoaded({required this.herafi});
 }
 
-class CheckUserReviewedLoading extends ProfileState {}
+class CheckUserReviewedLoading extends ProfileState {
+  final String herafiId;
+
+  CheckUserReviewedLoading({required this.herafiId});
+}
 
 class CheckUserReviewedLoaded extends ProfileState {
-  final bool isReviwed;
-  final String herafiId;
+  final bool isReviewed;
   final HerafiModel? herafi;
-
-  CheckUserReviewedLoaded({required this.isReviwed, required this.herafiId,  this.herafi});
+  CheckUserReviewedLoaded({required this.isReviewed, this.herafi});
 }
+class AddReviewLoading extends ProfileState {}
+class AddReviewSuccess extends ProfileState {}
+
+
 
 class ProfileError extends ProfileState {
   final Failure failure;

@@ -22,13 +22,17 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   /// بتجيب حالة التقييم بس لحرفي تاني، والبيانات نفسها جاية من الباراميتر
   Future<void> checkHerafiReview({required String herafiId}) async {
-    emit(CheckUserReviewedLoading());
+    emit(CheckUserReviewedLoading(herafiId: herafiId));
+
     final result = await profileRepo.hasUserReviewed(herafiId: herafiId);
+
     result.fold(
-      (failure) => emit(ProfileError(failure: failure)),
-      (hasReviewed) => emit(
-        CheckUserReviewedLoaded(herafiId: herafiId, isReviwed: hasReviewed),
-      ),
+      (failure) {
+        emit(ProfileError(failure: failure));
+      },
+      (hasReviewed) {
+        emit(CheckUserReviewedLoaded(isReviewed: hasReviewed));
+      },
     );
   }
 
@@ -41,13 +45,16 @@ class ProfileCubit extends Cubit<ProfileState> {
     });
   }
 
-  Future<Either<Failure, Unit>> addReview({
+  
+Future<void> addReview({
   required String herafiId,
   required String userId,
   required String userName,
   required int rating,
   required String comment,
 }) async {
+  emit(AddReviewLoading());
+
   final result = await profileRepo.addReview(
     herafiId: herafiId,
     userId: userId,
@@ -56,26 +63,35 @@ class ProfileCubit extends Cubit<ProfileState> {
     comment: comment,
   );
 
-  final failure = result.fold<Failure?>((failure) => failure, (_) => null);
-  if (failure != null) {
-    return Left(failure);
-  }
+  await result.fold<Future<void>>(
+    (failure) async {
+      emit(ProfileError(failure: failure));
+    },
+    (_) async {
+      // إرسال نجاح إضافة التقييم
+      emit(AddReviewSuccess());
 
-  // نجيب بيانات الحرفي المحدّثة من غير ما نطلّع state في النص
-  final herafiResult = await profileRepo.getHerafiById(herafiId: herafiId);
-  final updatedHerafi = herafiResult.fold<HerafiModel?>((_) => null, (h) => h);
+      // تحديث بيانات الحرفي
+      final herafiResult = await profileRepo.getHerafiById(
+        herafiId: herafiId,
+      );
 
-  // state واحد بيحمل حالة التقييم والبيانات الجديدة، فالـ selector ما يرجعش null
-  emit(
-    CheckUserReviewedLoaded(
-      herafiId: herafiId,
-      isReviwed: true,
-      herafi: updatedHerafi,
-    ),
+      final updatedHerafi = herafiResult.fold<HerafiModel?>(
+        (_) => null,
+        (herafi) => herafi,
+      );
+
+      // تحديث حالة التقييم
+      emit(
+        CheckUserReviewedLoaded(
+       
+          herafi: updatedHerafi, isReviewed: true,
+        ),
+      );
+    },
   );
-
-  return const Right(unit);
 }
+
   Future<void> updateProfileData({
     required HerafiModel herafi,
     Uint8List? selectedImage,
