@@ -13,46 +13,43 @@ class CustomHerafiList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        return state is GetHomeDataLoading
-            ? CustomHomeLoadingWidget()
-            : state is HomeError
-            ? CustomErrorWidget(
-                errorMessage: state.failure.message,
-                onRetry: () => context.read<HomeCubit>().getHomeData(),
-              )
-            : state is HomeLoaded
-            ? state.herafiList.isNotEmpty
-                  ? ListView.separated(
-                      physics: NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      scrollDirection: Axis.vertical,
-                      itemCount: state.herafiList.length,
-                      separatorBuilder: (BuildContext context, int index) {
-                        return Divider(thickness: 0.8);
-                      },
-                      itemBuilder: (BuildContext context, int index) {
-                        return CustomHerafiItemWidget(
-                          herafi: state.herafiList[index],
-                        );
-                      },
-                    )
-                  : Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+        if (state is GetHomeDataLoading) {
+          return const CustomHomeLoadingWidget();
+        }
 
-                        children: [
-                          SizedBox(height: 20),
-                          Center(
-                            child: Text(
-                              'لا يوجد حرفيين في هذا التصنيف',
-                              style: TextStyle(fontSize: 20),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                        ],
-                      ),
-                    )
-            : SizedBox();
+        if (state is HomeError) {
+          return CustomErrorWidget(
+            errorMessage: state.failure.message,
+            onRetry: () => context.read<HomeCubit>().getHomeData(),
+          );
+        }
+
+        if (state is HomeLoaded) {
+          if (state.herafiList.isEmpty) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.only(top: 20),
+                child: Text(
+                  'لا يوجد حرفيين في هذا التصنيف',
+                  style: TextStyle(fontSize: 20),
+                ),
+              ),
+            );
+          }
+
+          return ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(),
+            itemCount: state.herafiList.length,
+            separatorBuilder: (_, _) => const Divider(thickness: 0.8),
+            itemBuilder: (_, index) {
+              return CustomHerafiItemWidget(
+                herafi: state.herafiList[index],
+              );
+            },
+          );
+        }
+
+        return const SizedBox.shrink();
       },
     );
   }

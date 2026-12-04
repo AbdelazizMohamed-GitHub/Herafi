@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/constant/assets/herafi_image.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -50,28 +51,22 @@ class HomeScreen extends StatelessWidget {
         body: Builder(
           builder: (context) {
             return RefreshIndicator(
+              color: HerafiColors.darkBlueColor,
+              backgroundColor: HerafiColors.background,
               onRefresh: () async {
                 await context.read<HomeCubit>().getHomeData();
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.only(right: 16, bottom: 8),
                     child: Text('التصنيفات', style: HerafiStyles.text20Black),
                   ),
-
-                  SizedBox(height: 80, child: CustomCategoryList()),
-
-                  Divider(thickness: 1, color: Colors.black),
-                  Expanded(
-                    child: CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-
-                      slivers: [SliverFillRemaining(child: CustomHerafiList())],
-                    ),
-                  ),
+                  const SizedBox(height: 80, child: CustomCategoryList()),
+                  const Divider(thickness: 1, color: Colors.black),
+                  const Expanded(child: CustomHerafiList()),
                 ],
               ),
             );
