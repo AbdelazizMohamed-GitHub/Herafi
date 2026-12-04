@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/herafi_app.dart';
-import 'package:herafi_app/core/app/utils/app_keys.dart';
 import 'package:herafi_app/firebase_options.dart';
 import 'package:herafi_app/observer.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -12,10 +11,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   Bloc.observer = AppBlocObserver();
-  await Supabase.initialize(
-    url: AppKeys.supbaseUrl,
-    publishableKey: AppKeys.supbaseApiKey,
-  );
+  // await Supabase.initialize(
+  //   url: AppKeys.supbaseUrl,
+  //   publishableKey: AppKeys.supbaseApiKey,
+  // );
   setupServiceLocator();
   runApp(const HerafiApp());
 }
