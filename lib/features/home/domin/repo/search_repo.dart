@@ -1,9 +1,9 @@
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 
 abstract class SearchRepo {
-  List<HerafiModel> searchHerafi({
+  List<ServiceProviderModel> searchHerafi({
     required String query,
-    required List<HerafiModel> allHerafiList,
+    required List<ServiceProviderModel> allHerafiList,
     required String selectedCategory,
   });
 }

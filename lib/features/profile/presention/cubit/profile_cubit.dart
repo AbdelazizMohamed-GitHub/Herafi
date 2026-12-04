@@ -1,9 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
@@ -45,55 +43,49 @@ class ProfileCubit extends Cubit<ProfileState> {
     });
   }
 
-  
-Future<void> addReview({
-  required String herafiId,
-  required String userId,
-  required String userName,
-  required int rating,
-  required String comment,
-}) async {
-  emit(AddReviewLoading());
+  Future<void> addReview({
+    required String herafiId,
+    required String userId,
+    required String userName,
+    required int rating,
+    required String comment,
+  }) async {
+    emit(AddReviewLoading());
 
-  final result = await profileRepo.addReview(
-    herafiId: herafiId,
-    userId: userId,
-    userName: userName,
-    rating: rating,
-    comment: comment,
-  );
+    final result = await profileRepo.addReview(
+      herafiId: herafiId,
+      userId: userId,
+      userName: userName,
+      rating: rating,
+      comment: comment,
+    );
 
-  await result.fold<Future<void>>(
-    (failure) async {
-      emit(ProfileError(failure: failure));
-    },
-    (_) async {
-      // إرسال نجاح إضافة التقييم
-      emit(AddReviewSuccess());
+    await result.fold<Future<void>>(
+      (failure) async {
+        emit(ProfileError(failure: failure));
+      },
+      (_) async {
+        // إرسال نجاح إضافة التقييم
+        emit(AddReviewSuccess());
 
-      // تحديث بيانات الحرفي
-      final herafiResult = await profileRepo.getHerafiById(
-        herafiId: herafiId,
-      );
+        // تحديث بيانات الحرفي
+        final herafiResult = await profileRepo.getHerafiById(
+          herafiId: herafiId,
+        );
 
-      final updatedHerafi = herafiResult.fold<HerafiModel?>(
-        (_) => null,
-        (herafi) => herafi,
-      );
+        final updatedHerafi = herafiResult.fold<ServiceProviderModel?>(
+          (_) => null,
+          (herafi) => herafi,
+        );
 
-      // تحديث حالة التقييم
-      emit(
-        CheckUserReviewedLoaded(
-       
-          herafi: updatedHerafi, isReviewed: true,
-        ),
-      );
-    },
-  );
-}
+        // تحديث حالة التقييم
+        emit(CheckUserReviewedLoaded(herafi: updatedHerafi, isReviewed: true));
+      },
+    );
+  }
 
   Future<void> updateProfileData({
-    required HerafiModel herafi,
+    required ServiceProviderModel herafi,
     Uint8List? selectedImage,
   }) async {
     emit(UpdateProfileDataLoading());

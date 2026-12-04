@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
 abstract class ProfileRepo {
-  Future<Either<Failure, HerafiModel>> getHerafiData();
+  Future<Either<Failure, ServiceProviderModel>> getHerafiData();
 
-  Future<Either<Failure, HerafiModel>> getHerafiById({
+  Future<Either<Failure, ServiceProviderModel>> getHerafiById({
     required String herafiId,
   });
 
@@ -28,7 +28,7 @@ abstract class ProfileRepo {
 
   Future<Either<Failure, void>> updateProfileData({
     required Uint8List? selectedImage,
-    required HerafiModel herafi,
+    required ServiceProviderModel herafi,
   });
   Future<Either<Failure, void>> userLogout();
 }

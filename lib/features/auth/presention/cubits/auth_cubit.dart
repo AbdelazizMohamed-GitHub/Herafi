@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/auth/domin/auth_repo.dart';
 
 import 'auth_state.dart';
@@ -79,30 +79,30 @@ class AuthCubit extends Cubit<AuthState> {
   /// =========================
 
   Future<void> verifyOtpForSignIn(String otp) async {
-  emit(VerifyOtpLoading());
+    emit(VerifyOtpLoading());
 
-  final result = await authRepo.verifyOtp(otp: otp);
+    final result = await authRepo.verifyOtp(otp: otp);
 
-  await result.fold(
-    (failure) async {
-      emit(AuthError(failure: failure));
-    },
-    (userCredential) async {
-      _timer?.cancel();
-      _timer = null;
-      _isResendActive = false;
+    await result.fold(
+      (failure) async {
+        emit(AuthError(failure: failure));
+      },
+      (userCredential) async {
+        _timer?.cancel();
+        _timer = null;
+        _isResendActive = false;
 
-      final hasProfile = await authRepo.checkUserExists();
+        final hasProfile = await authRepo.checkUserExists();
 
-      if (hasProfile) {
-        emit(OtpVerified(userCredential: userCredential));
-      } else {
-        await FirebaseAuth.instance.signOut(); // مهم
-        emit(AuthError(failure: Failure(message: 'لا يوجد حساب لهذا الرقم')));
-      }
-    },
-  );
-}
+        if (hasProfile) {
+          emit(OtpVerified(userCredential: userCredential));
+        } else {
+          await FirebaseAuth.instance.signOut(); // مهم
+          emit(AuthError(failure: Failure(message: 'لا يوجد حساب لهذا الرقم')));
+        }
+      },
+    );
+  }
 
   Future<void> verifyOtp(String otp) async {
     final hasConnection = await authRepo.hasInternetConnection();
@@ -132,7 +132,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> createAccount({
     required String name,
-    required UserRole role,
+    required ServiceProviderRole role,
     required String job,
     required String phoneNumber,
   }) async {
@@ -145,11 +145,11 @@ class AuthCubit extends Cubit<AuthState> {
       return;
     }
 
-    final user = HerafiModel(
+    final user = ServiceProviderModel(
       id: FirebaseAuth.instance.currentUser!.uid,
       name: name,
       role: role,
-      jobTitle: role == UserRole.herafi ? [job] : [],
+      jobTitle: role == ServiceProviderRole.herafi ? [job] : [],
       location: '',
       phoneNumber: phoneNumber,
       imageUrl: '',

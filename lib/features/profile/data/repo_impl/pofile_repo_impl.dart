@@ -5,7 +5,8 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart' show HerafiModel;
+import 'package:herafi_app/core/app/model/service_provider_model.dart'
+    show ServiceProviderModel;
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
@@ -28,7 +29,7 @@ class ProfileRepoImpl implements ProfileRepo {
   }
 
   @override
-  Future<Either<Failure, HerafiModel>> getHerafiData() async {
+  Future<Either<Failure, ServiceProviderModel>> getHerafiData() async {
     try {
       final herafiModel = await userService.getHerafiData();
       if (herafiModel != null) {
@@ -44,7 +45,7 @@ class ProfileRepoImpl implements ProfileRepo {
   }
 
   @override
-  Future<Either<Failure, HerafiModel>> getHerafiById({
+  Future<Either<Failure, ServiceProviderModel>> getHerafiById({
     required String herafiId,
   }) async {
     try {
@@ -96,12 +97,8 @@ class ProfileRepoImpl implements ProfileRepo {
     required int rating,
     required String comment,
   }) async {
-    
-
     if (herafiId.isEmpty || userId.isEmpty) {
-      return const Left(
-        Failure(message: 'Herafi and user IDs are required.'),
-      );
+      return const Left(Failure(message: 'Herafi and user IDs are required.'));
     }
 
     try {
@@ -123,7 +120,7 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<Either<Failure, void>> updateProfileData({
     required Uint8List? selectedImage,
-    required HerafiModel herafi,
+    required ServiceProviderModel herafi,
   }) async {
     if (!await _hasInternetConnection()) {
       return const Left(Failure(message: 'No Internet Connection.'));
@@ -136,7 +133,6 @@ class ProfileRepoImpl implements ProfileRepo {
       );
 
       return const Right(null);
-    
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } on SocketException {
@@ -144,7 +140,6 @@ class ProfileRepoImpl implements ProfileRepo {
     } on TimeoutException {
       return const Left(Failure(message: 'No Internet Connection.'));
     } catch (e) {
-    
       return Left(Failure(message: e.toString()));
     }
   }

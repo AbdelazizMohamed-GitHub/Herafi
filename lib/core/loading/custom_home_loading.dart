@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -15,13 +15,14 @@ class CustomHomeLoadingWidget extends StatelessWidget {
         baseColor: Color.fromARGB(255, 211, 206, 206),
         duration: Duration(milliseconds: 1200),
       ),
-      child: IgnorePointer( // علشان الضغط ما يفتحش البروفايل
+      child: IgnorePointer(
+        // علشان الضغط ما يفتحش البروفايل
         child: ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: 8,
           itemBuilder: (context, index) =>
-              CustomHerafiItemWidget(herafi: HerafiModel.fake()),
+              CustomHerafiItemWidget(herafi: ServiceProviderModel.fake()),
         ),
       ),
     );

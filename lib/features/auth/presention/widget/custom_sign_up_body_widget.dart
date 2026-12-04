@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
@@ -27,7 +27,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
 
   final nameController = TextEditingController();
 
-  UserRole selectedRole = UserRole.herafi;
+  ServiceProviderRole selectedRole = ServiceProviderRole.herafi;
   String? selectedJob;
   String otp = '';
   final _formKey = GlobalKey<FormState>();
@@ -54,7 +54,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
         
 
           CheckboxListTile(
-            value: selectedRole == UserRole.herafi,
+            value: selectedRole == ServiceProviderRole.herafi,
             title: const Text('أنا حرفي'),
             subtitle: const Text('اختَر هذا الخيار لإضافة مهنتك'),
             controlAffinity: ListTileControlAffinity.leading,
@@ -64,8 +64,8 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               if (isCraftsman == null) return;
               setState(() {
                 selectedRole = isCraftsman
-                    ? UserRole.herafi
-                    : UserRole.user;
+                    ? ServiceProviderRole.herafi
+                    : ServiceProviderRole.user;
                 if (!isCraftsman) {
                   selectedJob = null;
                 }
@@ -76,7 +76,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 6),
 
           /// JOB
-          if (selectedRole == UserRole.herafi) ...[
+          if (selectedRole == ServiceProviderRole.herafi) ...[
             const Text('نوع الحرفة', style: HerafiStyles.text16BlackBold),
             const SizedBox(height: 8),
             CustomDropdownFormField(

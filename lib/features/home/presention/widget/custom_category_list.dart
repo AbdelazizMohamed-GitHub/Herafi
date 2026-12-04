@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/herfa_list.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 
@@ -22,7 +22,7 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
       builder: (context, state) {
         return ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: herfaList.length,
+          itemCount: AppList.herfaList.length,
 
           itemBuilder: (BuildContext context, int index) {
             return Padding(
@@ -37,7 +37,7 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                           selectedIndex = index;
                         });
                         await context.read<HomeCubit>().setSelectedCategory(
-                          herfaList[index].herfaName,
+                          AppList.herfaList[index].name,
                         );
                       },
                       child: Container(
@@ -51,12 +51,12 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                         decoration: BoxDecoration(
                           color: selectedIndex == index
                               ? HerafiColors.darkBlueColor
-                              : herfaList[index].herfaColor,
+                              : AppList.herfaList[index].color,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             width: 0.5,
                             color: Color.lerp(
-                              herfaList[index].herfaColor,
+                              AppList.herfaList[index].color,
                               Colors.black,
                               0.3,
                             )!,
@@ -64,7 +64,7 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                         ),
                         child: SvgPicture.asset(
                           fit: BoxFit.cover,
-                          herfaList[index].herfaImagePath,
+                          AppList.herfaList[index].imagePath,
                           colorFilter: selectedIndex == index
                               ? const ColorFilter.mode(
                                   HerafiColors.goldColor,
@@ -77,7 +77,7 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    herfaList[index].herfaName,
+                    AppList.herfaList[index].name,
                     style: HerafiStyles.text14BoldBlack,
                   ),
                 ],

@@ -6,7 +6,7 @@ import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/assets/herafi_image.dart';
+import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_category_list.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_list.dart';
@@ -41,7 +41,7 @@ class HomeScreen extends StatelessWidget {
                 : GestureDetector(
                     onTap: () => context.push(HerafiRoutes.profile),
                     child: const CircleAvatar(
-                      backgroundImage: AssetImage(HerafiImage.emptyUserPicture),
+                      backgroundImage: AssetImage(AppImage.emptyUserPicture),
                     ),
                   ),
             const SizedBox(width: 12),

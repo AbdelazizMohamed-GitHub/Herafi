@@ -21,7 +21,6 @@ class AddReviewBottomSheet extends StatefulWidget {
 class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
   final _commentController = TextEditingController();
   int _rating = 0;
-  bool _isSubmitting = false;
 
   @override
   void dispose() {

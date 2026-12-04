@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/supabase.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
@@ -10,7 +10,7 @@ class UserService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   String? get userId => FirebaseAuth.instance.currentUser?.uid ?? '';
-  Future<void> createUserProfile({required HerafiModel herafi}) async {
+  Future<void> createUserProfile({required ServiceProviderModel herafi}) async {
     await _firestore.collection('users').doc(userId).set(herafi.toMap());
   }
 
@@ -64,7 +64,7 @@ class UserService {
 
     await _firestore.runTransaction<void>((transaction) async {
       final craftsmanSnapshot = await transaction.get(craftsmanRef);
-     
+
       if (!craftsmanSnapshot.exists) {
         throw FirebaseException(
           plugin: 'cloud_firestore',
@@ -93,21 +93,23 @@ class UserService {
     });
   }
 
-  Future<HerafiModel?> getHerafiData() async {
+  Future<ServiceProviderModel?> getHerafiData() async {
     final doc = await _firestore.collection('users').doc(userId).get();
 
-    return HerafiModel.fromMap(doc.data()!);
+    return ServiceProviderModel.fromMap(doc.data()!);
   }
 
-  Future<HerafiModel?> getHerafiById({required String herafiId}) async {
+  Future<ServiceProviderModel?> getHerafiById({
+    required String herafiId,
+  }) async {
     final doc = await _firestore.collection('users').doc(herafiId).get();
     final data = doc.data();
 
-    return data == null ? null : HerafiModel.fromMap(data);
+    return data == null ? null : ServiceProviderModel.fromMap(data);
   }
 
   Future<void> updateProfileData({
-    required HerafiModel herafi,
+    required ServiceProviderModel herafi,
     required Uint8List? selectedImage,
   }) async {
     if (userId == null) {

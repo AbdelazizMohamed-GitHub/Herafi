@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/home/domin/repo/search_repo.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_state.dart'
     show
@@ -17,7 +17,7 @@ class SearchCubit extends Cubit<SearchState> {
   SearchSortOption _sortOption = SearchSortOption.newest;
   double? _currentLatitude;
   double? _currentLongitude;
-  List<HerafiModel> _searchResults = [];
+  List<ServiceProviderModel> _searchResults = [];
 
   void clearSearch() {
     _searchResults = [];
@@ -26,7 +26,7 @@ class SearchCubit extends Cubit<SearchState> {
 
   void searchHerafi({
     required String query,
-    required List<HerafiModel> allHerafiList,
+    required List<ServiceProviderModel> allHerafiList,
     required String selectedCategory,
   }) {
     emit(SearchInitial());
@@ -60,7 +60,7 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
-  List<HerafiModel> _sortResults(List<HerafiModel> results) {
+  List<ServiceProviderModel> _sortResults(List<ServiceProviderModel> results) {
     final indexedResults = results.asMap().entries.toList();
     indexedResults.sort((first, second) {
       final comparison = switch (_sortOption) {
@@ -80,13 +80,16 @@ class SearchCubit extends Cubit<SearchState> {
     return indexedResults.map((entry) => entry.value).toList();
   }
 
-  int _compareDistance(HerafiModel first, HerafiModel second) {
+  int _compareDistance(
+    ServiceProviderModel first,
+    ServiceProviderModel second,
+  ) {
     return _distanceFromCurrentPosition(
       first,
     ).compareTo(_distanceFromCurrentPosition(second));
   }
 
-  double _distanceFromCurrentPosition(HerafiModel herafi) {
+  double _distanceFromCurrentPosition(ServiceProviderModel herafi) {
     final latitude = herafi.latitude;
     final longitude = herafi.longitude;
     final currentLatitude = _currentLatitude;

@@ -1,5 +1,5 @@
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 
 class HomeState {}
 
@@ -13,7 +13,7 @@ class ChangeCategoryState extends HomeState {
 class GetHomeDataLoading extends HomeState {}
 
 class HomeLoaded extends HomeState {
-  final List<HerafiModel> herafiList;
+  final List<ServiceProviderModel> herafiList;
   HomeLoaded({required this.herafiList});
 }
 

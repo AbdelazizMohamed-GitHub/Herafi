@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
@@ -22,7 +22,7 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
     required this.herafi,
     required this.selectedImage,
   });
-  final HerafiModel herafi;
+  final ServiceProviderModel herafi;
   final Uint8List? selectedImage;
   @override
   State<CustomEditProfileBodyWidget> createState() =>
@@ -37,7 +37,7 @@ class _CustomEditProfileBodyWidgetState
   void initState() {
     super.initState();
 
-    if (widget.herafi.role == UserRole.herafi) {
+    if (widget.herafi.role == ServiceProviderRole.herafi) {
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
       locationController.text = widget.herafi.location ?? '';

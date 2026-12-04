@@ -1,7 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/constant/herfa_list.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class CustomDropdownFormField extends StatefulWidget {
   const CustomDropdownFormField({
@@ -28,13 +28,13 @@ class _CustomDropdownFormFieldState extends State<CustomDropdownFormField> {
       decoration: InputDecoration(
         fillColor: Colors.white,
         filled: true,
-        hintText: "اختر حرفتك",
+        hintText: "اختر تخصصك",
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      items: herfaList.skip(1).map((harfa) {
+      items: AppList.herfaList.skip(1).map((harfa) {
         return DropdownMenuItem<String>(
-          value: harfa.herfaName,
-          child: Text(harfa.herfaName),
+          value: harfa.name,
+          child: Text(harfa.name),
         );
       }).toList(),
       onChanged: (value) {
@@ -47,7 +47,7 @@ class _CustomDropdownFormFieldState extends State<CustomDropdownFormField> {
           widget.validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return 'الرجاء إدخال نوع الحرفة';
+              return 'الرجاء إدخال التخصص';
             }
             return null;
           },

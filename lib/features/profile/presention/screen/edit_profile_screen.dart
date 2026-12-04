@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_header_widget.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key, required this.herafi});
-  final HerafiModel herafi;
+  final ServiceProviderModel herafi;
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();

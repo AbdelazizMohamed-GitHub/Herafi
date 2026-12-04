@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/features/home/data/repo_impl/search_repo_impl.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
@@ -90,7 +90,7 @@ void main() {
 Widget _searchScreen(SearchCubit searchCubit) {
   return BlocProvider<SearchCubit>.value(
     value: searchCubit,
-    child:  MaterialApp(
+    child: MaterialApp(
       home: Scaffold(
         body: Column(
           children: [
@@ -98,7 +98,8 @@ Widget _searchScreen(SearchCubit searchCubit) {
               recentHerafis: [],
               isHistoryLoading: false,
               historyLoadFailed: false,
-              onClearHistory: _noop, onHerafiSelected: (HerafiModel value) {  },
+              onClearHistory: _noop,
+              onHerafiSelected: (ServiceProviderModel value) {},
             ),
           ],
         ),
@@ -114,7 +115,7 @@ List<String?> _resultNames(WidgetTester tester) {
       .toList();
 }
 
-HerafiModel _herafi({
+ServiceProviderModel _herafi({
   required String id,
   required String name,
   required double rating,
@@ -122,7 +123,7 @@ HerafiModel _herafi({
   double? latitude,
   double? longitude,
 }) {
-  return HerafiModel(
+  return ServiceProviderModel(
     id: id,
     name: name,
     jobTitle: const ['نجار'],

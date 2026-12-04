@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
-import 'package:herafi_app/core/constant/herfa_list.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
@@ -15,7 +15,7 @@ import 'package:herafi_app/features/home/presention/widget/custom_search_field.d
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key, required this.herafiList});
 
-  final List<HerafiModel> herafiList;
+  final List<ServiceProviderModel> herafiList;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -55,12 +55,11 @@ class _SearchScreenState extends State<SearchScreen> {
     } on Exception {
       if (mounted) {
         CustomSnackBarWidget.showToast(message: 'تعذر مسح سجل البحث');
-       
       }
     }
   }
 
-  void _onHerafiSelected(HerafiModel herafi) {
+  void _onHerafiSelected(ServiceProviderModel herafi) {
     unawaited(_recentHerafiService.record(herafi.id));
   }
 
@@ -73,7 +72,7 @@ class _SearchScreenState extends State<SearchScreen> {
     cubit.searchHerafi(
       query: query,
       allHerafiList: widget.herafiList,
-      selectedCategory: herfaList[categoryIndex].herfaName,
+      selectedCategory: AppList.herfaList[categoryIndex].name,
     );
   }
 
@@ -102,7 +101,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
-                        itemCount: herfaList.length,
+                        itemCount: AppList.herfaList.length,
                         separatorBuilder: (_, _) => const SizedBox(width: 8),
                         itemBuilder: (context, index) {
                           return CustomCategorySearchItem(
@@ -127,7 +126,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
                       final recentHerafis = _recentHerafiService.recentHerafiIds
                           .map((id) => herafisById[id])
-                          .whereType<HerafiModel>()
+                          .whereType<ServiceProviderModel>()
                           .toList();
 
                       return CustomSearchResultList(

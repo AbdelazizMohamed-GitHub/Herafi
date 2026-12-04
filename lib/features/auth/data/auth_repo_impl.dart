@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/auth/domin/auth_repo.dart';
@@ -47,7 +47,7 @@ class AuthRepoImpl implements AuthRepo {
 
   @override
   Future<Either<Failure, void>> createAccount({
-    required HerafiModel herafi,
+    required ServiceProviderModel herafi,
   }) async {
     try {
       await userService.createUserProfile(herafi: herafi);

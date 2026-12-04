@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/home/domin/repo/home_repo.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 
@@ -7,7 +7,8 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit({required this.homeRepo}) : super(HomeInitial());
   final HomeRepo homeRepo;
   String selectedCategory = 'الكل';
-  List<HerafiModel> allHerafiList = []; // المتغير لتخزين قائمة الحرفيين
+  List<ServiceProviderModel> allHerafiList =
+      []; // المتغير لتخزين قائمة الحرفيين
 
   // المتغير لتخزين التصنيف المحدد
   Future<void> setSelectedCategory(String category) async {

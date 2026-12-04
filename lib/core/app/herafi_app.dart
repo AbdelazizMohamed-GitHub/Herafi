@@ -13,7 +13,7 @@ class HerafiApp extends StatelessWidget {
       builder: (context, child) {
         return Directionality(textDirection: TextDirection.rtl, child: child!);
       },
-      routerConfig: herafiRouter,
+      routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
       title: 'حـرفـي',
     );

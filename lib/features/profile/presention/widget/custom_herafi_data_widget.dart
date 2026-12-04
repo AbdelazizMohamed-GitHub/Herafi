@@ -1,19 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomHerafiDataWidget extends StatelessWidget {
-  const CustomHerafiDataWidget({
-    super.key,
-    required this.herafi,
-  
-  });
+  const CustomHerafiDataWidget({super.key, required this.herafi});
 
-  final HerafiModel herafi;
-
-  
+  final ServiceProviderModel herafi;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +23,9 @@ class CustomHerafiDataWidget extends StatelessWidget {
             ontap: () {},
           ),
           CustomProfileDetailTileWidget(
-            icon: herafi.latitude != null && herafi.longitude != null?( Icons.location_on):Icons.location_off,
+            icon: herafi.latitude != null && herafi.longitude != null
+                ? (Icons.location_on)
+                : Icons.location_off,
             label: 'الموقع',
             value: herafi.location?.trim().isNotEmpty == true
                 ? herafi.location!
@@ -58,7 +54,6 @@ class CustomHerafiDataWidget extends StatelessWidget {
                     }
                   },
           ),
-          
         ],
       ),
     );

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/services/location_service.dart';
@@ -12,10 +12,10 @@ import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/sea
 
 extension on SearchSortOption {
   String get label => switch (this) {
-        SearchSortOption.newest => 'الأحدث',
-        SearchSortOption.rating => 'الأعلى تقييماً',
-        SearchSortOption.distance => 'الأقرب',
-      };
+    SearchSortOption.newest => 'الأحدث',
+    SearchSortOption.rating => 'الأعلى تقييماً',
+    SearchSortOption.distance => 'الأقرب',
+  };
 }
 
 class CustomSearchResultList extends StatefulWidget {
@@ -28,11 +28,11 @@ class CustomSearchResultList extends StatefulWidget {
     required this.onHerafiSelected,
   });
 
-  final List<HerafiModel> recentHerafis;
+  final List<ServiceProviderModel> recentHerafis;
   final bool isHistoryLoading;
   final bool historyLoadFailed;
   final VoidCallback onClearHistory;
-  final ValueChanged<HerafiModel> onHerafiSelected;
+  final ValueChanged<ServiceProviderModel> onHerafiSelected;
 
   @override
   State<CustomSearchResultList> createState() => _CustomSearchResultListState();
@@ -43,7 +43,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
   SearchSortOption _sortOption = SearchSortOption.newest;
   bool _isLocating = false;
 
-  void _openHerafi(HerafiModel herafi) {
+  void _openHerafi(ServiceProviderModel herafi) {
     FocusScope.of(context).unfocus();
     widget.onHerafiSelected(herafi);
     context.push(HerafiRoutes.profile, extra: herafi);
@@ -64,10 +64,10 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
       setState(() => _sortOption = option);
       context.read<SearchCubit>().sortSearchResults(
-            sortOption: option,
-            currentLatitude: position.latitude,
-            currentLongitude: position.longitude,
-          );
+        sortOption: option,
+        currentLatitude: position.latitude,
+        currentLongitude: position.longitude,
+      );
     } on CurrentLocationException catch (error) {
       if (!mounted) return;
       LocationFailure.show(
@@ -95,7 +95,9 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                 _isLocating && option == SearchSortOption.distance;
 
             return ChoiceChip(
-              label: Text(isDistanceLoading ? 'جاري تحديد موقعك...' : option.label),
+              label: Text(
+                isDistanceLoading ? 'جاري تحديد موقعك...' : option.label,
+              ),
               selected: _sortOption == option,
               onSelected: _isLocating
                   ? null
@@ -109,7 +111,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
     );
   }
 
-  Widget _buildSearchResults(List<HerafiModel> results) {
+  Widget _buildSearchResults(List<ServiceProviderModel> results) {
     return Column(
       children: [
         _buildSortChips(),
@@ -195,10 +197,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
     if (widget.recentHerafis.isEmpty) {
       return const Center(
-        child: Text(
-          'ابدأ بالبحث عن الحرفيين',
-          style: TextStyle(fontSize: 16),
-        ),
+        child: Text('ابدأ بالبحث عن الحرفيين', style: TextStyle(fontSize: 16)),
       );
     }
 

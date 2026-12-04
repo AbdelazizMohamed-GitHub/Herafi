@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
@@ -18,7 +18,7 @@ class CustomReviewButton extends StatelessWidget {
   });
 
   final ProfileState state;
-  final HerafiModel herafi;
+  final ServiceProviderModel herafi;
 
   @override
   Widget build(BuildContext context) {

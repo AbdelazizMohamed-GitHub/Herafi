@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/assets/herafi_image.dart';
+import 'package:herafi_app/core/constant/assets/app_image.dart';
 
 class AuthAppBarWidget extends StatelessWidget {
   const AuthAppBarWidget({super.key, required this.appbarTitle});
@@ -34,9 +34,7 @@ class AuthAppBarWidget extends StatelessWidget {
         ),
         background: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(HerafiImage.logoLight, width: 250, height: 250),
-          ],
+          children: [Image.asset(AppImage.logoLight, width: 250, height: 250)],
         ),
       ),
     );

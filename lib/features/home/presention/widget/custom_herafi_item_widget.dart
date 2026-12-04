@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
@@ -10,7 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 class CustomHerafiItemWidget extends StatelessWidget {
   const CustomHerafiItemWidget({super.key, required this.herafi});
-  final HerafiModel herafi;
+  final ServiceProviderModel herafi;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +68,9 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                      CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle??[]),
+                      CustomHerafiJobtitleWidget(
+                        jobTitle: herafi.jobTitle ?? [],
+                      ),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

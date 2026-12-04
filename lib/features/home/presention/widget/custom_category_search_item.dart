@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/herfa_list.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class CustomCategorySearchItem extends StatelessWidget {
   const CustomCategorySearchItem({
@@ -28,13 +28,12 @@ class CustomCategorySearchItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
-          herfaList[index].herfaName,
+          AppList.herfaList[index].name,
           style: currentIndex == index
               ? HerafiStyles.text16BoldWhite
               : HerafiStyles.text16BlackBold,
         ),
       ),
     );
-    
   }
 }

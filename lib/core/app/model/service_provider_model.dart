@@ -1,14 +1,15 @@
-enum UserRole {
-  user,
-  herafi;
+enum ServiceProviderRole {
+  doctor,
+  herafi,
+  driver,
+  user
 
-  const UserRole();
 }
 
-class HerafiModel {
+class ServiceProviderModel {
   final String id;
   final String name;
-  final UserRole role;
+  final ServiceProviderRole role;
   final List<String>? jobTitle;
   final String? location;
   final double? latitude;
@@ -19,10 +20,10 @@ class HerafiModel {
   final int reviewsCount;
   final DateTime createdAt;
 
-  const HerafiModel({
+  const ServiceProviderModel({
     required this.id,
     required this.name,
-    this.role = UserRole.herafi,
+    this.role = ServiceProviderRole.herafi,
     this.jobTitle,
     this.location,
     this.latitude,
@@ -34,10 +35,10 @@ class HerafiModel {
     required this.createdAt,
   });
 
-  HerafiModel copyWith({
+  ServiceProviderModel copyWith({
     String? id,
     String? name,
-    UserRole? role,
+    ServiceProviderRole? role,
     List<String>? jobTitle,
     String? location,
     double? latitude,
@@ -48,7 +49,7 @@ class HerafiModel {
     int? reviewsCount,
     DateTime? createdAt,
   }) {
-    return HerafiModel(
+    return ServiceProviderModel(
       id: id ?? this.id,
       name: name ?? this.name,
       role: role ?? this.role,
@@ -88,13 +89,13 @@ class HerafiModel {
     };
   }
 
-  factory HerafiModel.fromMap(Map<String, dynamic> map) {
-    return HerafiModel(
+  factory ServiceProviderModel.fromMap(Map<String, dynamic> map) {
+    return ServiceProviderModel(
       id: map['id'] ?? '',
       name: map['name'] ?? '',
-      role: UserRole.values.firstWhere(
+      role: ServiceProviderRole.values.firstWhere(
         (e) => e.name == map['role'],
-        orElse: () => UserRole.herafi,
+        orElse: () => ServiceProviderRole.herafi,
       ),
       jobTitle: List<String>.from(map['jobTitle'] ?? []),
       location: map['location'] ?? 'لا يوجد عنوان',
@@ -107,10 +108,10 @@ class HerafiModel {
       createdAt: DateTime.parse(map['createdAt']),
     );
   }
-  static HerafiModel fake() => HerafiModel(
+  static ServiceProviderModel fake() => ServiceProviderModel(
     id: '1',
     name: 'Abdelaziz Mohamed',
-    role: UserRole.herafi,
+    role: ServiceProviderRole.herafi,
     jobTitle: ['Flutter Dev'],
     location: 'Elshomot, banha ,Qlubia',
     latitude: 37.7749,

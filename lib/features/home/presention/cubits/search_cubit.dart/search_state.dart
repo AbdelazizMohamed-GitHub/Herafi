@@ -1,4 +1,4 @@
-import 'package:herafi_app/core/app/model/herafi_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 
 enum SearchSortOption { newest, rating, distance }
 
@@ -12,7 +12,7 @@ class ChangeSelectedCategory extends SearchState {
 }
 
 class SearchSucess extends SearchState {
-  final List<HerafiModel> searchResults;
+  final List<ServiceProviderModel> searchResults;
   SearchSucess({required this.searchResults});
 }
 

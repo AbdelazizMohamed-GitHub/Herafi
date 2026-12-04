@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/constant/assets/herafi_image.dart';
+import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomImageLoading extends StatelessWidget {
@@ -17,7 +17,7 @@ class CustomImageLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     return imageUrl == null || imageUrl!.isEmpty
         ? Image.asset(
-            HerafiImage.emptyUserPicture,
+            AppImage.emptyUserPicture,
             fit: BoxFit.cover,
             width: width,
             height: height,
@@ -31,7 +31,7 @@ class CustomImageLoading extends StatelessWidget {
                 Skeletonizer(
                   enabled: true,
                   child: Image.asset(
-                    HerafiImage.emptyUserPicture,
+                    AppImage.emptyUserPicture,
                     fit: BoxFit.cover,
                     width: width,
                     height: height,
