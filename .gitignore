@@ -45,3 +45,4 @@ app.*.map.json
 /android/app/release
 .widget_preview/
 lib/testApp
+lib/core/app/utils/app_keys.dart
