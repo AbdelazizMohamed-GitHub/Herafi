@@ -1,4 +1,4 @@
-enum ServiceProviderRole { herafi, doctor, driver, emergency, user }
+enum ServiceProviderRole { herafi, doctor, emergency, user }
 
 class ServiceProviderModel {
   final String id;
@@ -62,6 +62,7 @@ class ServiceProviderModel {
   Map<String, dynamic> toMap() {
     return {
       ...toProfileMap(),
+      'createdAt': createdAt.toIso8601String(),
       'role': role.name,
       'rating': rating,
       'reviewsCount': reviewsCount,
@@ -71,6 +72,7 @@ class ServiceProviderModel {
   Map<String, dynamic> toProfileMap() {
     return {
       'id': id,
+      'uid': id,
       'name': name,
       'jobTitle': jobTitle,
       'location': location,
@@ -78,13 +80,13 @@ class ServiceProviderModel {
       'longitude': longitude,
       'phoneNumber': phoneNumber,
       'imageUrl': imageUrl,
-      'createdAt': createdAt.toIso8601String(),
     };
   }
 
   factory ServiceProviderModel.fromMap(Map<String, dynamic> map) {
+    final rawCreatedAt = map['createdAt'];
     return ServiceProviderModel(
-      id: map['id'] ?? '',
+      id: map['id'] ?? map['uid'] ?? '',
       name: map['name'] ?? '',
       role: ServiceProviderRole.values.firstWhere(
         (e) => e.name == map['role'],
@@ -95,10 +97,12 @@ class ServiceProviderModel {
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
       phoneNumber: map['phoneNumber'] ?? '',
-      imageUrl: map['imageUrl'] ?? '',
+      imageUrl: map['imageUrl'] ?? map['photoUrl'] ?? '',
       rating: (map['rating'] as num?)?.toDouble() ?? 0,
       reviewsCount: (map['reviewsCount'] as num?)?.toInt() ?? 0,
-      createdAt: DateTime.parse(map['createdAt']),
+      createdAt: rawCreatedAt is DateTime
+          ? rawCreatedAt
+          : DateTime.parse(rawCreatedAt as String),
     );
   }
   static ServiceProviderModel fake() => ServiceProviderModel(

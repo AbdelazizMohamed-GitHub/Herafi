@@ -30,5 +30,4 @@ abstract class ProfileRepo {
     required Uint8List? selectedImage,
     required ServiceProviderModel herafi,
   });
-  Future<Either<Failure, void>> userLogout();
 }

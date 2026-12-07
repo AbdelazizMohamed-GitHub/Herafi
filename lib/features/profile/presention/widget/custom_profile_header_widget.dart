@@ -9,12 +9,13 @@ import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_button.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomProfileHeaderWidget extends StatelessWidget {
-  const CustomProfileHeaderWidget({super.key, required this.herafi});
+  const CustomProfileHeaderWidget({super.key, required this.serviceProvider});
 
-  final ServiceProviderModel herafi;
+  final ServiceProviderModel serviceProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             backgroundColor: Colors.white,
             child: ClipOval(
               child: CustomImageLoading(
-                imageUrl: herafi.imageUrl,
+                imageUrl: serviceProvider.imageUrl,
                 width: 195,
                 height: 195,
               ),
@@ -46,15 +47,15 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(herafi.name, style: HerafiStyles.text20White),
+              Text(serviceProvider.name, style: HerafiStyles.text20White),
               const SizedBox(width: 4),
-              if (herafi.reviewsCount > 10&& herafi.rating >= 4)
+              if (serviceProvider.reviewsCount > 10&& serviceProvider.rating >= 4)
                 Icon(Icons.verified, color: HerafiColors.goldColor, size: 20),
             ],
           ),
-          const SizedBox(height: 4),
-          if (herafi.role == ServiceProviderRole.herafi)
-            CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle!),
+          
+          if (serviceProvider.role != ServiceProviderRole.user)
+            CustomHerafiJobtitleWidget(jobTitle: serviceProvider.jobTitle!),
           const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -65,13 +66,13 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                 color: Colors.amber,
                 unratedColor: Colors.white,
 
-                initialRating: herafi.rating ,
+                initialRating: serviceProvider.rating ,
                 itemSize: 20,
                 allowHalfRating: true,
               ),
               const SizedBox(width: 4),
               Text(
-                ' ( ${herafi.reviewsCount} )',
+                ' ( ${serviceProvider.reviewsCount} )',
                 style: HerafiStyles.text16BoldWhite,
               ),
             ],
@@ -86,7 +87,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                 buttonColor: HerafiColors.background,
                 buttonIcon: const Icon(Icons.phone),
                 onTap: () {
-                  final phoneUrl = Uri.parse('tel:${herafi.phoneNumber}');
+                  final phoneUrl = Uri.parse('tel:${serviceProvider.phoneNumber}');
                   launchUrl(phoneUrl);
                 },
               ),
@@ -96,7 +97,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                 buttonTextStyle: HerafiStyles.text20White,
                 buttonColor: HerafiColors.goldColor,
                 buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                onTap: () => HerafiFunctions.openWhatsApp(herafi.phoneNumber),
+                onTap: () => HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
               ),
             ],
           ),

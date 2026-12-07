@@ -17,8 +17,16 @@ class HerfaService {
     }
 
     final snapshot = await query.get();
-    return snapshot.docs
-        .map((doc) => ServiceProviderModel.fromMap(doc.data()))
-        .toList();
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      data['id'] ??= data['uid'] ?? doc.id;
+      data['imageUrl'] ??= data['photoUrl'] ?? '';
+      final createdAt = data['createdAt'];
+      if (createdAt is Timestamp) {
+        data['createdAt'] = createdAt.toDate().toIso8601String();
+      }
+
+      return ServiceProviderModel.fromMap(data);
+    }).toList();
   }
 }

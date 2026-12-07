@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
-import 'package:herafi_app/core/widget/custom_otp_widget.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_phone_otp_widget.dart';
 
 class CustomSignUpBodyWidget extends StatefulWidget {
   const CustomSignUpBodyWidget({super.key});
@@ -22,16 +20,32 @@ class CustomSignUpBodyWidget extends StatefulWidget {
 }
 
 class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
-  bool otpSent = false;
-  bool verified = false;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late final TextEditingController _nameController;
+  final TextEditingController _phoneController = TextEditingController();
+  Sector _selectedSector = Sector.herafi;
+  String? _selectedJob;
 
-  final nameController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController();
+  }
 
-  ServiceProviderRole selectedRole = ServiceProviderRole.herafi;
-  String? selectedJob;
-  String otp = '';
-  final _formKey = GlobalKey<FormState>();
-  String phoneNumber = '';
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  String? _validatePhone(String? value) {
+    final phone = value?.trim() ?? '';
+    if (_selectedSector == Sector.herafi || phone.isNotEmpty) {
+      return AppValidate.phone(phone);
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,131 +54,104 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// NAME
-          const Text('الاسم ثلاثي', style: HerafiStyles.text16BlackBold),
+          const Text('الاسم', style: HerafiStyles.text16BlackBold),
           const SizedBox(height: 4),
-
           CustomTextForm(
-            textController: nameController,
+            textController: _nameController,
             pIcon: Icons.person,
             text: 'ادخل اسمك',
             kType: TextInputType.name,
-          ),
-
-        
-
-          CheckboxListTile(
-            value: selectedRole == ServiceProviderRole.herafi,
-            title: const Text('أنا حرفي'),
-            subtitle: const Text('اختَر هذا الخيار لإضافة مهنتك'),
-            controlAffinity: ListTileControlAffinity.leading,
-            contentPadding: EdgeInsets.zero,
-            activeColor: HerafiColors.goldColor,
-            onChanged: (isCraftsman) {
-              if (isCraftsman == null) return;
-              setState(() {
-                selectedRole = isCraftsman
-                    ? ServiceProviderRole.herafi
-                    : ServiceProviderRole.user;
-                if (!isCraftsman) {
-                  selectedJob = null;
-                }
-              });
-            },
-          ),
-
-          const SizedBox(height: 6),
-
-          /// JOB
-          if (selectedRole == ServiceProviderRole.herafi) ...[
-            const Text('نوع الحرفة', style: HerafiStyles.text16BlackBold),
-            const SizedBox(height: 8),
-            CustomDropdownFormField(
-              onChanged: (value) {
-                selectedJob = value;
-              },
-            ),
-            const SizedBox(height: 12),
-          ],
-
-          /// PHONE + SEND OTP
-          CustomPhoneOtpWidget(
-            formKey: _formKey,
-            phoneChanged: (val) {
-              phoneNumber = val;
-            },
-          ),
-          CustomOtpWidget(
-            otpSent: otpSent,
-
-            onCompleted: (value) async {
-              await context.read<AuthCubit>().verifyOtp(value);
-            },
+            validator: AppValidate.name,
           ),
           const SizedBox(height: 12),
-
-          /// CREATE ACCOUNT
+          const Text('الفئة', style: HerafiStyles.text16BlackBold),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: Sector.values.map((sector) {
+              final isSelected = sector == _selectedSector;
+              return ChoiceChip(
+                label: Text(AppList.serviceList[sector.index].name),
+                selected: isSelected,
+                showCheckmark: true,
+                checkmarkColor: Colors.white,
+                selectedColor: HerafiColors.darkBlueColor,
+                labelStyle: isSelected
+                    ? HerafiStyles.text16BoldWhite
+                    : HerafiStyles.text16BlackBold,
+                onSelected: (selected) {
+                  if (!selected) return;
+                  setState(() {
+                    _selectedSector = sector;
+                    _selectedJob = null;
+                  });
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          const Text('التخصص', style: HerafiStyles.text16BlackBold),
+          const SizedBox(height: 8),
+          CustomDropdownFormField(
+            key: ValueKey(_selectedSector),
+            categories: _selectedSector.categories
+                .where((category) => category.name != 'الكل')
+                .toList(),
+            onChanged: (value) => _selectedJob = value,
+          ),
+          const SizedBox(height: 12),
+          Text('رقم الهاتف (مطلوب )', style: HerafiStyles.text16BlackBold),
+          const SizedBox(height: 4),
+          CustomTextForm(
+            textController: _phoneController,
+            pIcon: Icons.phone,
+            text: 'رقم الهاتف',
+            kType: TextInputType.phone,
+            validator: _validatePhone,
+          ),
+          const SizedBox(height: 16),
           BlocConsumer<AuthCubit, AuthState>(
             listener: (context, state) {
-              if (state is AuthError) {
-                CustomSnackBarWidget.show(
-                  context,
-                  message: state.failure.message,
-                  type: SnackBarType.error,
-                );
-              }
-              if (state is OtpSent) {
-                setState(() {
-                  otpSent = true;
-                });
-              } else if (state is VerifyOtpLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جارٍ التحقق من الكود...',
-                );
-              } else if (state is OtpVerified) {
-                verified = true;
-
-                CustomSnackBarWidget.show(
-                  context,
-                  message: 'تم التحقق بنجاح',
-                  type: SnackBarType.success,
-                );
-              } else if (state is AuthError) {
-                CustomSnackBarWidget.show(
-                  type: SnackBarType.error,
-                  context,
-                  message: state.failure.message,
-                );
-              } else if (state is CreateAccountSuccess) {
-                context.push(HerafiRoutes.home);
+              if (state is AuthSuccess && state.profileCompleted) {
+                context.go(HerafiRoutes.home);
               }
             },
             builder: (context, state) {
-              return CustomButton(
-                onPressed: verified
-                    ? () async {
-                        if (_formKey.currentState!.validate()) {
-                          await context.read<AuthCubit>().createAccount(
-                            name: nameController.text,
-                            role: selectedRole,
-                            job: selectedJob ?? '',
-                            phoneNumber: phoneNumber,
-                          );
-                        }
-                      }
-                    : () {
-                        CustomSnackBarWidget.show(
-                          type: SnackBarType.error,
-                          context,
-                          message: 'يجب التحقق من الكود اولا',
-                        );
-                      },
-                text: state is CreateAccountLoading
-                    ? 'جاري التحميل'
-                    : 'إنشاء حساب',
-                color: HerafiColors.goldColor,
-                textStyle: HerafiStyles.text20White,
+              final isLoading = state is AuthLoading;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (state is AuthError) ...[
+                    Text(
+                      state.failure.message,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  CustomButton(
+                    onPressed: isLoading
+                        ? null
+                        : () async {
+                            if (!_formKey.currentState!.validate()) return;
+                            final selectedJob = _selectedJob;
+                            if (selectedJob == null) return;
+
+                            await context.read<AuthCubit>().createAccount(
+                              name: _nameController.text.trim(),
+                              role: _selectedSector.role,
+                              job: selectedJob,
+                              phoneNumber: _phoneController.text.trim(),
+                            );
+                          },
+                    text: isLoading
+                        ? 'جارٍ إنشاء الحساب...'
+                        : 'إنشاء الحساب باستخدام Google',
+                    color: HerafiColors.goldColor,
+                    textStyle: HerafiStyles.text20White,
+                  ),
+                ],
               );
             },
           ),

@@ -2,12 +2,16 @@ import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit({required this.profileRepo}) : super(ProfileInitial());
+  ProfileCubit({required this.profileRepo, required this.authRepo})
+    : super(ProfileInitial());
+
   final ProfileRepo profileRepo;
+  final AuthRepo authRepo;
 
   Future<void> getHerafiData() async {
     emit(GetProfileDataLoading());
@@ -73,13 +77,15 @@ class ProfileCubit extends Cubit<ProfileState> {
           herafiId: herafiId,
         );
 
-        final updatedHerafi = herafiResult.fold<ServiceProviderModel?>(
-          (_) => null,
-          (herafi) => herafi,
+        herafiResult.fold(
+          (failure) => emit(ProfileError(failure: failure)),
+          (updatedHerafi) => emit(
+            CheckUserReviewedLoaded(
+              herafi: updatedHerafi,
+              isReviewed: true,
+            ),
+          ),
         );
-
-        // تحديث حالة التقييم
-        emit(CheckUserReviewedLoaded(herafi: updatedHerafi, isReviewed: true));
       },
     );
   }
@@ -100,7 +106,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> userLogout() async {
-    final result = await profileRepo.userLogout();
+    final result = await authRepo.signOut();
     result.fold(
       (failure) => emit(ProfileError(failure: failure)),
       (_) => emit(ProfileLoggedOut()),

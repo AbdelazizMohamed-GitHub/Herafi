@@ -4,99 +4,67 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/widget/custom_otp_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_phone_otp_widget.dart';
 
-class CustomSignInBodyWidget extends StatefulWidget {
+class CustomSignInBodyWidget extends StatelessWidget {
   const CustomSignInBodyWidget({super.key});
 
   @override
-  State<CustomSignInBodyWidget> createState() => _CustomSignInBodyWidgetState();
-}
-
-class _CustomSignInBodyWidgetState extends State<CustomSignInBodyWidget> {
-  final GlobalKey<FormState> _formKey = GlobalKey();
-  String phoneNumber = '';
-
-  bool otpSent = false;
-  bool verified = false;
-  String otp = '';
-
-  @override
   Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return BlocConsumer<AuthCubit, AuthState>(
+      listener: (context, state) {
+        if (state is AuthError) {
+          CustomSnackBarWidget.showToast(
+            message: state.failure.message,
+            type: SnackBarType.error,
+          );
+        }
+        if (state is AuthSuccess) {
+          context.go(HerafiRoutes.home);
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
 
-        children: [
-          const SizedBox(height: 16),
-
-          CustomPhoneOtpWidget(
-            formKey: _formKey,
-            phoneChanged: (val) {
-              phoneNumber = val;
-            },
-          ),
-          CustomOtpWidget(
-            otpSent: otpSent,
-
-            onCompleted: (value) async {
-              otp = value;
-
-              // No verification logic here, just a placeholder for OTP completion
-            },
-          ),
-
-          const SizedBox(height: 20),
-
-          BlocListener<AuthCubit, AuthState>(
-            listener: (context, state) {
-              if (state is AuthError) {
-                CustomSnackBarWidget.show(
-                  context,
-                  message: state.failure.message,
-                  type: SnackBarType.error,
-                );
-              } else if (state is OtpSent) {
-                setState(() {
-                  otpSent = true;
-                });
-              } else if (state is OtpVerified) {
-                verified = true;
-                context.go(HerafiRoutes.home);
-              } else if (state is VerifyOtpLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جارٍ التحقق من كود التحقق...',
-                );
-              } else if (state is OtpResendCooldown) {
-                // يمكنك تحديث واجهة المستخدم هنا إذا كنت تريد عرض العد التنازلي
-              }
-            },
-            child: CustomButton(
-
-              onPressed: () async {
-
-                otpSent
-                    ? await context.read<AuthCubit>().verifyOtpForSignIn(otp)
-                    : CustomSnackBarWidget.show(
-                        type: SnackBarType.warning,
-                        context,
-                        message: 'يرجي ارسال كود التحقق',
-                      );
-              },
-              text: 'تسجيل الدخول',
-              color: HerafiColors.goldColor,
-              textStyle: HerafiStyles.text20White,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'سجّل الدخول باستخدام Google',
+              textAlign: TextAlign.center,
+              style: HerafiStyles.text20Black,
             ),
-          ),
-        ],
-      ),
+            const SizedBox(height: 24),
+            OutlinedButton.icon(
+              onPressed: isLoading
+                  ? null
+                  : () => context.read<AuthCubit>().signInWithGoogle(),
+              icon: isLoading
+                  ? const SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: HerafiColors.goldColor,
+                      ),
+                    )
+                  : const Icon(Icons.login, color: HerafiColors.darkBlueColor),
+              label: Text(
+                isLoading ? 'جارٍ تسجيل الدخول...' : 'المتابعة باستخدام Google',
+                style: HerafiStyles.text16BlackBold,
+              ),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: HerafiColors.darkBlueColor,
+                side: const BorderSide(color: HerafiColors.darkBlueColor),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+            ),
+          
+             
+          ],
+        );
+      },
     );
   }
 }

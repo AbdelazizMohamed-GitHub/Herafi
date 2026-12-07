@@ -1,11 +1,12 @@
 import 'package:get_it/get_it.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/herfa_service.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/auth/data/auth_repo_impl.dart';
-import 'package:herafi_app/features/auth/domin/auth_repo.dart';
+import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/home/data/repo_impl/home_repo_impl.dart';
 import 'package:herafi_app/features/home/data/repo_impl/search_repo_impl.dart';
@@ -20,7 +21,10 @@ import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart'
 final getIt = GetIt.instance;
 
 void setupServiceLocator() {
-  getIt.registerLazySingleton<AuthService>(() => AuthService());
+  getIt.registerLazySingleton<GoogleSignIn>(() => GoogleSignIn.instance);
+  getIt.registerLazySingleton<AuthService>(
+    () => AuthService(googleSignIn: getIt<GoogleSignIn>()),
+  );
   getIt.registerLazySingleton<UserService>(() => UserService());
   getIt.registerLazySingleton<HerfaService>(() => HerfaService());
   getIt.registerLazySingleton<LocationService>(() => LocationService());
@@ -50,6 +54,9 @@ void setupServiceLocator() {
     () => SearchCubit(searchRepo: getIt<SearchRepo>()),
   );
   getIt.registerFactory<ProfileCubit>(
-    () => ProfileCubit(profileRepo: getIt<ProfileRepo>()),
+    () => ProfileCubit(
+      profileRepo: getIt<ProfileRepo>(),
+      authRepo: getIt<AuthRepo>(),
+    ),
   );
 }

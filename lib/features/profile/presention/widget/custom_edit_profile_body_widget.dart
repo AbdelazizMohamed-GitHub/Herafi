@@ -3,7 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
@@ -32,12 +34,25 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
 class _CustomEditProfileBodyWidgetState
     extends State<CustomEditProfileBodyWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  bool isHerafi = true;
+  late final List<ServiceCategoryModel> _jobCategories;
+  bool get _hasProfessionalRole =>
+      widget.herafi.role != ServiceProviderRole.user;
+
   @override
   void initState() {
     super.initState();
 
-    if (widget.herafi.role == ServiceProviderRole.herafi) {
+    _jobCategories = switch (widget.herafi.role) {
+      ServiceProviderRole.herafi => AppList.herafiList.skip(1).toList(),
+      ServiceProviderRole.doctor => AppList.doctorList
+          .where((category) => category.name != 'الكل')
+          .toList(),
+      ServiceProviderRole.emergency => AppList.emergencyServices,
+
+      ServiceProviderRole.user => const [],
+    };
+
+    if (_hasProfessionalRole) {
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
       locationController.text = widget.herafi.location ?? '';
@@ -51,7 +66,6 @@ class _CustomEditProfileBodyWidgetState
       selectedLatitude = widget.herafi.latitude;
       selectedLongitude = widget.herafi.longitude;
     } else {
-      isHerafi = false;
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
     }
@@ -124,28 +138,27 @@ class _CustomEditProfileBodyWidgetState
           ),
           const SizedBox(height: 16),
           CustomTextForm(
-            readOnly: true,
-            enabled: false,
-
-            text: 'تعديل الرقم',
+            enabled: editMode,
+            text: 'رقم الهاتف',
             kType: TextInputType.phone,
             pIcon: Icons.phone,
             textController: phoneController,
-            validator: AppValidate.phone,
+            validator: (value) {
+              if (              _hasProfessionalRole || (value?.trim().isNotEmpty ?? false)) {
+                return AppValidate.phone(value);
+              }
+              return null;
+            },
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              'رقم الهاتف مرتبط بحسابك ولا يمكن تغييره من هنا',
-              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
-            ),
-          ),
+         
 
           // Job Title Dropdowns
-          isHerafi
+          _hasProfessionalRole
               ? Column(
                   children: [
                     CustomJobWidget(
+                      categories: _jobCategories,
+                      enabled: editMode,
                       selectedJob1: selectedJob1,
                       selectedJob2: selectedJob2,
                       onJob1Changed: (value) {
@@ -216,7 +229,7 @@ class _CustomEditProfileBodyWidgetState
                 icon: Icons.done,
                 onPressed: isLoading
                     ? null
-                    : isHerafi
+                    : _hasProfessionalRole
                     ? () async {
                         if (!_formKey.currentState!.validate()) {
                           return;
@@ -261,8 +274,12 @@ class _CustomEditProfileBodyWidgetState
                         );
                       }
                     : () async {
+                        if (!_formKey.currentState!.validate()) {
+                          return;
+                        }
                         final updateUser = widget.herafi.copyWith(
                           name: nameController.text.trim(),
+                          phoneNumber: phoneController.text.trim(),
                         );
                         await context.read<ProfileCubit>().updateProfileData(
                           herafi: updateUser,

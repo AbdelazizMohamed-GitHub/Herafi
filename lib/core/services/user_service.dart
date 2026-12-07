@@ -4,18 +4,52 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/supabase.dart';
+import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
 class UserService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  String? get userId => FirebaseAuth.instance.currentUser?.uid ?? '';
+  String? get userId => FirebaseAuth.instance.currentUser?.uid;
+
+  Future<void> upsertGoogleUser({required UserEntity user}) async {
+    final userRef = _firestore.collection('users').doc(user.uid);
+
+    await _firestore.runTransaction<void>((transaction) async {
+      final snapshot = await transaction.get(userRef);
+      final data = <String, dynamic>{
+        'uid': user.uid,
+        'name': user.name,
+        'email': user.email,
+        'photoUrl': user.photoUrl,
+      };
+
+      if (!snapshot.exists) {
+        data['role'] = ServiceProviderRole.user.name;
+        data['createdAt'] = FieldValue.serverTimestamp();
+      }
+
+      transaction.set(userRef, data, SetOptions(merge: true));
+    });
+  }
+
   Future<void> createUserProfile({required ServiceProviderModel herafi}) async {
-    await _firestore.collection('users').doc(userId).set(herafi.toMap());
+    final currentUserId = userId;
+    if (currentUserId == null) {
+      throw StateError('المستخدم غير مسجل دخول');
+    }
+
+    final profile = herafi.toMap()..remove('createdAt');
+    await _firestore
+        .collection('users')
+        .doc(currentUserId)
+        .set(profile, SetOptions(merge: true));
   }
 
   Future<bool> checkUserExists() async {
-    final doc = await _firestore.collection('users').doc(userId).get();
+    final currentUserId = userId;
+    if (currentUserId == null) return false;
+    final doc = await _firestore.collection('users').doc(currentUserId).get();
 
     return doc.exists;
   }
@@ -94,9 +128,12 @@ class UserService {
   }
 
   Future<ServiceProviderModel?> getHerafiData() async {
-    final doc = await _firestore.collection('users').doc(userId).get();
+    final currentUserId = userId;
+    if (currentUserId == null) return null;
+    final doc = await _firestore.collection('users').doc(currentUserId).get();
+    final data = doc.data();
 
-    return ServiceProviderModel.fromMap(doc.data()!);
+    return data == null ? null : _serviceProviderFromMap(doc.id, data);
   }
 
   Future<ServiceProviderModel?> getHerafiById({
@@ -105,7 +142,22 @@ class UserService {
     final doc = await _firestore.collection('users').doc(herafiId).get();
     final data = doc.data();
 
-    return data == null ? null : ServiceProviderModel.fromMap(data);
+    return data == null ? null : _serviceProviderFromMap(doc.id, data);
+  }
+
+  ServiceProviderModel _serviceProviderFromMap(
+    String documentId,
+    Map<String, dynamic> data,
+  ) {
+    final normalizedData = Map<String, dynamic>.from(data);
+    normalizedData['id'] ??= normalizedData['uid'] ?? documentId;
+    normalizedData['imageUrl'] ??= normalizedData['photoUrl'] ?? '';
+    final createdAt = normalizedData['createdAt'];
+    if (createdAt is Timestamp) {
+      normalizedData['createdAt'] = createdAt.toDate().toIso8601String();
+    }
+
+    return ServiceProviderModel.fromMap(normalizedData);
   }
 
   Future<void> updateProfileData({
@@ -135,7 +187,8 @@ class UserService {
     }
 
     // 3. حدّث بيانات المستخدم
-    await userRef.update(herafi.toProfileMap());
+    final profile = herafi.toProfileMap()..remove('createdAt');
+    await userRef.update(profile);
 
     // 4. امسح القديمة بعد نجاح التحديث
     final shouldDeleteOld =
@@ -149,7 +202,4 @@ class UserService {
     }
   }
 
-  Future<void> logout() async {
-    await FirebaseAuth.instance.signOut();
-  }
 }

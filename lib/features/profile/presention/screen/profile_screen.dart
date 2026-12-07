@@ -49,7 +49,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         body: isCurrentUser
             ? CustomCurrentUserBodyWidget()
-            : CustomAnotherUserBodyWidget(herafi: widget.herafi!),
+            : CustomAnotherUserBodyWidget(serviceProvider: widget.herafi!),
       ),
     );
   }

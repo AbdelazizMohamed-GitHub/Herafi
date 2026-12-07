@@ -1,75 +1,49 @@
-import 'dart:async';
-import 'dart:io';
-
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  AuthService({
+    FirebaseAuth? auth,
+    GoogleSignIn? googleSignIn,
+  }) : _auth = auth ?? FirebaseAuth.instance,
+       _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
 
+  final FirebaseAuth _auth;
+  final GoogleSignIn _googleSignIn;
+  Future<void>? _googleSignInInitialization;
 
-  String? _verificationId;
- 
-  Future<bool> _hasInternetConnection() async {
-    try {
-      final result = await InternetAddress.lookup(
-        'example.com',
-      ).timeout(const Duration(seconds: 5));
-      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
-    } on SocketException {
-      return false;
-    } on TimeoutException {
-      return false;
-    }
-  }
+  Future<void> _initializeGoogleSignIn() =>
+      _googleSignInInitialization ??= _googleSignIn.initialize();
 
-  Future<bool> hasInternetConnection() => _hasInternetConnection();
+  Future<UserCredential> signInWithGoogle() async {
+    await _initializeGoogleSignIn();
 
-  /// SEND OTP
-  Future<void> sendOtp({required String phone}) async {
-    final hasConnection = await _hasInternetConnection();
-    if (!hasConnection) {
+    final account = await _googleSignIn.authenticate(
+      scopeHint: const ['email'],
+    );
+    final authentication = account.authentication;
+    final idToken = authentication.idToken;
+    if (idToken == null) {
       throw FirebaseAuthException(
-        code: 'network-request-failed',
-        message: 'No Internet Connection.',
+        code: 'invalid-credential',
+        message: 'Google did not return an ID token.',
       );
     }
 
-    await _auth.verifyPhoneNumber(
-      phoneNumber: phone,
-
-      verificationCompleted: (cred) async {
-        await _auth.signInWithCredential(cred);
-      },
-
-      verificationFailed: (e) {
-        throw Exception(e.message);
-      },
-
-      codeSent: (verificationId, _) {
-        _verificationId = verificationId;
-      },
-
-      codeAutoRetrievalTimeout: (id) {
-        _verificationId = id;
-      },
+    final authorization = await account.authorizationClient.authorizeScopes(
+      const ['email'],
     );
-  }
-
-  /// VERIFY OTP
-  Future<UserCredential> verifyOtp({required String otp}) async {
-    if (otp.isEmpty) {
-      throw Exception('OTP cannot be empty.');
-    }
-    final credential = PhoneAuthProvider.credential(
-      verificationId: _verificationId ?? '',
-      smsCode: otp,
+    final credential = GoogleAuthProvider.credential(
+      idToken: idToken,
+      accessToken: authorization.accessToken,
     );
 
-    return await _auth.signInWithCredential(credential);
+    return _auth.signInWithCredential(credential);
   }
 
-  User? get currentUser => _auth.currentUser;
-  Future<void> logout() async {
-    return await _auth.signOut();
+  Future<void> signOut() async {
+    await _initializeGoogleSignIn();
+    await _googleSignIn.signOut();
+    await _auth.signOut();
   }
 }

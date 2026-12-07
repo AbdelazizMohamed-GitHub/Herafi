@@ -2,41 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomHerafiDataWidget extends StatelessWidget {
-  const CustomHerafiDataWidget({super.key, required this.herafi});
+  const CustomHerafiDataWidget({super.key, required this.serviceProvider});
 
-  final ServiceProviderModel herafi;
+  final ServiceProviderModel serviceProvider;
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          CustomProfileHeaderWidget(herafi: herafi),
+          CustomProfileHeaderWidget(serviceProvider: serviceProvider),
           const SizedBox(height: 16),
           CustomProfileDetailTileWidget(
             icon: Icons.phone,
             label: 'رقم الهاتف',
-            value: herafi.phoneNumber,
+            value: serviceProvider.phoneNumber,
             ontap: () {},
           ),
           CustomProfileDetailTileWidget(
-            icon: herafi.latitude != null && herafi.longitude != null
+            icon: serviceProvider.latitude != null && serviceProvider.longitude != null
                 ? (Icons.location_on)
                 : Icons.location_off,
             label: 'الموقع',
-            value: herafi.location?.trim().isNotEmpty == true
-                ? herafi.location!
-                : herafi.latitude != null && herafi.longitude != null
+            value: serviceProvider.location?.trim().isNotEmpty == true
+                ? serviceProvider.location!
+                : serviceProvider.latitude != null && serviceProvider.longitude != null
                 ? 'تم تحديد الموقع على الخريطة'
                 : 'لا يوجد عنوان',
-            ontap: herafi.latitude == null || herafi.longitude == null
+            ontap: serviceProvider.latitude == null || serviceProvider.longitude == null
                 ? null
                 : () async {
-                    final latitude = herafi.latitude!;
-                    final longitude = herafi.longitude!;
+                    final latitude = serviceProvider.latitude!;
+                    final longitude = serviceProvider.longitude!;
                     final mapUrl = Uri.https('www.openstreetmap.org', '/', {
                       'mlat': '$latitude',
                       'mlon': '$longitude',

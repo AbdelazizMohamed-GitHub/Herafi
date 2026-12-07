@@ -144,15 +144,4 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
-  @override
-  Future<Either<Failure, void>> userLogout() async {
-    try {
-      await userService.logout();
-      return const Right(null);
-    } on FirebaseAuthException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } catch (e) {
-      return Left(Failure(message: e.toString()));
-    }
-  }
 }

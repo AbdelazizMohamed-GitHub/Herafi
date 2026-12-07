@@ -35,7 +35,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Column(
                   children: [
-                    CustomHerafiDataWidget(herafi: state.herafi),
+                    CustomHerafiDataWidget(serviceProvider: state.herafi),
                     const SizedBox(height: 32),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),

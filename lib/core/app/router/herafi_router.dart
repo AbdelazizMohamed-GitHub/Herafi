@@ -30,7 +30,6 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: HerafiRoutes.signIn,
-
       builder: (context, state) => const SignInScreen(),
     ),
     GoRoute(

@@ -1,5 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 
 abstract class AuthState {}
 
@@ -7,39 +7,15 @@ class AuthInitial extends AuthState {}
 
 class AuthLoading extends AuthState {}
 
-class OtpLoading extends AuthState {}
+class AuthSuccess extends AuthState {
+  AuthSuccess({required this.user, this.profileCompleted = false});
 
-class VerifyOtpLoading extends AuthState {}
-
-class CreateAccountLoading extends AuthState {}
-
-/// OTP
-class OtpSent extends AuthState {
-  final bool isSent;
-
-  OtpSent({required this.isSent});
+  final UserEntity user;
+  final bool profileCompleted;
 }
 
-class OtpVerified extends AuthState {
-  final UserCredential userCredential;
-
-  OtpVerified({required this.userCredential});
-}
-
-/// CREATE ACCOUNT
-class CreateAccountSuccess extends AuthState {}
-
-class OtpResendCooldown extends AuthState {
-  final int seconds;
-
-  OtpResendCooldown(this.seconds);
-}
-
-class OtpResendReady extends AuthState {}
-
-/// ERROR
 class AuthError extends AuthState {
-  final Failure failure;
-
   AuthError({required this.failure});
+
+  final Failure failure;
 }

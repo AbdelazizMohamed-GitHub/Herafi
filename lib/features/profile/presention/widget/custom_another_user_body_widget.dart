@@ -7,10 +7,11 @@ import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart'
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_review_button.dart';
 
-class CustomAnotherUserBodyWidget extends StatelessWidget {
-  const CustomAnotherUserBodyWidget({super.key, required this.herafi});
 
-  final ServiceProviderModel herafi;
+class CustomAnotherUserBodyWidget extends StatelessWidget {
+  const CustomAnotherUserBodyWidget({super.key, required this.serviceProvider});
+
+  final ServiceProviderModel serviceProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +32,26 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
       },
 
       builder: (context, state) {
+        final displayedServiceProvider = state is CheckUserReviewedLoaded
+            ? state.herafi ?? serviceProvider
+            : serviceProvider;
+
         return SingleChildScrollView(
           child: Column(
             children: [
-              CustomHerafiDataWidget(herafi: herafi),
+              CustomHerafiDataWidget(
+                serviceProvider: displayedServiceProvider,
+              ),
 
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 16,
                 ),
-                child: CustomReviewButton(state: state, herafi: herafi),
+                child: CustomReviewButton(
+                  state: state,
+                  serviceProvider: displayedServiceProvider,
+                ),
               ),
             ],
           ),

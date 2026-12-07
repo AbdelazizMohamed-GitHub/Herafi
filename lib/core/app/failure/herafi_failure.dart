@@ -6,67 +6,74 @@ class Failure {
   factory Failure.fromCode(String code) {
     switch (code) {
       case 'network-request-failed':
-        return const Failure(message: 'No Internet Connection.');
+        return const Failure(message: 'لا يوجد اتصال بالإنترنت');
 
       case 'invalid-email':
-        return const Failure(message: 'Email address is not valid.');
+        return const Failure(message: 'البريد الإلكتروني غير صالح');
 
       case 'user-disabled':
-        return const Failure(message: 'This user has been disabled.');
+        return const Failure(message: 'تم تعطيل هذا الحساب');
 
       case 'user-not-found':
-        return const Failure(message: 'No user found with this email.');
+        return const Failure(message: 'لم يتم العثور على هذا الحساب');
 
       case 'wrong-password':
-        return const Failure(message: 'Wrong password provided.');
+        return const Failure(message: 'كلمة المرور غير صحيحة');
 
       case 'email-already-in-use':
-        return const Failure(message: 'This email is already in use.');
+        return const Failure(message: 'هذا البريد الإلكتروني مستخدم بالفعل');
 
       case 'operation-not-allowed':
-        return const Failure(message: 'Operation not allowed.');
+        return const Failure(message: 'طريقة تسجيل الدخول غير مفعّلة');
 
       case 'weak-password':
-        return const Failure(message: 'Password is too weak.');
+        return const Failure(message: 'كلمة المرور ضعيفة');
 
       case 'user-mismatch':
-        return const Failure(message: 'User Mismatch.');
+        return const Failure(message: 'بيانات الحساب لا تتطابق');
 
       case 'invalid-credential':
-        return const Failure(message: 'Incorrect Email or Password.');
+        return const Failure(message: 'تعذر التحقق من بيانات الحساب');
 
       case 'permission-denied':
         return const Failure(
-          message: 'You don’t have permission to perform this action.',
+          message: 'ليس لديك صلاحية لتنفيذ هذا الإجراء',
         );
 
       case 'not-found':
-        return const Failure(message: 'Requested data not found.');
+        return const Failure(message: 'لم يتم العثور على البيانات المطلوبة');
 
       case 'already-exists':
-        return const Failure(message: 'This item already exists.');
+        return const Failure(message: 'هذا العنصر موجود بالفعل');
 
       case 'cancelled':
-        return const Failure(message: 'Operation was cancelled.');
+      case 'web-context-cancelled':
+      case 'cancelled-popup-request':
+      case 'popup-closed-by-user':
+        return const GoogleSignInCancelledFailure();
 
       case 'deadline-exceeded':
-        return const Failure(message: 'Request took too long. Try again.');
+        return const Failure(message: 'استغرق الطلب وقتًا طويلًا، حاول مرة أخرى');
 
       case 'resource-exhausted':
-        return const Failure(message: 'Quota exceeded. Try again later.');
+        return const Failure(message: 'تم تجاوز الحد المسموح، حاول لاحقًا');
 
       case 'unavailable':
-        return const Failure(message: 'Service is currently unavailable.');
+        return const Failure(message: 'الخدمة غير متاحة حاليًا');
 
       case 'data-loss':
-        return const Failure(message: 'Data loss occurred.');
+        return const Failure(message: 'حدث فقد في البيانات');
 
       case 'unauthenticated':
-        return const Failure(message: 'User is not authenticated.');
-        
+        return const Failure(message: 'لم يتم تسجيل الدخول');
 
       default:
-        return Failure(message: 'Error: $code');
+        return const Failure(message: 'حدث خطأ أثناء تنفيذ الطلب');
     }
   }
+}
+
+class GoogleSignInCancelledFailure extends Failure {
+  const GoogleSignInCancelledFailure()
+    : super(message: 'تم إلغاء تسجيل الدخول باستخدام Google');
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
 
@@ -9,6 +10,8 @@ class CustomJobWidget extends StatefulWidget {
     this.selectedJob2,
     this.onJob1Changed,
     this.onJob2Changed,
+    required this.categories,
+    this.enabled = true,
   });
 
   final String? selectedJob1;
@@ -16,6 +19,8 @@ class CustomJobWidget extends StatefulWidget {
 
   final ValueChanged<String?>? onJob1Changed;
   final ValueChanged<String?>? onJob2Changed;
+  final List<ServiceCategoryModel> categories;
+  final bool enabled;
 
   @override
   State<CustomJobWidget> createState() => _CustomJobWidgetState();
@@ -48,7 +53,13 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
           // المهنة الأولى
           Expanded(
             child: CustomDropdownFormField(
-              initialValue: selectedJob1,
+              categories: widget.categories,
+              enabled: widget.enabled,
+              initialValue: widget.categories.any(
+                (category) => category.name == selectedJob1,
+              )
+                  ? selectedJob1
+                  : null,
               onChanged: (value) {
                 setState(() {
                   selectedJob1 = value;
@@ -80,7 +91,13 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
           if (showSecondJob) ...[
             Expanded(
               child: CustomDropdownFormField(
-                initialValue: selectedJob2,
+                categories: widget.categories,
+                enabled: widget.enabled,
+                initialValue: widget.categories.any(
+                  (category) => category.name == selectedJob2,
+                )
+                    ? selectedJob2
+                    : null,
                 onChanged: (value) {
                   setState(() {
                     selectedJob2 = value;

@@ -14,11 +14,11 @@ class CustomReviewButton extends StatelessWidget {
   const CustomReviewButton({
     super.key,
     required this.state,
-    required this.herafi,
+    required this.serviceProvider,
   });
 
   final ProfileState state;
-  final ServiceProviderModel herafi;
+  final ServiceProviderModel serviceProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class CustomReviewButton extends StatelessWidget {
     if (state is ProfileError) {
       return CustomButton(
         onPressed: () {
-          context.read<ProfileCubit>().checkHerafiReview(herafiId: herafi.id);
+          context.read<ProfileCubit>().checkHerafiReview(herafiId: serviceProvider.id);
         },
         text: 'إعادة المحاولة',
         color: HerafiColors.goldColor,
@@ -57,7 +57,7 @@ class CustomReviewButton extends StatelessWidget {
       }
 
       return CustomButton(
-        onPressed: () => HerafiFunctions.openReviewSheet(context, herafi.id),
+        onPressed: () => HerafiFunctions.openReviewSheet(context, serviceProvider.id),
         text: 'أضف تقييم',
         color: HerafiColors.goldColor,
         textStyle: HerafiStyles.text20Black,

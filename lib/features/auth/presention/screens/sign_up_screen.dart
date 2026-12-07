@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/widget/auth_appbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_sign_up_body_widget.dart';
@@ -14,48 +11,18 @@ class SignUpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<AuthCubit>(),
+      create: (_) => getIt<AuthCubit>(),
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
-            AuthAppBarWidget(appbarTitle: 'انشئ حسابك في '),
-
-            // Body
+            AuthAppBarWidget(appbarTitle: 'إنشاء حساب'),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 20,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    //CustomSignUpBodyWidget
-                    CustomSignUpBodyWidget(),
-
-                 
-
-                    SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('لو عندك حساب؟ ', style: HerafiStyles.text20Black),
-                        TextButton(
-                          onPressed: () {
-                            context.push(HerafiRoutes.signIn);
-                          },
-                          child: Text(
-                            'سجل الدخول ',
-                            style: HerafiStyles.text20Gold.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 16),
-                  ],
-                ),
+                child: const CustomSignUpBodyWidget(),
               ),
             ),
           ],
