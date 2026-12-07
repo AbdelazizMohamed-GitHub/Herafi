@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
+import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 
 class CheckAuthScreen extends StatefulWidget {
@@ -48,11 +49,34 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
       return;
     }
 
+    final authRepo = getIt<AuthRepo>();
+    final userEntity = UserEntity(
+      uid: user.uid,
+      name: user.displayName ?? '',
+      email: user.email ?? '',
+      photoUrl: user.photoURL,
+      createdAt: user.metadata.creationTime,
+    );
+
     try {
-      final hasProfile = await getIt<AuthRepo>().checkUserExists();
+      final upsertResult = await authRepo.upsertGoogleUser(user: userEntity);
+      final upsertFailure = upsertResult.fold((failure) => failure, (_) => null);
+      if (upsertFailure != null) {
+        if (!mounted || checkId != _checkId) return;
+        setState(() => _errorMessage = upsertFailure.message);
+        return;
+      }
+
+      final profileResult = await authRepo.checkProfileCompleted();
       if (!mounted || checkId != _checkId) return;
 
-      context.go(hasProfile ? HerafiRoutes.home : HerafiRoutes.welcome);
+      profileResult.fold(
+        (failure) => setState(() => _errorMessage = failure.message),
+        (profileCompleted) => context.go(
+          profileCompleted ? HerafiRoutes.home : HerafiRoutes.signUp,
+          extra: profileCompleted ? null : userEntity,
+        ),
+      );
     } on Exception {
       if (!mounted || checkId != _checkId) return;
       setState(() => _errorMessage = 'حدث خطأ، تأكد من الاتصال بالإنترنت');

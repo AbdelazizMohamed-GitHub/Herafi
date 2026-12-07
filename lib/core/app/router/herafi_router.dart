@@ -8,6 +8,7 @@ import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
+import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
@@ -34,7 +35,10 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: HerafiRoutes.signUp,
-      builder: (context, state) => const SignUpScreen(),
+      builder: (context, state) {
+        final user = state.extra;
+        return SignUpScreen(user: user is UserEntity ? user : null);
+      },
     ),
     GoRoute(
       path: HerafiRoutes.home,

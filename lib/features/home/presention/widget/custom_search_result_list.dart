@@ -197,7 +197,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
     if (widget.recentHerafis.isEmpty) {
       return const Center(
-        child: Text('ابدأ بالبحث عن الحرفيين', style: TextStyle(fontSize: 16)),
+        child: Text('ابدأ البحث', style: TextStyle(fontSize: 16)),
       );
     }
 

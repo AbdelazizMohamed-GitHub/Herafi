@@ -22,7 +22,10 @@ class CustomSignInBodyWidget extends StatelessWidget {
           );
         }
         if (state is AuthSuccess) {
-          context.go(HerafiRoutes.home);
+          context.go(
+            state.profileCompleted ? HerafiRoutes.home : HerafiRoutes.signUp,
+            extra: state.profileCompleted ? null : state.user,
+          );
         }
       },
       builder: (context, state) {

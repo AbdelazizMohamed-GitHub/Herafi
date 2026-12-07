@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
@@ -9,11 +10,14 @@ import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
+import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
 
 class CustomSignUpBodyWidget extends StatefulWidget {
-  const CustomSignUpBodyWidget({super.key});
+  const CustomSignUpBodyWidget({super.key, this.user});
+
+  final UserEntity? user;
 
   @override
   State<CustomSignUpBodyWidget> createState() => _CustomSignUpBodyWidgetState();
@@ -23,13 +27,14 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   final TextEditingController _phoneController = TextEditingController();
+  bool _isServiceProvider = true;
   Sector _selectedSector = Sector.herafi;
   String? _selectedJob;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController();
+    _nameController = TextEditingController(text: widget.user?.name ?? '');
   }
 
   @override
@@ -41,7 +46,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
 
   String? _validatePhone(String? value) {
     final phone = value?.trim() ?? '';
-    if (_selectedSector == Sector.herafi || phone.isNotEmpty) {
+    if (_isServiceProvider || phone.isNotEmpty) {
       return AppValidate.phone(phone);
     }
     return null;
@@ -66,6 +71,34 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 12),
           const Text('الفئة', style: HerafiStyles.text16BlackBold),
           const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                label: const Text('مستخدم'),
+                selected: !_isServiceProvider,
+                onSelected: (selected) {
+                  if (selected) {
+                    setState(() {
+                      _isServiceProvider = false;
+                      _selectedJob = null;
+                    });
+                  }
+                },
+              ),
+              ChoiceChip(
+                label: const Text('مقدم خدمة'),
+                selected: _isServiceProvider,
+                onSelected: (selected) {
+                  if (selected) {
+                    setState(() => _isServiceProvider = true);
+                  }
+                },
+              ),
+            ],
+          ),
+          if (_isServiceProvider) ...[
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -100,8 +133,14 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                 .toList(),
             onChanged: (value) => _selectedJob = value,
           ),
+          ],
           const SizedBox(height: 12),
-          Text('رقم الهاتف (مطلوب )', style: HerafiStyles.text16BlackBold),
+          Text(
+            _isServiceProvider
+                ? 'رقم الهاتف (مطلوب لمقدم الخدمة)'
+                : 'رقم الهاتف (اختياري)',
+            style: HerafiStyles.text16BlackBold,
+          ),
           const SizedBox(height: 4),
           CustomTextForm(
             textController: _phoneController,
@@ -136,18 +175,22 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                         : () async {
                             if (!_formKey.currentState!.validate()) return;
                             final selectedJob = _selectedJob;
-                            if (selectedJob == null) return;
+                            if (_isServiceProvider && selectedJob == null) {
+                              return;
+                            }
 
                             await context.read<AuthCubit>().createAccount(
                               name: _nameController.text.trim(),
-                              role: _selectedSector.role,
-                              job: selectedJob,
+                              role: _isServiceProvider
+                                  ? _selectedSector.role
+                                  : ServiceProviderRole.user,
+                              job: selectedJob ?? '',
                               phoneNumber: _phoneController.text.trim(),
                             );
                           },
                     text: isLoading
                         ? 'جارٍ إنشاء الحساب...'
-                        : 'إنشاء الحساب باستخدام Google',
+                        : 'إنشاء الحساب',
                     color: HerafiColors.goldColor,
                     textStyle: HerafiStyles.text20White,
                   ),

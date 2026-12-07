@@ -6,10 +6,15 @@ import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 abstract class AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithGoogle();
 
+  Future<Either<Failure, void>> upsertGoogleUser({
+    required UserEntity user,
+  });
+
+  Future<Either<Failure, bool>> checkProfileCompleted();
+
   Future<Either<Failure, void>> signOut();
 
   Future<Either<Failure, void>> createAccount({
     required ServiceProviderModel herafi,
   });
-  Future<bool> checkUserExists();
 }
