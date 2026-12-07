@@ -1,9 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 
+enum Sector { herafi, doctor, emergency,  }
+
+extension SectorX on Sector {
+  List<ServiceCategoryModel> get categories => switch (this) {
+    Sector.herafi => AppList.herafiList,
+    Sector.doctor => AppList.doctorList,
+    Sector.emergency => AppList.emergencyServices,
+  
+  };
+   
+}
+extension Sectory on Sector {
+  ServiceProviderRole get role => switch (this) {
+        Sector.herafi => ServiceProviderRole.herafi,
+        Sector.doctor => ServiceProviderRole.doctor,
+        Sector.emergency => ServiceProviderRole.emergency,
+      
+      };
+}
+
 class AppList {
-  static List<ServiceCategoryModel> herfaList = [
+  static List<ServiceCategoryModel> serviceList = [
+    ServiceCategoryModel(
+      name: 'حرفيون',
+      color: Color(0xFFFBE7E7),
+      imagePath: AppImage.allHerafi,
+    ),
+    ServiceCategoryModel(
+      name: 'أطباء',
+      color: Color(0xFFE8F3F5),
+      imagePath: AppImage.allDoctor,
+    ),
+    ServiceCategoryModel(
+      name: 'طوارئ',
+      color: Color(0xFFFFF3C4),
+      imagePath: AppImage.pharmacy,
+    ),
+    // ServiceCategoryModel(
+    //   name: 'توصيل ونقل',
+    //   color: Color(0xFFE5EEF9),
+    //   imagePath: AppImage.delivery,
+    // ),
+  ];
+
+  static List<ServiceCategoryModel> herafiList = [
     ServiceCategoryModel(
       name: 'الكل',
       imagePath: AppImage.allHerafi,
@@ -73,18 +117,13 @@ class AppList {
   static List<ServiceCategoryModel> doctorList = [
     ServiceCategoryModel(
       name: 'الكل',
-      imagePath: AppImage.allDoctor,
+      imagePath: AppImage.internal,
       color: Color(0xffD5D8DD),
     ),
     ServiceCategoryModel(
       name: 'طب عام',
       imagePath: AppImage.general,
-      color: Color(0xff181A2F),
-    ),
-    ServiceCategoryModel(
-      name: 'باطنة',
-      imagePath: AppImage.internal,
-      color: Color(0xffF0FDFA),
+      color: Color.fromARGB(255, 166, 168, 196),
     ),
     ServiceCategoryModel(
       name: 'أسنان',
@@ -100,6 +139,11 @@ class AppList {
       name: 'عظام',
       imagePath: AppImage.orthopedics,
       color: Color(0xffFFEDE3),
+    ),
+    ServiceCategoryModel(
+      name: 'باطنة',
+      imagePath: AppImage.internal,
+      color: Color(0xffF0FDFA),
     ),
     ServiceCategoryModel(
       name: 'عيون',
@@ -159,51 +203,24 @@ class AppList {
   ];
 
 
-  // توصيل ونقل
-static List<ServiceCategoryModel> transportList = [
-  ServiceCategoryModel(
-    name: 'ربع نقل',
-    imagePath: AppImage.rob3Naql,
-    color: Color(0xffEFF6FF),
-  ),
-  ServiceCategoryModel(
-    name: 'دليفري',
-    imagePath: AppImage.delivery,
-    color: Color(0xffFFF1EC),
-  ),
-  ServiceCategoryModel(
-    name: 'نقل عفش',
-    imagePath: AppImage.naqlAfsh,
-    color: Color(0xffFEF9C3),
-  ),
-  ServiceCategoryModel(
-    name: 'مشاوير',
-    imagePath: AppImage.mashaweer,
-    color: Color(0xffECFDF5),
-  ),
-];
 
-// صيدليات وطوارئ
-final List<ServiceCategoryModel> emergencyServices = [
-  ServiceCategoryModel(
-    name: 'صيدلية',
-    imagePath: AppImage.pharmacy,
-    color: Color(0xffF0FDF4),
-  ),
-  ServiceCategoryModel(
-    name: 'ونش إنقاذ',
-    imagePath: AppImage.winch,
-    color: Color(0xffFFF1F2),
-  ),
-  ServiceCategoryModel(
-    name: 'فتح أقفال',
-    imagePath: AppImage.lockOpening,
-    color: Color(0xffFFFBEB),
-  ),
-  ServiceCategoryModel(
-    name: 'نظافة',
-    imagePath: AppImage.cleaning,
-    color: Color(0xffEFF6FF),
-  ),
-];
+  // صيدليات وطوارئ
+  static final List<ServiceCategoryModel> emergencyServices = [
+    ServiceCategoryModel(
+      name: 'صيدلية',
+      imagePath: AppImage.pharmacy,
+      color: Color(0xffF0FDF4),
+    ),
+     ServiceCategoryModel(
+      name: 'دليفري',
+      imagePath: AppImage.delivery,
+      color: Color(0xffFFF1EC),
+    ),
+     ServiceCategoryModel(
+      name: 'مشاوير',
+      imagePath: AppImage.mashaweer,
+      color: Color(0xffECFDF5),
+    ),
+    
+  ];
 }

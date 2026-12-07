@@ -7,9 +7,13 @@ import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
+import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_category_list.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_sector_list.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_list.dart';
+import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -17,61 +21,54 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<HomeCubit>()..getHomeData(),
+      create: (_) => getIt<HomeCubit>()..getHomeData(),
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          actions: [
-            Builder(
-              builder: (context) {
-                return IconButton(
-                  onPressed: () {
-                    context.push(
-                      HerafiRoutes.search,
-                      extra: context.read<HomeCubit>().allHerafiList,
-                    );
-                  },
-                  icon: Icon(Icons.search),
-                );
-              },
+          leadingWidth: 56,
+          leading: Builder(
+            builder: (context) => IconButton(
+              onPressed: () => context.push(
+                HerafiRoutes.search,
+                extra: SearchScreenArgs(
+                  herafiList: context.read<HomeCubit>().allHerafiList,
+                  sector: context.read<HomeCubit>().selectedSector,
+                ),
+              ),
+              icon: const Icon(Icons.search),
             ),
-            SizedBox(width: 12),
+          ),
+          actions: [
             FirebaseAuth.instance.currentUser == null
-                ? SizedBox()
-                : GestureDetector(
-                    onTap: () => context.push(HerafiRoutes.profile),
-                    child: const CircleAvatar(
-                      backgroundImage: AssetImage(AppImage.emptyUserPicture),
+                ? const SizedBox(width: 12)
+                : Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 12),
+                    child: GestureDetector(
+                      onTap: () => context.push(HerafiRoutes.profile),
+                      child: const CircleAvatar(
+                        radius: 17,
+                        backgroundImage: AssetImage(AppImage.emptyUserPicture),
+                      ),
                     ),
                   ),
-            const SizedBox(width: 12),
           ],
-          title: Text("الرئيسية"),
+          title: const Text('الرئيسية'),
         ),
-        body: Builder(
-          builder: (context) {
-            return RefreshIndicator(
-              color: HerafiColors.darkBlueColor,
-              backgroundColor: HerafiColors.background,
-              onRefresh: () async {
-                await context.read<HomeCubit>().getHomeData();
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 16, bottom: 8),
-                    child: Text('التصنيفات', style: HerafiStyles.text20Black),
-                  ),
-                  const SizedBox(height: 80, child: CustomCategoryList()),
-                  const Divider(thickness: 1, color: Colors.black),
-                  const Expanded(child: CustomHerafiList()),
-                ],
-              ),
-            );
-          },
-        ),
+        body: Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const SizedBox(height: 10),
+    const CustomSectorList(),
+    const SizedBox(height: 10),
+    Padding(
+      padding: const EdgeInsets.only(right: 16, bottom: 8),
+      child: Text('التصنيفات', style: HerafiStyles.text20Black),
+    ),
+    const SizedBox(height: 80, child: CustomCategoryList()),
+    const Divider(thickness: 1, color: Colors.black),
+    const Expanded(child: CustomHerafiList()),
+  ],
+),
       ),
     );
   }

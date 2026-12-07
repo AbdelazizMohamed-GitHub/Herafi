@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -25,12 +26,16 @@ class CustomHerafiList extends StatelessWidget {
         }
 
         if (state is HomeLoaded) {
+          final sector = context.select((HomeCubit c) => c.selectedSector);
+          // ...
+          final sectorName = AppList.serviceList[sector.index].name;
+          Text('لا يوجد $sectorName في هذا التصنيف');
           if (state.herafiList.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.only(top: 20),
                 child: Text(
-                  'لا يوجد حرفيين في هذا التصنيف',
+                  'لا يوجد $sectorName في هذا التصنيف',
                   style: TextStyle(fontSize: 20),
                 ),
               ),
@@ -42,9 +47,7 @@ class CustomHerafiList extends StatelessWidget {
             itemCount: state.herafiList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
-              return CustomHerafiItemWidget(
-                herafi: state.herafiList[index],
-              );
+              return CustomHerafiItemWidget(herafi: state.herafiList[index]);
             },
           );
         }

@@ -45,7 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               size: 25,
             ),
           ),
-          title: const Text('الملف الشخصي'),
+          title: const Text('الملف الشخصي'), 
         ),
         body: isCurrentUser
             ? CustomCurrentUserBodyWidget()

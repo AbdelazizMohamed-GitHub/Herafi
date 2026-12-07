@@ -7,65 +7,58 @@ import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 
-class CustomCategoryList extends StatefulWidget {
+class CustomCategoryList extends StatelessWidget {
   const CustomCategoryList({super.key});
 
   @override
-  State<CustomCategoryList> createState() => _CustomCategoryListState();
-}
-
-class _CustomCategoryListState extends State<CustomCategoryList> {
-  int? selectedIndex;
-  @override
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) {
-        return ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: AppList.herfaList.length,
+      builder: (context, _) {
+        final cubit = context.read<HomeCubit>();
+        final categories = cubit.selectedSector.categories;
+        final selectedName = cubit.selectedCategory;
 
-          itemBuilder: (BuildContext context, int index) {
+        return ListView.builder(
+          // key بيرجّع الـ scroll لأول القائمة لما القطاع يتغير
+          key: ValueKey(cubit.selectedSector),
+          scrollDirection: Axis.horizontal,
+          itemCount: categories.length,
+          itemBuilder: (context, index) {
+            final category = categories[index];
+            final selected = category.name == selectedName;
+
             return Padding(
               padding: const EdgeInsets.only(right: 12),
               child: Column(
-                mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          selectedIndex = index;
-                        });
-                        await context.read<HomeCubit>().setSelectedCategory(
-                          AppList.herfaList[index].name,
-                        );
-                      },
+                      onTap: () => cubit.selectCategory(category.name),
                       child: Container(
-                        margin: EdgeInsets.only(left: 2),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
+                        margin: const EdgeInsets.only(left: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
                         ),
                         alignment: Alignment.center,
-
                         decoration: BoxDecoration(
-                          color: selectedIndex == index
+                          color: selected
                               ? HerafiColors.darkBlueColor
-                              : AppList.herfaList[index].color,
+                              : category.color,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             width: 0.5,
                             color: Color.lerp(
-                              AppList.herfaList[index].color,
+                              category.color,
                               Colors.black,
                               0.3,
                             )!,
                           ),
                         ),
                         child: SvgPicture.asset(
+                          category.imagePath,
                           fit: BoxFit.cover,
-                          AppList.herfaList[index].imagePath,
-                          colorFilter: selectedIndex == index
+                          colorFilter: selected
                               ? const ColorFilter.mode(
                                   HerafiColors.goldColor,
                                   BlendMode.srcIn,
@@ -75,11 +68,8 @@ class _CustomCategoryListState extends State<CustomCategoryList> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 8),
-                  Text(
-                    AppList.herfaList[index].name,
-                    style: HerafiStyles.text14BoldBlack,
-                  ),
+                  const SizedBox(height: 4),
+                  Text(category.name, style: HerafiStyles.text14BoldBlack),
                 ],
               ),
             );

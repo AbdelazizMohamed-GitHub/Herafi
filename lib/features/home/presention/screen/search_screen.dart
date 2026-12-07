@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
@@ -12,17 +13,34 @@ import 'package:herafi_app/features/home/presention/widget/custom_category_searc
 import 'package:herafi_app/features/home/presention/widget/custom_search_result_list.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_search_field.dart';
 
-class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key, required this.herafiList});
+class SearchScreenArgs {
+  const SearchScreenArgs({
+    required this.herafiList,
+    required this.sector,
+  });
 
   final List<ServiceProviderModel> herafiList;
+  final Sector sector;
+}
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({
+    super.key,
+    required this.herafiList,
+    required this.sector,
+  });
+
+  final List<ServiceProviderModel> herafiList;
+  final Sector sector;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  int _currentIndex = 0;
+  int? _currentIndex;
+  late final List<ServiceCategoryModel> _categories;
+  String _selectedCategory = 'الكل';
   String _query = '';
   late final RecentHerafiService _recentHerafiService;
   bool _isHistoryLoading = true;
@@ -31,6 +49,13 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
+    _categories = widget.sector.categories;
+    final allCategoryIndex = _categories.indexWhere(
+      (category) => category.name == 'الكل',
+    );
+    if (allCategoryIndex >= 0) {
+      _currentIndex = allCategoryIndex;
+    }
     _recentHerafiService = getIt<RecentHerafiService>();
     _loadRecentHistory();
   }
@@ -63,8 +88,8 @@ class _SearchScreenState extends State<SearchScreen> {
     unawaited(_recentHerafiService.record(herafi.id));
   }
 
-  void _search(SearchCubit cubit, String query, int categoryIndex) {
-    if (query.trim().isEmpty && categoryIndex == 0) {
+  void _search(SearchCubit cubit, String query, String selectedCategory) {
+    if (query.trim().isEmpty && selectedCategory == 'الكل') {
       cubit.clearSearch();
       return;
     }
@@ -72,7 +97,7 @@ class _SearchScreenState extends State<SearchScreen> {
     cubit.searchHerafi(
       query: query,
       allHerafiList: widget.herafiList,
-      selectedCategory: AppList.herfaList[categoryIndex].name,
+      selectedCategory: selectedCategory,
     );
   }
 
@@ -89,9 +114,11 @@ class _SearchScreenState extends State<SearchScreen> {
               body: Column(
                 children: [
                   CustomSearchField(
+                    searchCategory:
+                        AppList.serviceList[widget.sector.index].name,
                     onQueryChanged: (value) {
                       setState(() => _query = value);
-                      _search(searchCubit, value, _currentIndex);
+                      _search(searchCubit, value, _selectedCategory);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -101,15 +128,20 @@ class _SearchScreenState extends State<SearchScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
-                        itemCount: AppList.herfaList.length,
+                        itemCount: _categories.length,
                         separatorBuilder: (_, _) => const SizedBox(width: 8),
                         itemBuilder: (context, index) {
                           return CustomCategorySearchItem(
+                            category: _categories[index],
                             index: index,
                             currentIndex: _currentIndex,
                             funcation: () {
-                              setState(() => _currentIndex = index);
-                              _search(searchCubit, _query, index);
+                              final category = _categories[index];
+                              setState(() {
+                                _currentIndex = index;
+                                _selectedCategory = category.name;
+                              });
+                              _search(searchCubit, _query, category.name);
                             },
                           );
                         },

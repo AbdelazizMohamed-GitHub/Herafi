@@ -5,23 +5,20 @@ class HerfaService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<List<ServiceProviderModel>> getCategoryList({
+    required ServiceProviderRole role,
     required String category,
   }) async {
-    if (category == 'الكل') {
-      final snapshot = await _firestore.collection('users').get();
-      return snapshot.docs
-          .map((doc) => ServiceProviderModel.fromMap(doc.data()))
-          .where((herafi) => herafi.role == ServiceProviderRole.herafi)
-          .toList();
-    } else {
-      final snapshot = await _firestore
-          .collection('users')
-          .where('jobTitle', arrayContains: category)
-          .get();
-      return snapshot.docs
-          .map((doc) => ServiceProviderModel.fromMap(doc.data()))
-          .where((herafi) => herafi.role == ServiceProviderRole.herafi)
-          .toList();
+    Query<Map<String, dynamic>> query = _firestore
+        .collection('users')
+        .where('role', isEqualTo: role.name); 
+
+    if (category != 'الكل') {
+      query = query.where('jobTitle', arrayContains: category);
     }
+
+    final snapshot = await query.get();
+    return snapshot.docs
+        .map((doc) => ServiceProviderModel.fromMap(doc.data()))
+        .toList();
   }
 }

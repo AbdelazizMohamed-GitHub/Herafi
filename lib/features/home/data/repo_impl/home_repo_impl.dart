@@ -1,6 +1,8 @@
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/services/herfa_service.dart';
 import 'package:herafi_app/features/home/domin/repo/home_repo.dart';
 
@@ -10,11 +12,17 @@ class HomeRepoImpl implements HomeRepo {
 
   @override
   Future<Either<Failure, List<ServiceProviderModel>>> getHomeData({
+    required Sector sector,
     required String category,
   }) async {
     try {
-      final herafiList = await herfaService.getCategoryList(category: category);
-      return Right(herafiList);
+      final list = await herfaService.getCategoryList(
+        role: sector.role,
+        category: category,
+      );
+      return Right(list);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
     } catch (e) {
       return Left(Failure(message: e.toString()));
     }

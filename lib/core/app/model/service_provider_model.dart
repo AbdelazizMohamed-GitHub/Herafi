@@ -1,10 +1,4 @@
-enum ServiceProviderRole {
-  doctor,
-  herafi,
-  driver,
-  user
-
-}
+enum ServiceProviderRole { herafi, doctor, driver, emergency, user }
 
 class ServiceProviderModel {
   final String id;
@@ -78,7 +72,6 @@ class ServiceProviderModel {
     return {
       'id': id,
       'name': name,
-
       'jobTitle': jobTitle,
       'location': location,
       'latitude': latitude,

@@ -31,7 +31,7 @@ class _CustomDropdownFormFieldState extends State<CustomDropdownFormField> {
         hintText: "اختر تخصصك",
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      items: AppList.herfaList.skip(1).map((harfa) {
+      items: AppList.herafiList.skip(1).map((harfa) {
         return DropdownMenuItem<String>(
           value: harfa.name,
           child: Text(harfa.name),

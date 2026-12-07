@@ -3,10 +3,14 @@ import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 
 class CustomSearchField extends StatelessWidget {
-  const CustomSearchField({super.key, required this.onQueryChanged});
+  const CustomSearchField({
+    super.key,
+    required this.onQueryChanged,
+    required this.searchCategory,
+  });
 
   final ValueChanged<String> onQueryChanged;
-
+  final String searchCategory;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -32,7 +36,7 @@ class CustomSearchField extends StatelessWidget {
           Expanded(
             child: CustomTextForm(
               onChanged: onQueryChanged,
-              text: 'ابحث عن حرفي',
+              text: 'البحث عن $searchCategory',
               kType: TextInputType.text,
               validator: (value) {
                 if (value == null || value.isEmpty) {

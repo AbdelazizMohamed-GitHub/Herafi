@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
@@ -41,7 +42,16 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Text(herafi.name, style: HerafiStyles.text20White),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(herafi.name, style: HerafiStyles.text20White),
+              const SizedBox(width: 4),
+              if (herafi.reviewsCount > 10&& herafi.rating >= 4)
+                Icon(Icons.verified, color: HerafiColors.goldColor, size: 20),
+            ],
+          ),
           const SizedBox(height: 4),
           if (herafi.role == ServiceProviderRole.herafi)
             CustomHerafiJobtitleWidget(jobTitle: herafi.jobTitle!),
@@ -50,11 +60,19 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.star, color: Colors.amber, size: 20),
+              RatingBar.icon(
+                Icons.star_rounded,
+                color: Colors.amber,
+                unratedColor: Colors.white,
+
+                initialRating: herafi.rating ,
+                itemSize: 20,
+                allowHalfRating: true,
+              ),
               const SizedBox(width: 4),
               Text(
-                '${herafi.rating.toStringAsFixed(1)} (${herafi.reviewsCount})',
-                style: const TextStyle(color: Colors.white, fontSize: 16),
+                ' ( ${herafi.reviewsCount} )',
+                style: HerafiStyles.text16BoldWhite,
               ),
             ],
           ),

@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/model/service_category_model.dart';
 
 class CustomCategorySearchItem extends StatelessWidget {
   const CustomCategorySearchItem({
     super.key,
+    required this.category,
     required this.index,
     required this.funcation,
     required this.currentIndex,
   });
+  final ServiceCategoryModel category;
   final int index;
   final VoidCallback funcation;
-  final int currentIndex;
+  final int? currentIndex;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -28,7 +30,7 @@ class CustomCategorySearchItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
-          AppList.herfaList[index].name,
+          category.name,
           style: currentIndex == index
               ? HerafiStyles.text16BoldWhite
               : HerafiStyles.text16BlackBold,

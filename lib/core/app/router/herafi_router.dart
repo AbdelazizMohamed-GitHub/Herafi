@@ -4,6 +4,7 @@ import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/animation.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
@@ -43,8 +44,11 @@ final appRouter = GoRouter(
     GoRoute(
       path: HerafiRoutes.search,
       builder: (context, state) {
-        final herafiList = state.extra as List<ServiceProviderModel>?;
-        return SearchScreen(herafiList: herafiList ?? []);
+        final args = state.extra as SearchScreenArgs?;
+        return SearchScreen(
+          herafiList: args?.herafiList ?? [],
+          sector: args?.sector ?? Sector.herafi,
+        );
       },
     ),
     GoRoute(
