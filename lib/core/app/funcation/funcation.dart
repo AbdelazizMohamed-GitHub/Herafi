@@ -74,7 +74,7 @@ class HerafiFunctions {
       uiSettings: [
         AndroidUiSettings(
           toolbarTitle: 'قص الصورة',
-          toolbarColor: HerafiColors.darkBlueColor,
+          toolbarColor: AppColors.darkBlueColor,
           toolbarWidgetColor: Colors.white,
           lockAspectRatio: true,
         ),

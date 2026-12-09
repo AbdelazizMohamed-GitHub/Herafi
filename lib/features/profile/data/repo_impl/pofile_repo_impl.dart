@@ -37,7 +37,7 @@ class ProfileRepoImpl implements ProfileRepo {
       if (herafiModel != null) {
         return Right(herafiModel);
       } else {
-        return Left(Failure(message: 'User not found'));
+        return const Left(Failure(code: FailureCode.userNotFound));
       }
     } on FirebaseAuthException catch (e) {
       return Left(Failure.fromCode(e.code));
@@ -55,7 +55,7 @@ class ProfileRepoImpl implements ProfileRepo {
       if (herafi != null) {
         return Right(herafi);
       }
-      return Left(Failure(message: 'User not found'));
+      return const Left(Failure(code: FailureCode.userNotFound));
     } on FirebaseAuthException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
@@ -100,7 +100,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required String comment,
   }) async {
     if (herafiId.isEmpty || userId.isEmpty) {
-      return const Left(Failure(message: 'Herafi and user IDs are required.'));
+      return const Left(Failure(code: FailureCode.reviewIdentifiers));
     }
 
     try {
@@ -125,7 +125,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required ServiceProviderModel herafi,
   }) async {
     if (!await _hasInternetConnection()) {
-      return const Left(Failure(message: 'No Internet Connection.'));
+      return const Left(Failure(code: FailureCode.network));
     }
 
     try {
@@ -138,9 +138,9 @@ class ProfileRepoImpl implements ProfileRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } on SocketException {
-      return const Left(Failure(message: 'No Internet Connection.'));
+      return const Left(Failure(code: FailureCode.network));
     } on TimeoutException {
-      return const Left(Failure(message: 'No Internet Connection.'));
+      return const Left(Failure(code: FailureCode.network));
     } catch (e) {
       return Left(Failure(message: e.toString()));
     }
@@ -149,7 +149,7 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<Either<Failure, void>> deleteAccount() async {
     if (!await _hasInternetConnection()) {
-      return const Left(Failure(message: 'No Internet Connection.'));
+      return const Left(Failure(code: FailureCode.network));
     }
     try {
       await userService.deleteUserData();
@@ -160,7 +160,7 @@ class ProfileRepoImpl implements ProfileRepo {
     } on StateError catch (e) {
       return Left(Failure(message: e.message));
     } catch (_) {
-      return const Left(Failure(message: 'تعذر مسح الحساب'));
+      return const Left(Failure(code: FailureCode.deleteAccount));
     }
   }
 }

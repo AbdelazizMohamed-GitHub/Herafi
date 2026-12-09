@@ -9,10 +9,7 @@ class SettingsState {
     this.locale = const Locale('ar'),
   });
 
-  SettingsState copyWith({
-    ThemeMode? themeMode,
-    Locale? locale,
-  }) {
+  SettingsState copyWith({ThemeMode? themeMode, Locale? locale}) {
     return SettingsState(
       themeMode: themeMode ?? this.themeMode,
       locale: locale ?? this.locale,

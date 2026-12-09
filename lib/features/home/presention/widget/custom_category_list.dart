@@ -15,6 +15,7 @@ class CustomCategoryList extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, _) {
         final cubit = context.read<HomeCubit>();
+        final scheme = Theme.of(context).colorScheme;
         final categories = cubit.selectedSector.serviceCategories;
         final selectedName = cubit.selectedCategory;
 
@@ -42,18 +43,9 @@ class CustomCategoryList extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: selected
-                              ? HerafiColors.darkBlueColor
-                              : category.color,
+                          color: selected ? scheme.primary : category.color,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            width: 0.5,
-                            color: Color.lerp(
-                              category.color,
-                              Colors.black,
-                              0.3,
-                            )!,
-                          ),
+                          border: Border.all(width: 0.5, color: scheme.outline),
                         ),
                         child: SvgPicture.asset(
                           category.imagePath,
@@ -62,7 +54,7 @@ class CustomCategoryList extends StatelessWidget {
                           height: 24,
                           colorFilter: selected
                               ? const ColorFilter.mode(
-                                  HerafiColors.goldColor,
+                                  AppColors.goldColor,
                                   BlendMode.srcIn,
                                 )
                               : null,
@@ -71,7 +63,12 @@ class CustomCategoryList extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(category.name, style: HerafiStyles.text14BoldBlack),
+                  Text(
+                    category.name,
+                    style: HerafiStyles.text14BoldBlack.copyWith(
+                      color: selected ? scheme.onPrimary : Colors.black,
+                    ),
+                  ),
                 ],
               ),
             );

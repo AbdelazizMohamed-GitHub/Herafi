@@ -6,12 +6,15 @@ import 'package:herafi_app/core/app/theme/herafi_style.dart';
 enum SnackBarType { success, error, warning }
 
 class CustomSnackBarWidget {
-  static Future<bool?> showToast({required String message, SnackBarType type = SnackBarType.warning}) {
+  static Future<bool?> showToast({
+    required String message,
+    SnackBarType type = SnackBarType.warning,
+  }) {
     return Fluttertoast.showToast(
       msg: message,
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
-      backgroundColor:_backgroundColor(type),
+      backgroundColor: _backgroundColor(type),
       textColor: Colors.white,
     );
   }
@@ -35,15 +38,18 @@ class CustomSnackBarWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          backgroundColor: _backgroundColor(type),
+          backgroundColor: _snackBarBackgroundColor(type, context),
           content: Row(
             children: [
-              Icon(_icon(type), color: Colors.white),
+              Icon(_icon(type), color: _foregroundColor(type, context)),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   message,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  style: TextStyle(
+                    color: _foregroundColor(type, context),
+                    fontSize: 16,
+                  ),
                 ),
               ),
               TextButton(
@@ -56,6 +62,34 @@ class CustomSnackBarWidget {
       );
   }
 
+  static Color _snackBarBackgroundColor(
+    SnackBarType type,
+    BuildContext context,
+  ) {
+    switch (type) {
+      case SnackBarType.success:
+        return Colors.green;
+      case SnackBarType.error:
+        return Theme.of(context).colorScheme.error;
+      case SnackBarType.warning:
+        return Theme.of(context).snackBarTheme.backgroundColor!;
+    }
+  }
+
+  static Color _foregroundColor(SnackBarType type, BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    switch (type) {
+      case SnackBarType.success:
+        return Colors.white;
+      case SnackBarType.error:
+        return scheme.onError;
+      case SnackBarType.warning:
+        return scheme.brightness == Brightness.light
+            ? Colors.white
+            : AppColors.darkBlueColor;
+    }
+  }
+
   static Color _backgroundColor(SnackBarType type) {
     switch (type) {
       case SnackBarType.success:
@@ -63,7 +97,7 @@ class CustomSnackBarWidget {
       case SnackBarType.error:
         return Colors.red;
       case SnackBarType.warning:
-        return HerafiColors.darkBlueColor;
+        return AppColors.darkBlueColor;
     }
   }
 
@@ -89,15 +123,15 @@ void customSnackbarloadingwidget({
       margin: const EdgeInsets.all(16),
       duration: const Duration(seconds: 3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      backgroundColor: HerafiColors.darkBlueColor,
+      backgroundColor: Theme.of(context).snackBarTheme.backgroundColor,
       content: Row(
         children: [
-          const CircularProgressIndicator(color: Colors.white),
+          const CircularProgressIndicator(color: AppColors.goldColor),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              style: Theme.of(context).snackBarTheme.contentTextStyle,
             ),
           ),
         ],

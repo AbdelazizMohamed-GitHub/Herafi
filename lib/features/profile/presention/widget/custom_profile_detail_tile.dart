@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 
 class CustomProfileDetailTileWidget extends StatelessWidget {
@@ -21,7 +20,7 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Card(
-      color: scheme.surface,
+      color: scheme.primaryContainer,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
@@ -30,7 +29,10 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
             shape: BoxShape.circle,
             color: scheme.primaryContainer,
           ),
-          child: IconButton(onPressed: ontap, icon: Icon(icon, size: 30)),
+          child: IconButton(
+            onPressed: ontap,
+            icon: Icon(icon, size: 30, color: scheme.onPrimaryContainer),
+          ),
         ),
         contentPadding: const EdgeInsets.all(2),
         title: Text(label, style: HerafiStyles.text14BoldGold),
@@ -38,7 +40,7 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           value,
           maxLines: 2,
-        style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ),
     );

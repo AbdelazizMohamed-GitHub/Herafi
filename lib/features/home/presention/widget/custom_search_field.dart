@@ -21,7 +21,7 @@ class CustomSearchField extends StatelessWidget {
         bottom: 16,
       ),
       decoration: const BoxDecoration(
-        color: HerafiColors.darkBlueColor,
+        color: AppColors.darkBlueColor,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(16),
           bottomRight: Radius.circular(16),

@@ -25,7 +25,7 @@ class AuthRepoImpl implements AuthRepo {
       final firebaseUser = credential.user;
       if (firebaseUser == null) {
         return const Left(
-          Failure(message: 'تعذر الحصول على بيانات حساب Google'),
+          Failure(code: FailureCode.googleUserData),
         );
       }
 
@@ -44,10 +44,10 @@ class AuthRepoImpl implements AuthRepo {
         return const Left(GoogleSignInCancelledFailure());
       }
       return const Left(
-        Failure(message: 'تعذر تسجيل الدخول باستخدام Google، حاول مرة أخرى'),
+        Failure(code: FailureCode.googleSignIn),
       );
     } catch (e) {
-      return Left(_mapError(e, 'تعذر تسجيل الدخول'));
+      return Left(_mapError(e, FailureCode.googleSignIn));
     }
   }
 
@@ -55,18 +55,18 @@ class AuthRepoImpl implements AuthRepo {
   Future<Either<Failure, void>> upsertGoogleUser({required UserEntity user}) =>
       _guard<void>(
         () => userService.upsertGoogleUser(user: user),
-        'تعذر حفظ بيانات Google',
+        FailureCode.saveGoogleData,
       );
 
   @override
   Future<Either<Failure, bool>> checkProfileCompleted() => _guard<bool>(
         userService.checkProfileCompleted,
-        'تعذر التحقق من اكتمال الملف',
+        FailureCode.checkProfile,
       );
 
   @override
   Future<Either<Failure, void>> signOut() =>
-      _guard<void>(authService.signOut, 'تعذر تسجيل الخروج');
+      _guard<void>(authService.signOut, FailureCode.signOut);
 
   @override
   Future<Either<Failure, void>> createAccount({
@@ -74,34 +74,39 @@ class AuthRepoImpl implements AuthRepo {
   }) =>
       _guard<void>(
         () => userService.createUserProfile(herafi: herafi),
-        'تعذر حفظ الملف الشخصي',
+        FailureCode.saveProfile,
       );
 
   Future<Either<Failure, T>> _guard<T>(
     Future<T> Function() action,
-    String fallbackMessage,
+    FailureCode fallbackCode,
   ) async {
     try {
       return Right(await action());
     } catch (e) {
-      return Left(_mapError(e, fallbackMessage));
+      return Left(_mapError(e, fallbackCode));
     }
   }
 
-  Failure _mapError(Object e, String fallbackMessage) {
+  Failure _mapError(Object e, FailureCode fallbackCode) {
     debugPrint('AuthRepo error: $e');
 
     if (e is FirebaseException) return Failure.fromCode(e.code);
     if (e is TimeoutException || e is SocketException || e is HttpException) {
-      return const Failure(message: 'لا يوجد اتصال بالإنترنت');
+      return const Failure(code: FailureCode.network);
     }
     if (e is StateError) {
-      return Failure(
-        message: e.message == 'الملف الشخصي مكتمل بالفعل'
-            ? 'تم إنشاء الحساب من قبل'
-            : e.message,
-      );
+      if (e.message == 'الملف الشخصي مكتمل بالفعل') {
+        return const Failure(code: FailureCode.accountAlreadyCreated);
+      }
+      if (e.message == 'المستخدم غير مسجل دخول' ||
+          e.message == 'لا يوجد مستخدم مسجل') {
+        return const Failure(code: FailureCode.notAuthenticated);
+      }
+      if (e.message == 'المستخدم الحالي غير مطابق لحساب Google') {
+        return const Failure(code: FailureCode.accountMismatch);
+      }
     }
-    return Failure(message: '$fallbackMessage: $e');
+    return Failure(code: fallbackCode);
   }
 }

@@ -1,44 +1,46 @@
+import 'package:herafi_app/l10n/app_localizations.dart';
+
 class AppValidate {
-  static String? name(String? value) {
+  static String? name(String? value, AppLocalizations l10n) {
     final name = value?.trim() ?? '';
     if (name.isEmpty) {
-      return 'الرجاء إدخال الاسم';
+      return l10n.commonNameRequired;
     }
     if (name.length < 3) {
-      return 'يجب أن يحتوي الاسم على 3 أحرف على الأقل';
+      return l10n.validatorNameTooShort;
     }
     return null;
   }
 
-  static String? phone(String? value) {
+  static String? phone(String? value, AppLocalizations l10n) {
     final phone = value?.trim().replaceAll(' ', '') ?? '';
     if (phone.isEmpty) {
-      return 'الرجاء إدخال رقم الهاتف';
+      return l10n.commonPhoneRequired;
     }
 
     final normalizedPhone = phone.startsWith('+20')
         ? '0${phone.substring(3)}'
         : phone;
     if (!RegExp(r'^01[0125][0-9]{8}$').hasMatch(normalizedPhone)) {
-      return 'أدخل رقم هاتف مصرّي صحيح';
+      return l10n.validatorPhoneInvalid;
     }
     return null;
   }
 
-  static String? location(String? value) {
+  static String? location(String? value, AppLocalizations l10n) {
     final location = value?.trim() ?? '';
     if (location.isEmpty) {
-      return 'الرجاء إدخال الموقع';
+      return l10n.commonLocationRequired;
     }
     if (location.length < 3) {
-      return 'يجب أن يحتوي الموقع على 3 أحرف على الأقل';
+      return l10n.validatorLocationTooShort;
     }
     return null;
   }
 
-  static String? job(String? value) {
+  static String? job(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return 'الرجاء اختيار الحرفة';
+      return l10n.commonJobRequired;
     }
     return null;
   }

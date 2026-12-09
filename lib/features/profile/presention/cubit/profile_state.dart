@@ -46,4 +46,3 @@ class ProfileError extends ProfileState {
 }
 
 class ProfileLoggedOut extends ProfileState {}
-

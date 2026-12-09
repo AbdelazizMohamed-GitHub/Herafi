@@ -158,7 +158,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                   right: 8,
                   bottom: 8,
                   child: Material(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(4),
                     child: TextButton(
                       onPressed: () => launchUrl(
@@ -169,9 +169,12 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
+                      child: Text(
                         '© OpenStreetMap contributors',
-                        style: TextStyle(fontSize: 11),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                     ),
                   ),

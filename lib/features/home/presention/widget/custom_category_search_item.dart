@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 
@@ -17,22 +16,21 @@ class CustomCategorySearchItem extends StatelessWidget {
   final int? currentIndex;
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: funcation,
       child: Container(
         padding: EdgeInsets.all(8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: currentIndex == index
-              ? HerafiColors.darkBlueColor
-              : HerafiColors.background,
-          border: Border.all(color: Colors.black),
+          color: currentIndex == index ? scheme.primary : scheme.surface,
+          border: Border.all(color: scheme.outline),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           category.name,
           style: currentIndex == index
-              ? HerafiStyles.text16BoldWhite
+              ? HerafiStyles.text16BoldWhite.copyWith(color: scheme.onPrimary)
               : HerafiStyles.text16BlackBold,
         ),
       ),

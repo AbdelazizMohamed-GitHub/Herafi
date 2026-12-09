@@ -49,18 +49,13 @@ class CustomSignInBodyWidget extends StatelessWidget {
                       dimension: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: HerafiColors.goldColor,
+                        color: AppColors.goldColor,
                       ),
                     )
-                  : const Icon(Icons.login, color: HerafiColors.darkBlueColor),
+                  : const Icon(Icons.login),
               label: Text(
                 isLoading ? 'جارٍ تسجيل الدخول...' : 'المتابعة باستخدام Google',
                 style: HerafiStyles.text16BlackBold,
-              ),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: HerafiColors.darkBlueColor,
-                side: const BorderSide(color: HerafiColors.darkBlueColor),
-                padding: const EdgeInsets.symmetric(vertical: 14),
               ),
             ),
           ],

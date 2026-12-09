@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
@@ -11,7 +10,7 @@ import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_settings_section.dart';
+import 'package:herafi_app/features/settings/presention/widget/custom_profile_settings_section.dart';
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});
@@ -33,7 +32,10 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('مسح', style: TextStyle(color: Colors.red)),
+            child: Text(
+              'مسح',
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ),
         ],
       ),
@@ -90,7 +92,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
             child: Column(
               children: [
                 CustomHerafiDataWidget(serviceProvider: state.herafi),
-                const CustomProfileSettingsSection(),
+
                 const SizedBox(height: 24),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -103,38 +105,10 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                         ),
                         icon: Icons.edit,
                         text: 'تعديل الملف الشخصي',
-                        color: HerafiColors.darkBlueColor,
+                        color: Theme.of(context).colorScheme.primary,
                         textStyle: HerafiStyles.text20White,
                         iconColor: Colors.white,
                       ),
-                      const SizedBox(height: 20),
-                      CustomButton(
-                        icon: Icons.logout,
-                        onPressed: () async {
-                          await context.read<ProfileCubit>().userLogout();
-                          if (context.mounted) {
-                            context.go(HerafiRoutes.welcome);
-                          }
-                        },
-                        text: 'تسجيل الخروج',
-                        color: HerafiColors.goldColor,
-                        textStyle: HerafiStyles.text20Black,
-                      ),
-                      const SizedBox(height: 32),
-                      TextButton.icon(
-                        onPressed: () => _confirmDeleteAccount(context),
-                        icon: const Icon(Icons.delete_forever,
-                            color: Colors.red),
-                        label: const Text(
-                          'مسح الحساب',
-                          style: TextStyle(
-                            color: Colors.red,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
                     ],
                   ),
                 ),

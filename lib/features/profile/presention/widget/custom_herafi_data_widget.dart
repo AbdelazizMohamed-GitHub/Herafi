@@ -23,7 +23,8 @@ class CustomHerafiDataWidget extends StatelessWidget {
           ontap: () {},
         ),
         CustomProfileDetailTileWidget(
-          icon: serviceProvider.latitude != null &&
+          icon:
+              serviceProvider.latitude != null &&
                   serviceProvider.longitude != null
               ? Icons.location_on
               : Icons.location_off,
@@ -34,27 +35,28 @@ class CustomHerafiDataWidget extends StatelessWidget {
                     serviceProvider.longitude != null
               ? 'تم تحديد الموقع على الخريطة'
               : 'لا يوجد عنوان',
-          ontap: serviceProvider.latitude == null ||
+          ontap:
+              serviceProvider.latitude == null ||
                   serviceProvider.longitude == null
               ? null
               : () async {
-                    final latitude = serviceProvider.latitude!;
-                    final longitude = serviceProvider.longitude!;
-                    final mapUrl = Uri.https('www.openstreetmap.org', '/', {
-                      'mlat': '$latitude',
-                      'mlon': '$longitude',
-                    }).replace(fragment: 'map=16/$latitude/$longitude');
+                  final latitude = serviceProvider.latitude!;
+                  final longitude = serviceProvider.longitude!;
+                  final mapUrl = Uri.https('www.openstreetmap.org', '/', {
+                    'mlat': '$latitude',
+                    'mlon': '$longitude',
+                  }).replace(fragment: 'map=16/$latitude/$longitude');
 
-                    final opened = await launchUrl(
-                      mapUrl,
-                      mode: LaunchMode.externalApplication,
+                  final opened = await launchUrl(
+                    mapUrl,
+                    mode: LaunchMode.externalApplication,
+                  );
+
+                  if (!opened && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('تعذر فتح الخريطة')),
                     );
-
-                    if (!opened && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('تعذر فتح الخريطة')),
-                      );
-                    }
+                  }
                 },
         ),
       ],

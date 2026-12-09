@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 
 class CustomTextForm extends StatelessWidget {
   const CustomTextForm({
@@ -14,8 +14,7 @@ class CustomTextForm extends StatelessWidget {
     required this.kType,
     this.validator,
     this.enabled = true,
-    this.readOnly = false
-
+    this.readOnly = false,
   });
   final IconData? pIcon;
   final Widget? sIcon;
@@ -41,22 +40,12 @@ class CustomTextForm extends StatelessWidget {
           validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return 'الرجاء إدخال $text';
+              return context.l10n.commonEnterField(text);
             }
             return null;
           },
       controller: textController,
       decoration: InputDecoration(
-        filled: true,
-        fillColor: Colors.white,
-        errorBorder: border,
-        focusedErrorBorder: border,
-        disabledBorder: border,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HerafiColors.darkBlueColor),
-        ),
-        enabledBorder: border,
         prefixIcon: Icon(pIcon),
         suffixIcon: sIcon ?? const SizedBox(),
         hintText: text,
@@ -64,8 +53,3 @@ class CustomTextForm extends StatelessWidget {
     );
   }
 }
-
-var border = OutlineInputBorder(
-  borderRadius: BorderRadius.circular(10),
-  borderSide: const BorderSide(color: Colors.grey),
-);

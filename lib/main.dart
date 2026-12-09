@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
@@ -20,10 +21,11 @@ void main() async {
   );
   setupServiceLocator();
   final prefs = await SharedPreferences.getInstance();
+  final settingsCubit = SettingsCubit(prefs);
+  await FirebaseAuth.instance.setLanguageCode(
+    settingsCubit.state.locale.languageCode,
+  );
   runApp(
-    BlocProvider(
-      create: (_) => SettingsCubit(prefs),
-      child: const HerafiApp(),
-    ),
+    BlocProvider.value(value: settingsCubit, child: const HerafiApp()),
   );
 }

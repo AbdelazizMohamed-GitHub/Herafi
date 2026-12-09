@@ -55,9 +55,10 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
             child: CustomDropdownFormField(
               categories: widget.categories,
               enabled: widget.enabled,
-              initialValue: widget.categories.any(
-                (category) => category.name == selectedJob1,
-              )
+              initialValue:
+                  widget.categories.any(
+                    (category) => category.name == selectedJob1,
+                  )
                   ? selectedJob1
                   : null,
               onChanged: (value) {
@@ -82,7 +83,7 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
               },
               icon: const Icon(
                 Icons.add_circle_outline,
-                color: HerafiColors.goldColor,
+                color: AppColors.goldColor,
                 size: 30,
               ),
             ),
@@ -93,9 +94,10 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
               child: CustomDropdownFormField(
                 categories: widget.categories,
                 enabled: widget.enabled,
-                initialValue: widget.categories.any(
-                  (category) => category.name == selectedJob2,
-                )
+                initialValue:
+                    widget.categories.any(
+                      (category) => category.name == selectedJob2,
+                    )
                     ? selectedJob2
                     : null,
                 onChanged: (value) {
@@ -118,9 +120,9 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
 
                 widget.onJob2Changed?.call(null);
               },
-              icon: const Icon(
+              icon: Icon(
                 Icons.remove_circle_outline,
-                color: Colors.red,
+                color: Theme.of(context).colorScheme.error,
                 size: 30,
               ),
             ),

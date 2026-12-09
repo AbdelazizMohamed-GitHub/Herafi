@@ -12,7 +12,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: HerafiColors.darkBlueColor,
+        backgroundColor: AppColors.darkBlueColor,
         title: Text.rich(
           TextSpan(
             children: [
@@ -39,7 +39,9 @@ class WelcomeScreen extends StatelessWidget {
                           children: [
                             TextSpan(
                               text: 'مرحبا بك في ',
-                              style: HerafiStyles.text26BoldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
                             ),
                             TextSpan(
                               text: 'حِــرفـي',
@@ -62,7 +64,7 @@ class WelcomeScreen extends StatelessWidget {
                     shape: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     child: Padding(
                       padding: EdgeInsets.all(20),
                       child: Column(
@@ -70,12 +72,14 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               "أنا عـمـيـل",
-                              style: HerafiStyles.text26BoldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
                             ),
                             trailing: Icon(
                               Icons.person_outlined,
                               size: 30,
-                              color: HerafiColors.goldColor,
+                              color: AppColors.goldColor,
                             ),
                           ),
                           Text(
@@ -89,7 +93,7 @@ class WelcomeScreen extends StatelessWidget {
                               context.push(HerafiRoutes.home);
                             },
                             text: 'اخـتـر كـعـمـيل',
-                            color: HerafiColors.darkBlueColor,
+                            color: Theme.of(context).colorScheme.primary,
                             iconColor: Colors.white,
                             textStyle: HerafiStyles.text26BoldWhite,
                           ),
@@ -103,7 +107,7 @@ class WelcomeScreen extends StatelessWidget {
                     shape: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     child: Padding(
                       padding: EdgeInsets.all(20),
                       child: Column(
@@ -111,12 +115,14 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               "أنا حـرفي",
-                              style: HerafiStyles.text26BoldDarkBlue,
+                              style: HerafiStyles.text26BoldDarkBlue.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
                             ),
                             trailing: Icon(
                               Icons.handyman_outlined,
                               size: 30,
-                              color: HerafiColors.goldColor,
+                              color: AppColors.goldColor,
                             ),
                           ),
                           Text(
@@ -130,8 +136,10 @@ class WelcomeScreen extends StatelessWidget {
                               context.push(HerafiRoutes.signUp);
                             },
                             text: 'اخـتـر كـحـرفي',
-                            color: HerafiColors.goldColor,
-                            textStyle: HerafiStyles.text26BoldDarkBlue,
+                            color: AppColors.goldColor,
+                            textStyle: HerafiStyles.text26BoldDarkBlue.copyWith(
+                              color: Colors.black,
+                            ),
                           ),
                           SizedBox(height: 12),
                         ],

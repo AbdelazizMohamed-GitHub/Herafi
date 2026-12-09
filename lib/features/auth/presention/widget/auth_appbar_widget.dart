@@ -11,7 +11,7 @@ class AuthAppBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
-      backgroundColor: HerafiColors.darkBlueColor,
+      backgroundColor: AppColors.darkBlueColor,
       leading: IconButton(
         onPressed: () {
           context.pop();

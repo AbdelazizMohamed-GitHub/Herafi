@@ -105,7 +105,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
                             : () => setState(() => _rating = value),
                         icon: Icon(
                           value <= _rating ? Icons.star : Icons.star_border,
-                          color: HerafiColors.goldColor,
+                          color: AppColors.goldColor,
                           size: 36,
                         ),
                       );
@@ -120,7 +120,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
                   child: ElevatedButton(
                     onPressed: isLoading ? null : _submitReview,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: HerafiColors.goldColor,
+                      backgroundColor: AppColors.goldColor,
                       foregroundColor: Colors.white,
                     ),
                     child: isLoading

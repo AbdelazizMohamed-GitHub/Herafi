@@ -17,11 +17,13 @@ class CustomSectorList extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, _) {
         final cubit = context.read<HomeCubit>();
+        final scheme = Theme.of(context).colorScheme;
         return SizedBox(
           height: 38,
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            scrollDirection: Axis.horizontal,physics: NeverScrollableScrollPhysics(),
+            scrollDirection: Axis.horizontal,
+            physics: NeverScrollableScrollPhysics(),
             itemCount: Sector.values.length,
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (context, i) {
@@ -34,10 +36,10 @@ class CustomSectorList extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: selected ? HerafiColors.darkBlueColor : info.color,
+                    color: selected ? scheme.primary : info.color,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: selected ? Colors.transparent : Colors.black12,
+                      color: selected ? Colors.transparent : scheme.outline,
                     ),
                   ),
                   child: Row(
@@ -59,7 +61,9 @@ class CustomSectorList extends StatelessWidget {
                         info.name,
                         style: selected
                             ? HerafiStyles.text12BoldWhite
-                            : HerafiStyles.text12BoldBlack,
+                            : HerafiStyles.text12BoldBlack.copyWith(
+                                color: Colors.black,
+                              ),
                       ),
                     ],
                   ),

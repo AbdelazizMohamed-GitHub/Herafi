@@ -23,7 +23,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: HerafiColors.darkBlueColor,
+        color: AppColors.darkBlueColor,
         borderRadius: BorderRadius.only(
           bottomRight: Radius.circular(16),
           bottomLeft: Radius.circular(16),
@@ -50,11 +50,12 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             children: [
               Text(serviceProvider.name, style: HerafiStyles.text20White),
               const SizedBox(width: 4),
-              if (serviceProvider.reviewsCount > 10&& serviceProvider.rating >= 4)
-                Icon(Icons.verified, color: HerafiColors.goldColor, size: 20),
+              if (serviceProvider.reviewsCount > 10 &&
+                  serviceProvider.rating >= 4)
+                Icon(Icons.verified, color: AppColors.goldColor, size: 20),
             ],
           ),
-          
+
           if (serviceProvider.role != ServiceProviderRole.user)
             CustomHerafiJobtitleWidget(jobTitle: serviceProvider.jobTitle!),
           const SizedBox(height: 4),
@@ -67,7 +68,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                 color: Colors.amber,
                 unratedColor: Colors.white,
 
-                initialRating: serviceProvider.rating ,
+                initialRating: serviceProvider.rating,
                 itemSize: 20,
                 allowHalfRating: true,
               ),
@@ -88,7 +89,9 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                 buttonColor: scheme.surface,
                 buttonIcon: const Icon(Icons.phone),
                 onTap: () {
-                  final phoneUrl = Uri.parse('tel:${serviceProvider.phoneNumber}');
+                  final phoneUrl = Uri.parse(
+                    'tel:${serviceProvider.phoneNumber}',
+                  );
                   launchUrl(phoneUrl);
                 },
               ),
@@ -96,9 +99,10 @@ class CustomProfileHeaderWidget extends StatelessWidget {
               CustomProfileButton(
                 buttonText: 'واتس',
                 buttonTextStyle: HerafiStyles.text20White,
-                buttonColor: HerafiColors.goldColor,
+                buttonColor: AppColors.goldColor,
                 buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                onTap: () => HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
+                onTap: () =>
+                    HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
               ),
             ],
           ),

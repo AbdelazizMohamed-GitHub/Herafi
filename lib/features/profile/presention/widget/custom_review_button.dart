@@ -31,11 +31,13 @@ class CustomReviewButton extends StatelessWidget {
     if (state is ProfileError) {
       return CustomButton(
         onPressed: () {
-          context.read<ProfileCubit>().checkHerafiReview(herafiId: serviceProvider.id);
+          context.read<ProfileCubit>().checkHerafiReview(
+            herafiId: serviceProvider.id,
+          );
         },
         text: 'إعادة المحاولة',
-        color: HerafiColors.goldColor,
-        textStyle: HerafiStyles.text20Black,
+        color: AppColors.goldColor,
+        textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
         icon: Icons.refresh,
       );
     }
@@ -50,17 +52,18 @@ class CustomReviewButton extends StatelessWidget {
           onPressed: null,
           text: 'تم التقييم',
           iconColor: Colors.white,
-          color: HerafiColors.darkBlueColor,
+          color: Theme.of(context).colorScheme.primary,
           textStyle: HerafiStyles.text16BoldWhite,
           icon: Icons.check_circle_outline,
         );
       }
 
       return CustomButton(
-        onPressed: () => HerafiFunctions.openReviewSheet(context, serviceProvider.id),
+        onPressed: () =>
+            HerafiFunctions.openReviewSheet(context, serviceProvider.id),
         text: 'أضف تقييم',
-        color: HerafiColors.goldColor,
-        textStyle: HerafiStyles.text20Black,
+        color: AppColors.goldColor,
+        textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
         icon: Icons.edit_outlined,
       );
     }

@@ -10,17 +10,18 @@ class CustomErrorWidget extends StatelessWidget {
   final VoidCallback onRetry;
   @override
   Widget build(BuildContext context) {
+    final errorColor = Theme.of(context).colorScheme.error;
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error, size: 50, color: Colors.red),
+          Icon(Icons.error, size: 50, color: errorColor),
           SizedBox(height: 10),
           Text(
             errorMessage,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 18, color: Colors.red),
+            style: TextStyle(fontSize: 18, color: errorColor),
           ),
           SizedBox(height: 20),
           ElevatedButton(onPressed: onRetry, child: Text('إعادة المحاولة')),

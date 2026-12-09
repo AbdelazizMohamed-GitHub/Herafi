@@ -12,6 +12,7 @@ class HerafiRoutes {
 
   static const String profile = '/profile';
   static const String editProfile = '/editProfile';
-  static const privacy = '/privacy';
+  static const String privacy = '/privacy';
+  static const String settings = '/settings';
 
 }

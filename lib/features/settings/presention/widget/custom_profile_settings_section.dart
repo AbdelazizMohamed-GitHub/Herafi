@@ -6,6 +6,7 @@ import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CustomProfileSettingsSection extends StatelessWidget {
   const CustomProfileSettingsSection({super.key});
@@ -25,7 +26,7 @@ class CustomProfileSettingsSection extends StatelessWidget {
               ListTile(
                 title: Text(entry.value),
                 trailing: current.languageCode == entry.key
-                    ? const Icon(Icons.check, color: HerafiColors.goldColor)
+                    ? const Icon(Icons.check, color: AppColors.goldColor)
                     : null,
                 onTap: () {
                   cubit.setLocale(Locale(entry.key));
@@ -65,7 +66,12 @@ class CustomProfileSettingsSection extends StatelessWidget {
               icon: Icons.privacy_tip_outlined,
               label: 'الخصوصية',
               value: 'سياسة الخصوصية وإعدادات الحساب',
-              ontap: () => context.push(HerafiRoutes.privacy),
+              ontap: () async {
+    await launchUrl(
+      Uri.parse('https://your-site.com/privacy'),
+      mode: LaunchMode.externalApplication,
+    );
+  },
             ),
           ],
         );

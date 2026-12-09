@@ -80,10 +80,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         herafiResult.fold(
           (failure) => emit(ProfileError(failure: failure)),
           (updatedHerafi) => emit(
-            CheckUserReviewedLoaded(
-              herafi: updatedHerafi,
-              isReviewed: true,
-            ),
+            CheckUserReviewedLoaded(herafi: updatedHerafi, isReviewed: true),
           ),
         );
       },

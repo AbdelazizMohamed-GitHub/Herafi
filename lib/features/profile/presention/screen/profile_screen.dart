@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
@@ -37,15 +38,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
       top: false,
       child: Scaffold(
         appBar: AppBar(
+          centerTitle: true,
+          title: const Text('الملف الشخصي'),
           leading: IconButton(
             onPressed: () => context.pop(),
-            icon: const Icon(
-              Icons.arrow_back_ios,
-              color: Colors.white,
-              size: 25,
-            ),
+            icon: const Icon(Icons.arrow_back_ios),
           ),
-          title: const Text('الملف الشخصي'), 
+          actions: [
+            IconButton(
+              onPressed: () {
+                context.push(HerafiRoutes.settings);
+              },
+              icon: const Icon(
+                Icons.settings_outlined,
+                color: Colors.white,
+                size: 26,
+              ),
+              tooltip: 'الإعدادات',
+            ),
+          ],
         ),
         body: isCurrentUser
             ? CustomCurrentUserBodyWidget()

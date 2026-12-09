@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,7 +19,6 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   final SharedPreferences _prefs;
 
-  // TODO: إضافة ترجمات l10n كاملة لاحقاً. التبديل يغيّر Locale واتجاه الصفحة فقط.
   Future<void> setThemeMode(ThemeMode themeMode) async {
     emit(state.copyWith(themeMode: themeMode));
     await _prefs.setString(
@@ -30,5 +30,6 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future<void> setLocale(Locale locale) async {
     emit(state.copyWith(locale: locale));
     await _prefs.setString('language_code', locale.languageCode);
+    await FirebaseAuth.instance.setLanguageCode(locale.languageCode);
   }
 }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:herafi_app/core/app/router/herafi_router.dart';
-import 'package:herafi_app/core/app/theme/herafi_theme.dart';
+import 'package:herafi_app/core/app/theme/app_theme.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_state.dart';
+import 'package:herafi_app/l10n/app_localizations.dart';
 
 class HerafiApp extends StatelessWidget {
   const HerafiApp({super.key});
@@ -15,25 +15,15 @@ class HerafiApp extends StatelessWidget {
       builder: (context, settings) {
         final isArabic = settings.locale.languageCode == 'ar';
         return MaterialApp.router(
-          theme: HerafiTheme.lightTheme,
-          darkTheme: HerafiTheme.darkTheme,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
           themeMode: settings.themeMode,
           locale: settings.locale,
-          supportedLocales: const [Locale('ar'), Locale('en')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (context, child) {
-            return Directionality(
-              textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
-              child: child!,
-            );
-          },
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           routerConfig: appRouter,
           debugShowCheckedModeBanner: false,
-          title: 'حـرفـي',
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         );
       },
     );

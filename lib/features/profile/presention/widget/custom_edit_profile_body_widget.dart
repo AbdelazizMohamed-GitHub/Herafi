@@ -287,7 +287,7 @@ class _CustomEditProfileBodyWidgetState
                         );
                       },
                 text: isLoading ? "جارٍ الحفظ..." : "حفظ التعديلات",
-                color: HerafiColors.goldColor,
+                color: AppColors.goldColor,
                 textStyle: HerafiStyles.text20White,
               );
             },

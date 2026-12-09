@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
@@ -15,11 +16,12 @@ import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart'
 import 'package:herafi_app/features/profile/presention/screen/edit_profile_screen.dart';
 import 'package:herafi_app/features/profile/presention/screen/profile_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
+import 'package:herafi_app/features/settings/presention/screen/settings_screen.dart';
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
-import 'package:herafi_app/features/settings/presention/screen/privacy_screen.dart';
 
 final appRouter = GoRouter(
-  initialLocation: HerafiRoutes.checkAuth,
+  initialLocation:FirebaseAuth.instance.currentUser ==null?HerafiRoutes.welcome:HerafiRoutes.home ,
+  //HerafiRoutes.checkAuth,
 
   routes: [
     GoRoute(
@@ -86,11 +88,12 @@ final appRouter = GoRouter(
           builder: (context, state) =>
               EditProfileScreen(herafi: state.extra as ServiceProviderModel),
         ),
+        GoRoute(
+          path: HerafiRoutes.settings,
+          builder: (context, state) => const SettingsScreen(),
+        ),
       ],
     ),
-    GoRoute(
-  path: HerafiRoutes.privacy,
-  builder: (context, state) => const PrivacyScreen(),
-),
+  
   ],
 );

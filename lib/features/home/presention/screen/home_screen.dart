@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
@@ -55,20 +54,20 @@ class HomeScreen extends StatelessWidget {
           title: const Text('الرئيسية'),
         ),
         body: Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    const SizedBox(height: 10),
-    const CustomSectorList(),
-    const SizedBox(height: 10),
-    Padding(
-      padding: const EdgeInsets.only(right: 16, bottom: 8),
-      child: Text('التصنيفات', style: HerafiStyles.text20Black),
-    ),
-    const SizedBox(height: 80, child: CustomCategoryList()),
-    const Divider(thickness: 1, color: Colors.black),
-    const Expanded(child: CustomHerafiList()),
-  ],
-),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 10),
+            const CustomSectorList(),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.only(right: 16, bottom: 8),
+              child: Text('التصنيفات', style: HerafiStyles.text20Black),
+            ),
+            const SizedBox(height: 80, child: CustomCategoryList()),
+            const Divider(thickness: 1),
+            const Expanded(child: CustomHerafiList()),
+          ],
+        ),
       ),
     );
   }

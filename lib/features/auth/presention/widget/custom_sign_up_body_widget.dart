@@ -6,6 +6,8 @@ import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
@@ -50,7 +52,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
   String? _validatePhone(String? value) {
     final phone = value?.trim() ?? '';
     if (_isServiceProvider || phone.isNotEmpty) {
-      return AppValidate.phone(phone);
+      return AppValidate.phone(phone, context.l10n);
     }
     return null;
   }
@@ -67,13 +69,13 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
     }
 
     context.read<AuthCubit>().createAccount(
-          name: _nameController.text,
-          role: _isServiceProvider
-              ? _selectedSector.role
-              : ServiceProviderRole.user,
-          job: _selectedJob ?? '',
-          phoneNumber: _phoneController.text,
-        );
+      name: _nameController.text,
+      role: _isServiceProvider
+          ? _selectedSector.role
+          : ServiceProviderRole.user,
+      job: _selectedJob ?? '',
+      phoneNumber: _phoneController.text,
+    );
   }
 
   Future<void> _goToSignIn() async {
@@ -95,7 +97,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             pIcon: Icons.person,
             text: 'ادخل اسمك',
             kType: TextInputType.name,
-            validator: AppValidate.name,
+            validator: (value) => AppValidate.name(value, context.l10n),
           ),
           const SizedBox(height: 12),
           const Text('الفئة', style: HerafiStyles.text16BlackBold),
@@ -131,11 +133,11 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               children: Sector.values.map((sector) {
                 final isSelected = sector == _selectedSector;
                 return ChoiceChip(
-                  label: Text(AppList.serviceList[sector.index].name),
+                  label: Text(sector.localizedName(context)),
                   selected: isSelected,
                   showCheckmark: true,
                   checkmarkColor: Colors.white,
-                  selectedColor: HerafiColors.darkBlueColor,
+                  selectedColor: Theme.of(context).colorScheme.primary,
                   labelStyle: isSelected
                       ? HerafiStyles.text16BoldWhite
                       : HerafiStyles.text16BlackBold,
@@ -196,7 +198,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                   CustomButton(
                     onPressed: isLoading ? null : _submit,
                     text: isLoading ? 'جارٍ إنشاء الحساب...' : 'إنشاء الحساب',
-                    color: HerafiColors.goldColor,
+                    color: AppColors.goldColor,
                     textStyle: HerafiStyles.text20White,
                   ),
                   const SizedBox(height: 12),
@@ -206,13 +208,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                       const Text('لديك حساب بالفعل؟'),
                       TextButton(
                         onPressed: isLoading ? null : _goToSignIn,
-                        child: const Text(
-                          'سجّل الدخول',
-                          style: TextStyle(
-                            color: HerafiColors.darkBlueColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        child: const Text('سجّل الدخول'),
                       ),
                     ],
                   ),

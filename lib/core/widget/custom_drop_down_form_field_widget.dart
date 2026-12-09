@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
@@ -25,13 +26,8 @@ class CustomDropdownFormField extends StatelessWidget {
 
     return DropdownButtonFormField<String>(
       initialValue: initialValue,
-  
-      decoration: InputDecoration(
-        fillColor: Colors.white,
-        filled: true,
-        hintText: "اختر تخصصك",
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+
+      decoration: InputDecoration(hintText: context.l10n.signUpSpecialtyHint),
       items: categoryOptions.map((category) {
         return DropdownMenuItem<String>(
           value: category.name,
@@ -43,7 +39,7 @@ class CustomDropdownFormField extends StatelessWidget {
           validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return 'الرجاء إدخال التخصص';
+              return context.l10n.commonJobRequired;
             }
             return null;
           },
