@@ -4,6 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
@@ -19,7 +21,7 @@ class CheckAuthScreen extends StatefulWidget {
 class _CheckAuthScreenState extends State<CheckAuthScreen> {
   late final StreamSubscription<User?> _authSubscription;
   User? _currentUser;
-  String? _errorMessage;
+  Failure? _failure;
   int _checkId = 0;
 
   @override
@@ -32,7 +34,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
       },
       onError: (Object error, StackTrace stackTrace) {
         if (mounted) {
-          setState(() => _errorMessage = 'تعذر التحقق من حالة تسجيل الدخول');
+          setState(() => _failure = const Failure());
         }
       },
     );
@@ -41,7 +43,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
   Future<void> _handleAuthChange(User? user) async {
     final checkId = ++_checkId;
     if (mounted) {
-      setState(() => _errorMessage = null);
+      setState(() => _failure = null);
     }
 
     if (user == null) {
@@ -63,7 +65,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
       final upsertFailure = upsertResult.fold((failure) => failure, (_) => null);
       if (upsertFailure != null) {
         if (!mounted || checkId != _checkId) return;
-        setState(() => _errorMessage = upsertFailure.message);
+        setState(() => _failure = upsertFailure);
         return;
       }
 
@@ -71,7 +73,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
       if (!mounted || checkId != _checkId) return;
 
       profileResult.fold(
-        (failure) => setState(() => _errorMessage = failure.message),
+        (failure) => setState(() => _failure = failure),
         (profileCompleted) => context.go(
           profileCompleted ? HerafiRoutes.home : HerafiRoutes.signUp,
           extra: profileCompleted ? null : userEntity,
@@ -79,7 +81,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
       );
     } on Exception {
       if (!mounted || checkId != _checkId) return;
-      setState(() => _errorMessage = 'حدث خطأ، تأكد من الاتصال بالإنترنت');
+      setState(() => _failure = const Failure(code: FailureCode.network));
     }
   }
 
@@ -92,9 +94,9 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _errorMessage != null
+      body: _failure != null
           ? CustomErrorWidget(
-              errorMessage: _errorMessage!,
+              errorMessage: _failure!.localizedMessage(context),
               onRetry: () => _handleAuthChange(_currentUser),
             )
           : const Center(child: CircularProgressIndicator()),

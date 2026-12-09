@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -20,7 +22,7 @@ class CustomHerafiList extends StatelessWidget {
 
         if (state is HomeError) {
           return CustomErrorWidget(
-            errorMessage: state.failure.message,
+            errorMessage: state.failure.localizedMessage(context),
             onRetry: () => context.read<HomeCubit>().getHomeData(),
           );
         }
@@ -28,17 +30,17 @@ class CustomHerafiList extends StatelessWidget {
         if (state is HomeLoaded) {
           final sector = context.select((HomeCubit c) => c.selectedSector);
           // ...
-          final sectorName = AppList.serviceList[sector.index].name;
+          final sectorName = sector.localizedName(context);
 
           if (state.herafiList.isEmpty) {
             return Center(
               child: Padding(
                 padding: EdgeInsets.only(top: 20),
-                child: Text(sector.index == 2
-                    ? 'لا يوجد بيانات'
-                    :
-                  'لا يوجد $sectorName في هذا التصنيف',
-                  style: TextStyle(fontSize: 20),
+                child: Text(
+                  sector.index == 2
+                      ? context.l10n.commonNoData
+                      : context.l10n.commonNoProvidersInCategory(sectorName),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ),
             );

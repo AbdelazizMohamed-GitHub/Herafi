@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
@@ -21,19 +23,17 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('مسح الحساب'),
-        content: const Text(
-          'هيتم مسح حسابك وكل بياناتك نهائياً ومش هتقدر ترجعها. متأكد؟',
-        ),
+        title: Text(context.l10n.profileDeleteDialogTitle),
+        content: Text(context.l10n.profileDeleteConfirmationMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('إلغاء'),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              'مسح',
+              context.l10n.commonDelete,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -70,7 +70,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
         }
         if (state is ProfileError) {
           CustomSnackBarWidget.showToast(
-            message: state.failure.message,
+            message: state.failure.localizedMessage(context),
             type: SnackBarType.error,
           );
         }
@@ -82,7 +82,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
 
         if (state is ProfileError) {
           return CustomErrorWidget(
-            errorMessage: state.failure.message,
+            errorMessage: state.failure.localizedMessage(context),
             onRetry: () => context.read<ProfileCubit>().getHerafiData(),
           );
         }
@@ -104,7 +104,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                           extra: state.herafi,
                         ),
                         icon: Icons.edit,
-                        text: 'تعديل الملف الشخصي',
+                        text: context.l10n.profileEditButton,
                         color: Theme.of(context).colorScheme.primary,
                         textStyle: HerafiStyles.text20White,
                         iconColor: Colors.white,

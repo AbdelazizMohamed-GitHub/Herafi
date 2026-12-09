@@ -23,6 +23,7 @@ enum FailureCode {
   saveGoogleData,
   checkProfile,
   signOut,
+  sessionExpired,
   saveProfile,
   deleteAccount,
   accountAlreadyCreated,
@@ -96,7 +97,18 @@ class Failure {
         return const Failure(code: FailureCode.dataLoss);
 
       case 'unauthenticated':
+      case 'not_authenticated':
         return const Failure(code: FailureCode.notAuthenticated);
+
+      case 'profile_already_completed':
+        return const Failure(code: FailureCode.accountAlreadyCreated);
+
+      case 'google_user_mismatch':
+      case 'profile_user_mismatch':
+        return const Failure(code: FailureCode.accountMismatch);
+
+      case 'no-internet':
+        return const Failure(code: FailureCode.network);
 
       default:
         return const Failure();

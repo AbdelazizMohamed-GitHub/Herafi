@@ -5,18 +5,12 @@ import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_state.dart';
-
-extension on SearchSortOption {
-  String get label => switch (this) {
-    SearchSortOption.newest => 'الأحدث',
-    SearchSortOption.rating => 'الأعلى تقييماً',
-    SearchSortOption.distance => 'الأقرب',
-  };
-}
 
 class CustomSearchResultList extends StatefulWidget {
   const CustomSearchResultList({
@@ -96,7 +90,16 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
             return ChoiceChip(
               label: Text(
-                isDistanceLoading ? 'جاري تحديد موقعك...' : option.label,
+                isDistanceLoading
+                    ? context.l10n.searchLocationLoading
+                    : switch (option) {
+                        SearchSortOption.newest =>
+                          context.l10n.searchSortNewest,
+                        SearchSortOption.rating =>
+                          context.l10n.searchSortHighestRated,
+                        SearchSortOption.distance =>
+                          context.l10n.searchSortNearest,
+                      },
               ),
               selected: _sortOption == option,
               onSelected: _isLocating
@@ -131,7 +134,11 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle!.join(' & ')),
+                subtitle: Text(
+                  herafi.jobTitle!
+                      .map((job) => localizedCategoryName(job, context))
+                      .join(' ${context.l10n.commonAnd} '),
+                ),
               );
             },
           ),
@@ -147,15 +154,15 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'آخر الحرفيين اللي زرتهم',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  context.l10n.searchHistoryTitle,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
               TextButton(
                 onPressed: widget.onClearHistory,
-                child: const Text('مسح'),
+                child: Text(context.l10n.searchHistoryClear),
               ),
             ],
           ),
@@ -177,7 +184,11 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle!.join(' & ')),
+                subtitle: Text(
+                  herafi.jobTitle!
+                      .map((job) => localizedCategoryName(job, context))
+                      .join(' ${context.l10n.commonAnd} '),
+                ),
               );
             },
           ),
@@ -188,7 +199,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
   Widget _buildHistoryState() {
     if (widget.historyLoadFailed) {
-      return const Center(child: Text('تعذر تحميل سجل البحث'));
+      return Center(child: Text(context.l10n.searchHistoryLoadFailed));
     }
 
     if (widget.isHistoryLoading) {
@@ -196,8 +207,11 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
     }
 
     if (widget.recentHerafis.isEmpty) {
-      return const Center(
-        child: Text('ابدأ البحث', style: TextStyle(fontSize: 16)),
+      return Center(
+        child: Text(
+          context.l10n.searchStart,
+          style: const TextStyle(fontSize: 16),
+        ),
       );
     }
 
@@ -216,7 +230,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
           return Expanded(
             child: Center(
               child: Text(
-                state.errorMessage,
+                context.l10n.searchNoMatchingResults,
                 style: const TextStyle(fontSize: 16),
               ),
             ),

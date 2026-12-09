@@ -30,6 +30,7 @@ extension FailureLocalizationX on Failure {
       FailureCode.saveGoogleData => l10n.failureSaveGoogleData,
       FailureCode.checkProfile => l10n.failureCheckProfile,
       FailureCode.signOut => l10n.failureSignOut,
+      FailureCode.sessionExpired => l10n.signUpSessionExpired,
       FailureCode.saveProfile => l10n.failureSaveProfile,
       FailureCode.deleteAccount => l10n.failureDeleteAccount,
       FailureCode.accountAlreadyCreated => l10n.failureAccountAlreadyCreated,
@@ -42,6 +43,20 @@ extension FailureLocalizationX on Failure {
     final rawMessage = message?.trim();
     if (rawMessage == null || rawMessage.isEmpty) {
       return context.l10n.failureGeneric;
+    }
+    final errorCode = rawMessage.replaceFirst(
+      RegExp(r'^(Exception|StateError):\s*'),
+      '',
+    );
+    if (errorCode == 'not_authenticated') {
+      return context.l10n.failureNotAuthenticated;
+    }
+    if (errorCode == 'profile_already_completed') {
+      return context.l10n.failureAccountAlreadyCreated;
+    }
+    if (errorCode == 'google_user_mismatch' ||
+        errorCode == 'profile_user_mismatch') {
+      return context.l10n.failureAccountMismatch;
     }
     if (RegExp(r'[\u0600-\u06FF]').hasMatch(rawMessage)) {
       return context.l10n.failureGeneric;

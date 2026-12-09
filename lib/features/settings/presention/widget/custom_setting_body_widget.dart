@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -29,20 +31,17 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('حذف الحساب'),
-        content: const Text(
-          'سيتم حذف حسابك وبياناتك نهائياً، '
-          'ولن تتمكن من استعادتها. هل أنت متأكد؟',
-        ),
+        title: Text(context.l10n.profileDeleteDialogTitle),
+        content: Text(context.l10n.profileDeleteDialogMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('إلغاء'),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              'حذف',
+              context.l10n.commonDelete,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -81,7 +80,7 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
       }
 
       CustomSnackBarWidget.showToast(
-        message: 'تعذر حذف الحساب، حاول مرة أخرى',
+        message: context.l10n.settingsDeleteFailed,
         type: SnackBarType.error,
       );
     }
@@ -105,7 +104,7 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
       }
 
       CustomSnackBarWidget.showToast(
-        message: state.failure.message,
+        message: state.failure.localizedMessage(context),
         type: SnackBarType.error,
       );
     }
@@ -129,7 +128,10 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // App Preferences
-            Text('تفضيلات التطبيق', style: HerafiStyles.text20BoldBlack),
+            Text(
+              context.l10n.settingsAppPreferences,
+              style: HerafiStyles.text20BoldBlack,
+            ),
             const SizedBox(height: 12),
 
             const CustomProfileSettingsSection(),
@@ -137,13 +139,16 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
             const SizedBox(height: 28),
 
             // Account Management
-            Text('إدارة الحساب', style: HerafiStyles.text20BoldBlack),
+            Text(
+              context.l10n.settingsAccountManagement,
+              style: HerafiStyles.text20BoldBlack,
+            ),
             const SizedBox(height: 16),
 
             CustomButton(
               icon: Icons.logout,
               onPressed: _isDeleting ? null : _logout,
-              text: 'تسجيل الخروج',
+              text: context.l10n.settingsLogout,
               color: AppColors.goldColor,
               textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
             ),
@@ -157,7 +162,7 @@ class _CustomSettingsBodyWidgetState extends State<CustomSettingsBodyWidget> {
                 color: Theme.of(context).colorScheme.error,
               ),
               label: Text(
-                'حذف الحساب',
+                context.l10n.settingsDeleteAccount,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.error,
                   fontWeight: FontWeight.bold,

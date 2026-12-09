@@ -37,7 +37,7 @@ class SearchCubit extends Cubit<SearchState> {
     );
     _searchResults = result;
     if (result.isEmpty) {
-      emit(SearchFailure(errorMessage: 'لا توجد نتائج مطابقة للبحث'));
+      emit(SearchFailure());
     } else {
       emit(SearchSucess(searchResults: _sortResults(result)));
     }

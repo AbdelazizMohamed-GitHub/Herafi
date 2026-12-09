@@ -40,9 +40,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (user == null) {
       emit(
         AuthError(
-          failure: const Failure(
-            message: 'انتهت الجلسة، سجّل الدخول مرة أخرى',
-          ),
+          failure: const Failure(code: FailureCode.sessionExpired),
         ),
       );
       return;

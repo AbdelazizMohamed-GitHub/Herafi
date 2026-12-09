@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomHerafiItemWidget extends StatelessWidget {
@@ -61,7 +63,9 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           const Icon(Icons.star, color: Colors.amber, size: 16),
                           const SizedBox(width: 4),
                           Text(
-                            '${herafi.rating.toStringAsFixed(1)} (${herafi.reviewsCount})',
+                            '${NumberFormat.decimalPattern(
+                              Localizations.localeOf(context).toString(),
+                            ).format(herafi.rating)} ${context.l10n.profileReviewCount(herafi.reviewsCount)}',
                             style: HerafiStyles.text14BoldBlack,
                           ),
                         ],
@@ -83,8 +87,8 @@ class CustomHerafiItemWidget extends StatelessWidget {
                                       ? herafi.location!
                                       : herafi.latitude != null &&
                                             herafi.longitude != null
-                                      ? 'موقع على الخريطة'
-                                      : 'لا يوجد عنوان',
+                                      ? context.l10n.commonLocationOnMap
+                                      : context.l10n.commonNoAddress,
                                   style: HerafiStyles.text12BoldBlack,
                                   overflow: TextOverflow.ellipsis,
                                 ),

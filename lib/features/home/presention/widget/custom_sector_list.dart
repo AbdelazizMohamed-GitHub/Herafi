@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
@@ -58,7 +57,7 @@ class CustomSectorList extends StatelessWidget {
                       ),
                       SizedBox(width: 4),
                       Text(
-                        info.name,
+                        sector.localizedName(context),
                         style: selected
                             ? HerafiStyles.text12BoldWhite
                             : HerafiStyles.text12BoldBlack.copyWith(

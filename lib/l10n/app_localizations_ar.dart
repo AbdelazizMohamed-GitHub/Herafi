@@ -165,13 +165,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failureSignOut => 'تعذر تسجيل الخروج';
 
   @override
+  String get failureSessionExpired => 'انتهت الجلسة، سجّل الدخول مرة أخرى';
+
+  @override
   String get failureSaveProfile => 'تعذر حفظ الملف الشخصي';
 
   @override
   String get failureDeleteAccount => 'تعذر حذف الحساب';
 
   @override
+  String get failureAccountAlreadyCreated => 'تم إنشاء الحساب من قبل';
+
+  @override
   String get failureReviewIdentifiers => 'تعذر التحقق من بيانات التقييم';
+
+  @override
+  String get failureSignInToReview => 'سجّل الدخول لإضافة تقييم';
+
+  @override
+  String get failureReviewOwnProfile => 'لا يمكنك تقييم ملفك الشخصي';
 
   @override
   String get failureLocationServiceDisabled =>
@@ -402,6 +414,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileCurrentLocationButton => 'موقعي الحالي';
 
   @override
+  String get profileMapAttribution => '© OpenStreetMap contributors';
+
+  @override
   String get profileSelectWorkshopLocationHint =>
       'اضغط على الخريطة لتحديد موقع الورشة أو نطاق الخدمة';
 
@@ -441,6 +456,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileImageNotSelected => 'لم يتم اختيار صورة';
+
+  @override
+  String get profileImageCropTitle => 'قص الصورة';
 
   @override
   String get profileTapToCall => 'اتصال';

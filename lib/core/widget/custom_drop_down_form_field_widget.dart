@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
@@ -31,7 +32,7 @@ class CustomDropdownFormField extends StatelessWidget {
       items: categoryOptions.map((category) {
         return DropdownMenuItem<String>(
           value: category.name,
-          child: Text(category.name),
+          child: Text(category.localizedName(context)),
         );
       }).toList(),
       onChanged: onChanged,

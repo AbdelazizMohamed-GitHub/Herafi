@@ -14,7 +14,7 @@ class UserService {
 
   Future<void> upsertGoogleUser({required UserEntity user}) async {
     if (userId != user.uid) {
-      throw StateError('المستخدم الحالي غير مطابق لحساب Google');
+      throw StateError('google_user_mismatch');
     }
 
     final userRef = _firestore.collection('users').doc(user.uid);
@@ -50,10 +50,10 @@ class UserService {
   Future<void> createUserProfile({required ServiceProviderModel herafi}) async {
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser == null) {
-      throw StateError('المستخدم غير مسجل دخول');
+      throw StateError('not_authenticated');
     }
     if (currentUser.uid != herafi.id) {
-      throw StateError('بيانات الملف الشخصي لا تخص المستخدم الحالي');
+      throw StateError('profile_user_mismatch');
     }
 
     final userRef = _firestore.collection('users').doc(currentUser.uid);
@@ -62,7 +62,7 @@ class UserService {
       final existingData = snapshot.data() ?? <String, dynamic>{};
 
       if (existingData['profileCompleted'] == true) {
-        throw StateError('الملف الشخصي مكتمل بالفعل');
+        throw StateError('profile_already_completed');
       }
 
       final profile = herafi.toMap()
@@ -84,7 +84,7 @@ class UserService {
   Future<bool> checkProfileCompleted() async {
     final currentUserId = userId;
     if (currentUserId == null) {
-      throw StateError('المستخدم غير مسجل دخول');
+      throw StateError('not_authenticated');
     }
 
     final userRef = _firestore.collection('users').doc(currentUserId);
@@ -238,7 +238,7 @@ class UserService {
     required Uint8List? selectedImage,
   }) async {
     if (userId == null) {
-      throw Exception('المستخدم غير مسجل دخول');
+      throw Exception('not_authenticated');
     }
 
     final userRef = _firestore.collection('users').doc(userId);
@@ -278,7 +278,7 @@ class UserService {
   Future<void> deleteUserData() async {
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser == null) {
-      throw StateError('لا يوجد مستخدم مسجل');
+      throw StateError('not_authenticated');
     }
 
     final uid = currentUser.uid;

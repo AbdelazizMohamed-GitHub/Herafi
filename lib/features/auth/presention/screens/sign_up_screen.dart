@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
@@ -25,7 +26,7 @@ class SignUpScreen extends StatelessWidget {
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
-            AuthAppBarWidget(appbarTitle: 'إنشاء حساب'),
+            AuthAppBarWidget(appbarTitle: context.l10n.signUpTitle),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 
 class CustomErrorWidget extends StatelessWidget {
   const CustomErrorWidget({
@@ -24,7 +25,10 @@ class CustomErrorWidget extends StatelessWidget {
             style: TextStyle(fontSize: 18, color: errorColor),
           ),
           SizedBox(height: 20),
-          ElevatedButton(onPressed: onRetry, child: Text('إعادة المحاولة')),
+          ElevatedButton(
+            onPressed: onRetry,
+            child: Text(context.l10n.commonRetry),
+          ),
         ],
       ),
     );

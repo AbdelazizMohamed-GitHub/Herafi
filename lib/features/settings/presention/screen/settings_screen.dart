@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/settings/presention/widget/custom_setting_body_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text('الإعدادات', style: HerafiStyles.text20White),
+        title: Text(context.l10n.settingsTitle, style: HerafiStyles.text20White),
       ),
       body: const SafeArea(child: CustomSettingsBodyWidget()),
     );

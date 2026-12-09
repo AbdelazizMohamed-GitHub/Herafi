@@ -7,6 +7,8 @@ import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_category_search_item.dart';
@@ -79,7 +81,9 @@ class _SearchScreenState extends State<SearchScreen> {
       await _recentHerafiService.clear();
     } on Exception {
       if (mounted) {
-        CustomSnackBarWidget.showToast(message: 'تعذر مسح سجل البحث');
+        CustomSnackBarWidget.showToast(
+          message: context.l10n.searchClearHistoryFailed,
+        );
       }
     }
   }
@@ -115,7 +119,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 children: [
                   CustomSearchField(
                     searchCategory:
-                        AppList.serviceList[widget.sector.index].name,
+                        widget.sector.localizedName(context),
                     onQueryChanged: (value) {
                       setState(() => _query = value);
                       _search(searchCubit, value, _selectedCategory);

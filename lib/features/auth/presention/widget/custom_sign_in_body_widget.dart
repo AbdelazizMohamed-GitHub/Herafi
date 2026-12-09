@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
@@ -17,7 +19,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
       listener: (context, state) {
         if (state is AuthError) {
           CustomSnackBarWidget.showToast(
-            message: state.failure.message,
+            message: state.failure.localizedMessage(context),
             type: SnackBarType.error,
           );
         }
@@ -35,7 +37,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'سجّل الدخول باستخدام Google',
+              context.l10n.signInWithGoogle,
               textAlign: TextAlign.center,
               style: HerafiStyles.text20Black,
             ),
@@ -54,7 +56,9 @@ class CustomSignInBodyWidget extends StatelessWidget {
                     )
                   : const Icon(Icons.login),
               label: Text(
-                isLoading ? 'جارٍ تسجيل الدخول...' : 'المتابعة باستخدام Google',
+                isLoading
+                    ? context.l10n.signInLoading
+                    : context.l10n.signInGoogleContinue,
                 style: HerafiStyles.text16BlackBold,
               ),
             ),

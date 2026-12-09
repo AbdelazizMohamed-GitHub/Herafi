@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
@@ -19,57 +19,70 @@ class CustomCategoryList extends StatelessWidget {
         final categories = cubit.selectedSector.serviceCategories;
         final selectedName = cubit.selectedCategory;
 
-        return ListView.builder(
+        return ListView.separated(
           // key بيرجّع الـ scroll لأول القائمة لما القطاع يتغير
           key: ValueKey(cubit.selectedSector),
           scrollDirection: Axis.horizontal,
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
           itemCount: categories.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
           itemBuilder: (context, index) {
             final category = categories[index];
             final selected = category.name == selectedName;
 
-            return Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () => cubit.selectCategory(category.name),
-                      child: Container(
-                        margin: const EdgeInsets.only(left: 2),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 2,
-                        ),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: selected ? scheme.primary : category.color,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(width: 0.5, color: scheme.outline),
-                        ),
-                        child: SvgPicture.asset(
-                          category.imagePath,
-                          fit: BoxFit.cover,
-                          width: 24,
-                          height: 24,
-                          colorFilter: selected
-                              ? const ColorFilter.mode(
-                                  AppColors.goldColor,
-                                  BlendMode.srcIn,
-                                )
-                              : null,
+            return GestureDetector(
+              onTap: () => cubit.selectCategory(category.name),
+              behavior: HitTestBehavior.opaque,
+              child: SizedBox(
+                width: 64,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 60,
+                      height: 60,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: selected ? scheme.primary : category.color,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          width: selected ? 1.5 : 0.5,
+                          color: selected
+                              ? AppColors.goldColor
+                              : scheme.outline,
                         ),
                       ),
+                      child: SvgPicture.asset(
+                        category.imagePath,
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.contain,
+                        colorFilter: selected
+                            ? const ColorFilter.mode(
+                                AppColors.goldColor,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    category.name,
-                    style: HerafiStyles.text14BoldBlack.copyWith(
-                      color: selected ? scheme.onPrimary : Colors.black,
+                    const SizedBox(height: 6),
+                    Text(
+                      category.localizedName(context),
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        height: 1.2,
+                        fontWeight: FontWeight.bold,
+                        // اللون من خلفية الصفحة مش من المربع
+                        color: selected
+                            ? scheme.onSurface
+                            : scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },

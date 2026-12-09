@@ -174,13 +174,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureSignOut => 'Could not sign out';
 
   @override
+  String get failureSessionExpired =>
+      'Your session expired. Please sign in again';
+
+  @override
   String get failureSaveProfile => 'Could not save your profile';
 
   @override
   String get failureDeleteAccount => 'Could not delete the account';
 
   @override
+  String get failureAccountAlreadyCreated =>
+      'This account has already been created';
+
+  @override
   String get failureReviewIdentifiers => 'Could not verify the review details';
+
+  @override
+  String get failureSignInToReview => 'Sign in to leave a review';
+
+  @override
+  String get failureReviewOwnProfile => 'You cannot review your own profile';
 
   @override
   String get failureLocationServiceDisabled =>
@@ -413,6 +427,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileCurrentLocationButton => 'My location';
 
   @override
+  String get profileMapAttribution => '© OpenStreetMap contributors';
+
+  @override
   String get profileSelectWorkshopLocationHint =>
       'Tap the map to set the workshop location or service area';
 
@@ -452,6 +469,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileImageNotSelected => 'No image was selected';
+
+  @override
+  String get profileImageCropTitle => 'Crop image';
 
   @override
   String get profileTapToCall => 'Call';

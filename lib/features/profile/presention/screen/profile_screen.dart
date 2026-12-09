@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
@@ -39,7 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: const Text('الملف الشخصي'),
+          title: Text(context.l10n.profileTitle),
           leading: IconButton(
             onPressed: () => context.pop(),
             icon: const Icon(Icons.arrow_back_ios),
@@ -54,7 +55,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: Colors.white,
                 size: 26,
               ),
-              tooltip: 'الإعدادات',
+              tooltip: context.l10n.profileSettingsTooltip,
             ),
           ],
         ),

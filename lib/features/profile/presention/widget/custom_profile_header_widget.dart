@@ -5,6 +5,7 @@ import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
@@ -56,57 +57,67 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             ],
           ),
 
-          if (serviceProvider.role != ServiceProviderRole.user)
-            CustomHerafiJobtitleWidget(jobTitle: serviceProvider.jobTitle!),
-          const SizedBox(height: 4),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RatingBar.icon(
-                Icons.star_rounded,
-                color: Colors.amber,
-                unratedColor: Colors.white,
+          serviceProvider.role != ServiceProviderRole.user
+              ? Column(
+                  children: [
+                    CustomHerafiJobtitleWidget(
+                      jobTitle: serviceProvider.jobTitle!,
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        RatingBar.icon(
+                          Icons.star_rounded,
+                          color: Colors.amber,
+                          unratedColor: Colors.white,
 
-                initialRating: serviceProvider.rating,
-                itemSize: 20,
-                allowHalfRating: true,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                ' ( ${serviceProvider.reviewsCount} )',
-                style: HerafiStyles.text16BoldWhite,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomProfileButton(
-                buttonText: 'اتصال',
-                buttonTextStyle: HerafiStyles.text20Black,
-                buttonColor: scheme.surface,
-                buttonIcon: const Icon(Icons.phone),
-                onTap: () {
-                  final phoneUrl = Uri.parse(
-                    'tel:${serviceProvider.phoneNumber}',
-                  );
-                  launchUrl(phoneUrl);
-                },
-              ),
-              const SizedBox(width: 12),
-              CustomProfileButton(
-                buttonText: 'واتس',
-                buttonTextStyle: HerafiStyles.text20White,
-                buttonColor: AppColors.goldColor,
-                buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                onTap: () =>
-                    HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
+                          initialRating: serviceProvider.rating,
+                          itemSize: 20,
+                          allowHalfRating: true,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          context.l10n.profileReviewCount(
+                            serviceProvider.reviewsCount,
+                          ),
+                          style: HerafiStyles.text16BoldWhite,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomProfileButton(
+                          buttonText: context.l10n.profileCallButton,
+                          buttonTextStyle: HerafiStyles.text20Black,
+                          buttonColor: scheme.surface,
+                          buttonIcon: const Icon(Icons.phone),
+                          onTap: () {
+                            final phoneUrl = Uri.parse(
+                              'tel:${serviceProvider.phoneNumber}',
+                            );
+                            launchUrl(phoneUrl);
+                          },
+                        ),
+                        const SizedBox(width: 12),
+                        CustomProfileButton(
+                          buttonText: context.l10n.profileWhatsAppButton,
+                          buttonTextStyle: HerafiStyles.text20White,
+                          buttonColor: AppColors.goldColor,
+                          buttonIcon: SvgPicture.asset(AppImage.whatsapp),
+                          onTap: () => HerafiFunctions.openWhatsApp(
+                            serviceProvider.phoneNumber,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 24),
+                  ],
+                )
+              : SizedBox(height: 24),
         ],
       ),
     );

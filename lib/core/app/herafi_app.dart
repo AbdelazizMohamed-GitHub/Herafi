@@ -13,7 +13,6 @@ class HerafiApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
-        final isArabic = settings.locale.languageCode == 'ar';
         return MaterialApp.router(
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,

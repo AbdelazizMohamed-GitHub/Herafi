@@ -5,10 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
-import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_category_list.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_sector_list.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_list.dart';
@@ -51,19 +50,21 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
           ],
-          title: const Text('الرئيسية'),
+          title: Text(context.l10n.homeTitle),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 10),
             const CustomSectorList(),
-            const SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.only(right: 16, bottom: 8),
-              child: Text('التصنيفات', style: HerafiStyles.text20Black),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              child: Text(
+                context.l10n.homeCategoriesTitle,
+                style: HerafiStyles.text20Black,
+              ),
             ),
-            const SizedBox(height: 80, child: CustomCategoryList()),
+            const SizedBox(height: 100, child: CustomCategoryList()),
             const Divider(thickness: 1),
             const Expanded(child: CustomHerafiList()),
           ],

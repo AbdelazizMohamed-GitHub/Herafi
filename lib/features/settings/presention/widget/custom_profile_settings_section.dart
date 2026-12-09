@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_state.dart';
@@ -19,9 +20,9 @@ class CustomProfileSettingsSection extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final entry in const {
-              'ar': 'العربية',
-              'en': 'English',
+            for (final entry in {
+              'ar': context.l10n.languageArabic,
+              'en': context.l10n.languageEnglish,
             }.entries)
               ListTile(
                 title: Text(entry.value),
@@ -44,28 +45,30 @@ class CustomProfileSettingsSection extends StatelessWidget {
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
         final isDark = settings.themeMode == ThemeMode.dark;
-        final isArabic = settings.locale.languageCode == 'ar';
-
         return Column(
           children: [
             CustomProfileDetailTileWidget(
               icon: Icons.language,
-              label: 'اللغة',
-              value: isArabic ? 'العربية' : 'English',
+              label: context.l10n.settingsLanguageLabel,
+              value: settings.locale.languageCode == 'ar'
+                  ? context.l10n.settingsLanguageArabicName
+                  : context.l10n.settingsLanguageEnglishName,
               ontap: () => _showLanguageSheet(context, settings.locale),
             ),
             CustomProfileDetailTileWidget(
               icon: isDark ? Icons.dark_mode : Icons.light_mode,
-              label: 'الثيم',
-              value: isDark ? 'داكن (اضغط للتغيير)' : 'فاتح (اضغط للتغيير)',
+              label: context.l10n.settingsThemeLabel,
+              value: isDark
+                  ? context.l10n.settingsThemeDarkCurrent
+                  : context.l10n.settingsThemeLightCurrent,
               ontap: () => context.read<SettingsCubit>().setThemeMode(
                     isDark ? ThemeMode.light : ThemeMode.dark,
                   ),
             ),
             CustomProfileDetailTileWidget(
               icon: Icons.privacy_tip_outlined,
-              label: 'الخصوصية',
-              value: 'سياسة الخصوصية وإعدادات الحساب',
+              label: context.l10n.settingsPrivacyLabel,
+              value: context.l10n.settingsPrivacyDescription,
               ontap: () async {
     await launchUrl(
       Uri.parse('https://your-site.com/privacy'),

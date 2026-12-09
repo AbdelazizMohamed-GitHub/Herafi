@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -56,7 +57,10 @@ class HerafiFunctions {
     }
   }
 
-  static Future<Uint8List?> pickImageFromGallery() async {
+  static Future<Uint8List?> pickImageFromGallery(
+    BuildContext context,
+  ) async {
+    final cropTitle = context.l10n.profileImageCropTitle;
     final ImagePicker picker = ImagePicker();
 
     final XFile? image = await picker.pickImage(
@@ -73,12 +77,15 @@ class HerafiFunctions {
       aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
       uiSettings: [
         AndroidUiSettings(
-          toolbarTitle: 'قص الصورة',
+          toolbarTitle: cropTitle,
           toolbarColor: AppColors.darkBlueColor,
           toolbarWidgetColor: Colors.white,
           lockAspectRatio: true,
         ),
-        IOSUiSettings(title: 'قص الصورة', aspectRatioLockEnabled: true),
+        IOSUiSettings(
+          title: cropTitle,
+          aspectRatioLockEnabled: true,
+        ),
       ],
     );
 
@@ -94,10 +101,10 @@ class HerafiFunctions {
     if (currentUser == null) {
       CustomSnackBarWidget.show(
         context,
-        message: 'سجّل الدخول لإضافة تقييم',
+        message: context.l10n.failureSignInToReview,
         type: SnackBarType.warning,
         onTap: () => context.push(HerafiRoutes.signIn),
-        textButton: 'تسجيل الدخول',
+        textButton: context.l10n.signInTitle,
       );
       return;
     }
@@ -105,7 +112,7 @@ class HerafiFunctions {
     if (currentUser.uid ==herafiId ) {
       CustomSnackBarWidget.show(
         context,
-        message: 'لا يمكنك تقييم ملفك الشخصي',
+        message: context.l10n.failureReviewOwnProfile,
         type: SnackBarType.warning,
       );
       return;

@@ -48,7 +48,7 @@ class AuthService {
   Future<void> deleteAccount() async {
     final user = _auth.currentUser;
     if (user == null) {
-      throw StateError('لا يوجد مستخدم مسجل');
+      throw StateError('not_authenticated');
     }
 
     try {

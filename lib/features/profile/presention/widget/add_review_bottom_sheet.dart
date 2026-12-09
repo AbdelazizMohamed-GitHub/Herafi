@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
@@ -25,7 +27,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
     if (_rating == 0) {
       CustomSnackBarWidget.show(
         context,
-        message: 'اختر عدد النجوم أولًا',
+        message: context.l10n.profileChooseRatingFirst,
         type: SnackBarType.warning,
       );
       return;
@@ -50,7 +52,6 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
   }
 
   @override
-  @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
@@ -68,7 +69,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
         if (state is ProfileError) {
           CustomSnackBarWidget.show(
             context,
-            message: state.failure.message,
+            message: state.failure.localizedMessage(context),
             type: SnackBarType.error,
           );
         }
@@ -84,11 +85,14 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('أضف تقييمك', style: HerafiStyles.text20Black),
+                Text(
+                  context.l10n.profileAddReviewTitle,
+                  style: HerafiStyles.text20Black,
+                ),
 
                 const SizedBox(height: 16),
 
-                const Text('اختر عدد النجوم'),
+                Text(context.l10n.profileChooseRating),
 
                 const SizedBox(height: 8),
 
@@ -132,7 +136,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('إرسال التقييم'),
+                        : Text(context.l10n.profileSubmitReview),
                   ),
                 ),
               ],

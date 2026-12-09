@@ -17,6 +17,5 @@ class SearchSucess extends SearchState {
 }
 
 class SearchFailure extends SearchState {
-  final String errorMessage;
-  SearchFailure({required this.errorMessage});
+  SearchFailure();
 }

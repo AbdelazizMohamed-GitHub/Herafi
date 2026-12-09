@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
@@ -28,7 +29,10 @@ class AuthAppBarWidget extends StatelessWidget {
           TextSpan(
             children: [
               TextSpan(text: appbarTitle, style: HerafiStyles.text26BoldWhite),
-              TextSpan(text: ' حرفي', style: HerafiStyles.text26BoldGold),
+              TextSpan(
+                text: ' ${context.l10n.brandName}',
+                style: HerafiStyles.text26BoldGold,
+              ),
             ],
           ),
         ),

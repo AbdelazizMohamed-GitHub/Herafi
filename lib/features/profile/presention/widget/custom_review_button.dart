@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -35,7 +36,7 @@ class CustomReviewButton extends StatelessWidget {
             herafiId: serviceProvider.id,
           );
         },
-        text: 'إعادة المحاولة',
+        text: context.l10n.profileRetryButton,
         color: AppColors.goldColor,
         textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
         icon: Icons.refresh,
@@ -50,7 +51,7 @@ class CustomReviewButton extends StatelessWidget {
       if (isReviewed) {
         return CustomButton(
           onPressed: null,
-          text: 'تم التقييم',
+          text: context.l10n.profileReviewedButton,
           iconColor: Colors.white,
           color: Theme.of(context).colorScheme.primary,
           textStyle: HerafiStyles.text16BoldWhite,
@@ -61,7 +62,7 @@ class CustomReviewButton extends StatelessWidget {
       return CustomButton(
         onPressed: () =>
             HerafiFunctions.openReviewSheet(context, serviceProvider.id),
-        text: 'أضف تقييم',
+        text: context.l10n.profileAddReviewButton,
         color: AppColors.goldColor,
         textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
         icon: Icons.edit_outlined,

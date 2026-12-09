@@ -5,6 +5,7 @@ import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/failure/failure_localization.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/app/utils/localized_labels.dart';
@@ -62,7 +63,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
 
     if (_isServiceProvider && _selectedJob == null) {
       CustomSnackBarWidget.showToast(
-        message: 'اختار التخصص أولاً',
+        message: context.l10n.signUpChooseSpecialtyFirst,
         type: SnackBarType.error,
       );
       return;
@@ -90,23 +91,23 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('الاسم', style: HerafiStyles.text16BlackBold),
+          Text(context.l10n.signUpNameLabel, style: HerafiStyles.text16BlackBold),
           const SizedBox(height: 4),
           CustomTextForm(
             textController: _nameController,
             pIcon: Icons.person,
-            text: 'ادخل اسمك',
+            text: context.l10n.signUpNameHint,
             kType: TextInputType.name,
             validator: (value) => AppValidate.name(value, context.l10n),
           ),
           const SizedBox(height: 12),
-          const Text('الفئة', style: HerafiStyles.text16BlackBold),
+          Text(context.l10n.signUpCategoryLabel, style: HerafiStyles.text16BlackBold),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('مستخدم'),
+                label: Text(context.l10n.signUpCustomer),
                 selected: !_isServiceProvider,
                 onSelected: (selected) {
                   if (!selected) return;
@@ -117,7 +118,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                 },
               ),
               ChoiceChip(
-                label: const Text('مقدم خدمة'),
+                label: Text(context.l10n.signUpProvider),
                 selected: _isServiceProvider,
                 onSelected: (selected) {
                   if (selected) setState(() => _isServiceProvider = true);
@@ -152,7 +153,10 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               }).toList(),
             ),
             const SizedBox(height: 12),
-            const Text('التخصص', style: HerafiStyles.text16BlackBold),
+            Text(
+              context.l10n.signUpSpecialtyLabel,
+              style: HerafiStyles.text16BlackBold,
+            ),
             const SizedBox(height: 8),
             CustomDropdownFormField(
               key: ValueKey(_selectedSector),
@@ -165,15 +169,15 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 12),
           Text(
             _isServiceProvider
-                ? 'رقم الهاتف (مطلوب لمقدم الخدمة)'
-                : 'رقم الهاتف (اختياري)',
+                ? context.l10n.signUpPhoneRequiredLabel
+                : context.l10n.signUpPhoneOptionalLabel,
             style: HerafiStyles.text16BlackBold,
           ),
           const SizedBox(height: 4),
           CustomTextForm(
             textController: _phoneController,
             pIcon: Icons.phone,
-            text: 'رقم الهاتف',
+            text: context.l10n.signUpPhoneHint,
             kType: TextInputType.phone,
             validator: _validatePhone,
           ),
@@ -182,7 +186,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             listener: (context, state) {
               if (state is AuthError) {
                 CustomSnackBarWidget.showToast(
-                  message: state.failure.message,
+                  message: state.failure.localizedMessage(context),
                   type: SnackBarType.error,
                 );
               }
@@ -197,7 +201,9 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                 children: [
                   CustomButton(
                     onPressed: isLoading ? null : _submit,
-                    text: isLoading ? 'جارٍ إنشاء الحساب...' : 'إنشاء الحساب',
+                    text: isLoading
+                        ? context.l10n.signUpCreatingAccount
+                        : context.l10n.signUpCreateAccount,
                     color: AppColors.goldColor,
                     textStyle: HerafiStyles.text20White,
                   ),
@@ -205,10 +211,10 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('لديك حساب بالفعل؟'),
+                      Text(context.l10n.signUpAlreadyHaveAccount),
                       TextButton(
                         onPressed: isLoading ? null : _goToSignIn,
-                        child: const Text('سجّل الدخول'),
+                        child: Text(context.l10n.signUpGoToSignIn),
                       ),
                     ],
                   ),

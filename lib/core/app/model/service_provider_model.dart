@@ -93,7 +93,7 @@ class ServiceProviderModel {
         orElse: () => ServiceProviderRole.herafi,
       ),
       jobTitle: List<String>.from(map['jobTitle'] ?? []),
-      location: map['location'] ?? 'لا يوجد عنوان',
+      location: map['location'] as String?,
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
       phoneNumber: map['phoneNumber'] ?? '',

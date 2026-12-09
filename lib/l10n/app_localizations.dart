@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'تعذر تسجيل الخروج'**
   String get failureSignOut;
 
+  /// No description provided for @failureSessionExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت الجلسة، سجّل الدخول مرة أخرى'**
+  String get failureSessionExpired;
+
   /// No description provided for @failureSaveProfile.
   ///
   /// In ar, this message translates to:
@@ -404,11 +410,29 @@ abstract class AppLocalizations {
   /// **'تعذر حذف الحساب'**
   String get failureDeleteAccount;
 
+  /// No description provided for @failureAccountAlreadyCreated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء الحساب من قبل'**
+  String get failureAccountAlreadyCreated;
+
   /// No description provided for @failureReviewIdentifiers.
   ///
   /// In ar, this message translates to:
   /// **'تعذر التحقق من بيانات التقييم'**
   String get failureReviewIdentifiers;
+
+  /// No description provided for @failureSignInToReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول لإضافة تقييم'**
+  String get failureSignInToReview;
+
+  /// No description provided for @failureReviewOwnProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكنك تقييم ملفك الشخصي'**
+  String get failureReviewOwnProfile;
 
   /// No description provided for @failureLocationServiceDisabled.
   ///
@@ -830,6 +854,12 @@ abstract class AppLocalizations {
   /// **'موقعي الحالي'**
   String get profileCurrentLocationButton;
 
+  /// No description provided for @profileMapAttribution.
+  ///
+  /// In ar, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get profileMapAttribution;
+
   /// No description provided for @profileSelectWorkshopLocationHint.
   ///
   /// In ar, this message translates to:
@@ -907,6 +937,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يتم اختيار صورة'**
   String get profileImageNotSelected;
+
+  /// No description provided for @profileImageCropTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قص الصورة'**
+  String get profileImageCropTitle;
 
   /// No description provided for @profileTapToCall.
   ///

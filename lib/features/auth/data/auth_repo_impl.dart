@@ -96,16 +96,8 @@ class AuthRepoImpl implements AuthRepo {
       return const Failure(code: FailureCode.network);
     }
     if (e is StateError) {
-      if (e.message == 'الملف الشخصي مكتمل بالفعل') {
-        return const Failure(code: FailureCode.accountAlreadyCreated);
-      }
-      if (e.message == 'المستخدم غير مسجل دخول' ||
-          e.message == 'لا يوجد مستخدم مسجل') {
-        return const Failure(code: FailureCode.notAuthenticated);
-      }
-      if (e.message == 'المستخدم الحالي غير مطابق لحساب Google') {
-        return const Failure(code: FailureCode.accountMismatch);
-      }
+      final failure = Failure.fromCode(e.message);
+      if (failure.code != FailureCode.unknown) return failure;
     }
     return Failure(code: fallbackCode);
   }
