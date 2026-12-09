@@ -22,7 +22,7 @@ class CustomSectorList extends StatelessWidget {
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             scrollDirection: Axis.horizontal,
-            physics: NeverScrollableScrollPhysics(),
+
             itemCount: Sector.values.length,
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (context, i) {
@@ -32,7 +32,7 @@ class CustomSectorList extends StatelessWidget {
               return GestureDetector(
                 onTap: () => cubit.selectSector(sector),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: selected ? scheme.primary : info.color,

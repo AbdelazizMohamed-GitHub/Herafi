@@ -20,7 +20,7 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Card(
-      color: scheme.primaryContainer,
+      color: scheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
@@ -29,12 +29,9 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
             shape: BoxShape.circle,
             color: scheme.primaryContainer,
           ),
-          child: IconButton(
-            onPressed: ontap,
-            icon: Icon(icon, size: 30, color: scheme.onPrimaryContainer),
-          ),
+          child: IconButton(onPressed: ontap, icon: Icon(icon, size: 30)),
         ),
-        contentPadding: const EdgeInsets.all(2),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         title: Text(label, style: HerafiStyles.text14BoldGold),
         subtitle: Text(
           overflow: TextOverflow.ellipsis,

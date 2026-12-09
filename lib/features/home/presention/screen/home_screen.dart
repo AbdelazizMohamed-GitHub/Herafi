@@ -38,7 +38,14 @@ class HomeScreen extends StatelessWidget {
           ),
           actions: [
             FirebaseAuth.instance.currentUser == null
-                ? const SizedBox(width: 12)
+                ? IconButton(
+                    onPressed: () => context.push(HerafiRoutes.settings, extra: true),
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  )
                 : Padding(
                     padding: const EdgeInsetsDirectional.only(end: 12),
                     child: GestureDetector(

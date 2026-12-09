@@ -25,7 +25,7 @@ class CustomCategoryList extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
           itemCount: categories.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          separatorBuilder: (_, _) => const SizedBox(width: 4),
           itemBuilder: (context, index) {
             final category = categories[index];
             final selected = category.name == selectedName;

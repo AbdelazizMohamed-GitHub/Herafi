@@ -48,7 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           actions: [
             IconButton(
               onPressed: () {
-                context.push(HerafiRoutes.settings);
+                context.push(HerafiRoutes.settings, extra: false);
               },
               icon: const Icon(
                 Icons.settings_outlined,

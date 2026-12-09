@@ -90,7 +90,9 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: HerafiRoutes.settings,
-          builder: (context, state) => const SettingsScreen(),
+          builder: (context, state) => SettingsScreen(
+            isCustomer: state.extra as bool? ?? true,
+          ),
         ),
       ],
     ),
