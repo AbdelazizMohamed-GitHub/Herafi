@@ -2,22 +2,21 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
-import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
+import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 
 class AuthRepoImpl implements AuthRepo {
+  AuthRepoImpl({required this.authService, required this.userService});
+
   final AuthService authService;
   final UserService userService;
-
-  AuthRepoImpl({required this.authService, required this.userService});
 
   @override
   Future<Either<Failure, UserEntity>> signInWithGoogle() async {
@@ -30,109 +29,79 @@ class AuthRepoImpl implements AuthRepo {
         );
       }
 
-      final user = UserEntity(
-        uid: firebaseUser.uid,
-        name: firebaseUser.displayName ?? '',
-        email: firebaseUser.email ?? '',
-        photoUrl: firebaseUser.photoURL,
-        createdAt: firebaseUser.metadata.creationTime,
+      return Right(
+        UserEntity(
+          uid: firebaseUser.uid,
+          name: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? '',
+          photoUrl: firebaseUser.photoURL,
+          createdAt: firebaseUser.metadata.creationTime,
+        ),
       );
-      return Right(user);
     } on GoogleSignInException catch (e) {
-      debugPrint('FirebaseAuthException: ${e.code} }');
-
+      debugPrint('GoogleSignInException: ${e.code}');
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return const Left(GoogleSignInCancelledFailure());
       }
       return const Left(
         Failure(message: 'تعذر تسجيل الدخول باستخدام Google، حاول مرة أخرى'),
       );
-    } on FirebaseAuthException catch (e) {
-      debugPrint('FirebaseAuthException: ${e.code} | ${e.message}');
-
-      return Left(Failure.fromCode(e.code));
-    } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } on TimeoutException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on SocketException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on HttpException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on Exception catch (e) {
-      debugPrint('Google sign-in error: $e');
-
-      return Left(Failure(message: 'تعذر تسجيل الدخول: $e'));
+    } catch (e) {
+      return Left(_mapError(e, 'تعذر تسجيل الدخول'));
     }
   }
 
   @override
-  Future<Either<Failure, void>> upsertGoogleUser({
-    required UserEntity user,
-  }) async {
-    try {
-      await userService.upsertGoogleUser(user: user);
-      return const Right(null);
-    } on FirebaseException catch (error) {
-      return Left(Failure.fromCode(error.code));
-    } on TimeoutException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on SocketException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on StateError catch (error) {
-      return Left(Failure(message: error.message));
-    } on Exception catch (error) {
-      return Left(Failure(message: 'تعذر حفظ بيانات Google: $error'));
-    }
-  }
+  Future<Either<Failure, void>> upsertGoogleUser({required UserEntity user}) =>
+      _guard<void>(
+        () => userService.upsertGoogleUser(user: user),
+        'تعذر حفظ بيانات Google',
+      );
 
   @override
-  Future<Either<Failure, bool>> checkProfileCompleted() async {
-    try {
-      return Right(await userService.checkProfileCompleted());
-    } on FirebaseException catch (error) {
-      return Left(Failure.fromCode(error.code));
-    } on TimeoutException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on SocketException {
-      return const Left(Failure(message: 'لا يوجد اتصال بالإنترنت'));
-    } on StateError catch (error) {
-      return Left(Failure(message: error.message));
-    } on Exception catch (error) {
-      return Left(Failure(message: 'تعذر التحقق من اكتمال الملف: $error'));
-    }
-  }
+  Future<Either<Failure, bool>> checkProfileCompleted() => _guard<bool>(
+        userService.checkProfileCompleted,
+        'تعذر التحقق من اكتمال الملف',
+      );
 
   @override
-  Future<Either<Failure, void>> signOut() async {
-    try {
-      await authService.signOut();
-      return const Right(null);
-    } on FirebaseAuthException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } on Exception catch (e) {
-      return Left(Failure(message: 'تعذر تسجيل الخروج: $e'));
-    }
-  }
+  Future<Either<Failure, void>> signOut() =>
+      _guard<void>(authService.signOut, 'تعذر تسجيل الخروج');
 
   @override
   Future<Either<Failure, void>> createAccount({
     required ServiceProviderModel herafi,
-  }) async {
+  }) =>
+      _guard<void>(
+        () => userService.createUserProfile(herafi: herafi),
+        'تعذر حفظ الملف الشخصي',
+      );
+
+  Future<Either<Failure, T>> _guard<T>(
+    Future<T> Function() action,
+    String fallbackMessage,
+  ) async {
     try {
-      await userService.createUserProfile(herafi: herafi);
-      return const Right(null);
-    } on FirebaseAuthException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } on StateError catch (e) {
-      final message = e.message == 'الملف الشخصي مكتمل بالفعل'
-          ? 'تم إنشاء الحساب من قبل'
-          : e.message;
-      return Left(Failure(message: message));
-    } on Exception catch (e) {
-      return Left(Failure(message: 'تعذر حفظ الملف الشخصي: $e'));
+      return Right(await action());
+    } catch (e) {
+      return Left(_mapError(e, fallbackMessage));
     }
+  }
+
+  Failure _mapError(Object e, String fallbackMessage) {
+    debugPrint('AuthRepo error: $e');
+
+    if (e is FirebaseException) return Failure.fromCode(e.code);
+    if (e is TimeoutException || e is SocketException || e is HttpException) {
+      return const Failure(message: 'لا يوجد اتصال بالإنترنت');
+    }
+    if (e is StateError) {
+      return Failure(
+        message: e.message == 'الملف الشخصي مكتمل بالفعل'
+            ? 'تم إنشاء الحساب من قبل'
+            : e.message,
+      );
+    }
+    return Failure(message: '$fallbackMessage: $e');
   }
 }

@@ -49,7 +49,7 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
-    _categories = widget.sector.categories;
+    _categories = widget.sector.serviceCategories;
     final allCategoryIndex = _categories.indexWhere(
       (category) => category.name == 'الكل',
     );

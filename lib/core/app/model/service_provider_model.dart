@@ -1,4 +1,4 @@
-enum ServiceProviderRole { herafi, doctor, emergency, user }
+enum ServiceProviderRole { herafi, doctor, trasport, user }
 
 class ServiceProviderModel {
   final String id;

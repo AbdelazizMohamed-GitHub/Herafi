@@ -10,65 +10,22 @@ class AuthCubit extends Cubit<AuthState> {
 
   final AuthRepo authRepo;
   UserEntity? _currentUser;
-  bool _isSubmitting = false;
 
-  void setAuthenticatedUser(UserEntity user) {
-    _currentUser = user;
-  }
+  void setAuthenticatedUser(UserEntity user) => _currentUser = user;
 
   Future<void> signInWithGoogle() async {
-    if (_isSubmitting) return;
-    _isSubmitting = true;
+    if (state is AuthLoading) return;
     emit(AuthLoading());
 
-    try {
-      final signInResult = await authRepo.signInWithGoogle();
-      await signInResult.fold<Future<void>>(
-        (failure) async => emit(AuthError(failure: failure)),
-        (user) async {
-          _currentUser = user;
+    final user = await _signInAndSync();
+    if (user == null) return;
 
-          final upsertResult = await authRepo.upsertGoogleUser(user: user);
-          final upsertFailure = upsertResult.fold<Failure?>(
-            (failure) => failure,
-            (_) => null,
-          );
-          if (upsertFailure != null) {
-            emit(AuthError(failure: upsertFailure));
-            return;
-          }
-
-          final profileResult = await authRepo.checkProfileCompleted();
-          final profileFailure = profileResult.fold<Failure?>(
-            (failure) => failure,
-            (_) => null,
-          );
-          if (profileFailure != null) {
-            emit(AuthError(failure: profileFailure));
-            return;
-          }
-
-          final profileCompleted = profileResult.fold(
-            (_) => false,
-            (completed) => completed,
-          );
-          emit(
-            AuthSuccess(
-              user: user,
-              profileCompleted: profileCompleted,
-            ),
-          );
-        },
-      );
-    } on Exception catch (error) {
-      emit(
-        AuthError(
-          failure: Failure(message: 'تعذر تسجيل الدخول: $error'),
-        ),
-      );
-    } finally {
-      _isSubmitting = false;
-    }
+    final profile = await authRepo.checkProfileCompleted();
+    profile.fold(
+      _fail,
+      (completed) =>
+          emit(AuthSuccess(user: user, profileCompleted: completed)),
+    );
   }
 
   Future<void> createAccount({
@@ -77,111 +34,74 @@ class AuthCubit extends Cubit<AuthState> {
     required String job,
     required String phoneNumber,
   }) async {
-    if (_isSubmitting) return;
-    _isSubmitting = true;
-    emit(AuthLoading());
+    if (state is AuthLoading) return;
 
-    try {
-      UserEntity? authenticatedUser = _currentUser;
-      if (authenticatedUser == null) {
-        final signInResult = await authRepo.signInWithGoogle();
-        final signInFailure = signInResult.fold<Failure?>(
-          (failure) => failure,
-          (_) => null,
-        );
-        if (signInFailure != null) {
-          emit(AuthError(failure: signInFailure));
-          return;
-        }
-
-        authenticatedUser = signInResult.fold(
-          (_) => null,
-          (signedInUser) => signedInUser,
-        );
-        if (authenticatedUser == null) {
-          emit(
-            AuthError(
-              failure: const Failure(
-                message: 'تعذر الحصول على بيانات حساب Google',
-              ),
-            ),
-          );
-          return;
-        }
-        _currentUser = authenticatedUser;
-
-        final upsertResult = await authRepo.upsertGoogleUser(
-          user: authenticatedUser,
-        );
-        final upsertFailure = upsertResult.fold<Failure?>(
-          (failure) => failure,
-          (_) => null,
-        );
-        if (upsertFailure != null) {
-          emit(AuthError(failure: upsertFailure));
-          return;
-        }
-      }
-
-      final user = authenticatedUser;
-      if (user == null) {
-        emit(
-          AuthError(
-            failure: const Failure(
-              message: 'يجب تسجيل الدخول باستخدام Google أولًا',
-            ),
-          ),
-        );
-        return;
-      }
-
-      final profileResult = await authRepo.checkProfileCompleted();
-      final profileFailure = profileResult.fold<Failure?>(
-        (failure) => failure,
-        (_) => null,
-      );
-      if (profileFailure != null) {
-        emit(AuthError(failure: profileFailure));
-        return;
-      }
-
-      final profileCompleted = profileResult.fold(
-        (_) => false,
-        (completed) => completed,
-      );
-      if (profileCompleted) {
-        emit(
-          AuthError(
-            failure: const Failure(message: 'تم إنشاء الحساب من قبل'),
-          ),
-        );
-        return;
-      }
-
-      final profile = ServiceProviderModel(
-        id: user.uid,
-        name: name.trim(),
-        role: role,
-        jobTitle: role == ServiceProviderRole.user ? [] : [job],
-        location: '',
-        phoneNumber: phoneNumber.trim(),
-        imageUrl: user.photoUrl,
-        createdAt: user.createdAt ?? DateTime.now(),
-      );
-
-      final createResult = await authRepo.createAccount(herafi: profile);
-      createResult.fold(
-        (failure) => emit(AuthError(failure: failure)),
-        (_) => emit(AuthSuccess(user: user, profileCompleted: true)),
-      );
-    } on Exception catch (error) {
+    final user = _currentUser;
+    if (user == null) {
       emit(
         AuthError(
-          failure: Failure(message: 'حدث خطأ أثناء إنشاء الحساب: $error'),
+          failure: const Failure(
+            message: 'انتهت الجلسة، سجّل الدخول مرة أخرى',
+          ),
         ),
       );
-    } finally {
-      _isSubmitting = false;
+      return;
+    }
+
+    emit(AuthLoading());
+
+    final profile = ServiceProviderModel(
+      id: user.uid,
+      name: name.trim(),
+      role: role,
+      jobTitle: role == ServiceProviderRole.user ? [] : [job],
+      location: '',
+      phoneNumber: phoneNumber.trim(),
+      imageUrl: user.photoUrl,
+      createdAt: user.createdAt ?? DateTime.now(),
+    );
+
+    final result = await authRepo.createAccount(herafi: profile);
+    result.fold(
+      _fail,
+      (_) => emit(AuthSuccess(user: user, profileCompleted: true)),
+    );
+  }
+
+  Future<void> signOut() async {
+    _currentUser = null;
+    await authRepo.signOut();
+    emit(AuthInitial());
+  }
+
+  /// Google sign-in + upsert. يرجع المستخدم أو null بعد ما يبعت الخطأ.
+  Future<UserEntity?> _signInAndSync() async {
+    final signIn = await authRepo.signInWithGoogle();
+    final user = signIn.fold<UserEntity?>(
+      (failure) {
+        _fail(failure);
+        return null;
+      },
+      (user) => user,
+    );
+    if (user == null) return null;
+
+    final upsert = await authRepo.upsertGoogleUser(user: user);
+    final failure = upsert.fold<Failure?>((f) => f, (_) => null);
+    if (failure != null) {
+      _fail(failure);
+      return null;
+    }
+
+    _currentUser = user;
+    return user;
+  }
+
+  void _fail(Failure failure) {
+    if (failure is GoogleSignInCancelledFailure) {
+      emit(AuthInitial());
+    } else {
+      emit(AuthError(failure: failure));
     }
   }
 }

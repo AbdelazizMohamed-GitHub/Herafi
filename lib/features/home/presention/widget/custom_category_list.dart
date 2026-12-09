@@ -15,7 +15,7 @@ class CustomCategoryList extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, _) {
         final cubit = context.read<HomeCubit>();
-        final categories = cubit.selectedSector.categories;
+        final categories = cubit.selectedSector.serviceCategories;
         final selectedName = cubit.selectedCategory;
 
         return ListView.builder(
@@ -38,7 +38,7 @@ class CustomCategoryList extends StatelessWidget {
                         margin: const EdgeInsets.only(left: 2),
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
-                          vertical: 4,
+                          vertical: 2,
                         ),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -58,6 +58,8 @@ class CustomCategoryList extends StatelessWidget {
                         child: SvgPicture.asset(
                           category.imagePath,
                           fit: BoxFit.cover,
+                          width: 24,
+                          height: 24,
                           colorFilter: selected
                               ? const ColorFilter.mode(
                                   HerafiColors.goldColor,

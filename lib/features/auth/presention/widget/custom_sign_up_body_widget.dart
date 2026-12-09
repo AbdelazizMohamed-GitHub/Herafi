@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
+import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
@@ -24,9 +25,9 @@ class CustomSignUpBodyWidget extends StatefulWidget {
 }
 
 class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
-  final TextEditingController _phoneController = TextEditingController();
+  final _phoneController = TextEditingController();
   bool _isServiceProvider = true;
   Sector _selectedSector = Sector.herafi;
   String? _selectedJob;
@@ -35,6 +36,8 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.user?.name ?? '');
+    final user = widget.user;
+    if (user != null) context.read<AuthCubit>().setAuthenticatedUser(user);
   }
 
   @override
@@ -50,6 +53,32 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
       return AppValidate.phone(phone);
     }
     return null;
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+
+    if (_isServiceProvider && _selectedJob == null) {
+      CustomSnackBarWidget.showToast(
+        message: 'اختار التخصص أولاً',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    context.read<AuthCubit>().createAccount(
+          name: _nameController.text,
+          role: _isServiceProvider
+              ? _selectedSector.role
+              : ServiceProviderRole.user,
+          job: _selectedJob ?? '',
+          phoneNumber: _phoneController.text,
+        );
+  }
+
+  Future<void> _goToSignIn() async {
+    await context.read<AuthCubit>().signOut();
+    if (mounted) context.go(HerafiRoutes.signIn);
   }
 
   @override
@@ -78,61 +107,58 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                 label: const Text('مستخدم'),
                 selected: !_isServiceProvider,
                 onSelected: (selected) {
-                  if (selected) {
-                    setState(() {
-                      _isServiceProvider = false;
-                      _selectedJob = null;
-                    });
-                  }
+                  if (!selected) return;
+                  setState(() {
+                    _isServiceProvider = false;
+                    _selectedJob = null;
+                  });
                 },
               ),
               ChoiceChip(
                 label: const Text('مقدم خدمة'),
                 selected: _isServiceProvider,
                 onSelected: (selected) {
-                  if (selected) {
-                    setState(() => _isServiceProvider = true);
-                  }
+                  if (selected) setState(() => _isServiceProvider = true);
                 },
               ),
             ],
           ),
           if (_isServiceProvider) ...[
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: Sector.values.map((sector) {
-              final isSelected = sector == _selectedSector;
-              return ChoiceChip(
-                label: Text(AppList.serviceList[sector.index].name),
-                selected: isSelected,
-                showCheckmark: true,
-                checkmarkColor: Colors.white,
-                selectedColor: HerafiColors.darkBlueColor,
-                labelStyle: isSelected
-                    ? HerafiStyles.text16BoldWhite
-                    : HerafiStyles.text16BlackBold,
-                onSelected: (selected) {
-                  if (!selected) return;
-                  setState(() {
-                    _selectedSector = sector;
-                    _selectedJob = null;
-                  });
-                },
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 12),
-          const Text('التخصص', style: HerafiStyles.text16BlackBold),
-          const SizedBox(height: 8),
-          CustomDropdownFormField(
-            key: ValueKey(_selectedSector),
-            categories: _selectedSector.categories
-                .where((category) => category.name != 'الكل')
-                .toList(),
-            onChanged: (value) => _selectedJob = value,
-          ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: Sector.values.map((sector) {
+                final isSelected = sector == _selectedSector;
+                return ChoiceChip(
+                  label: Text(AppList.serviceList[sector.index].name),
+                  selected: isSelected,
+                  showCheckmark: true,
+                  checkmarkColor: Colors.white,
+                  selectedColor: HerafiColors.darkBlueColor,
+                  labelStyle: isSelected
+                      ? HerafiStyles.text16BoldWhite
+                      : HerafiStyles.text16BlackBold,
+                  onSelected: (selected) {
+                    if (!selected) return;
+                    setState(() {
+                      _selectedSector = sector;
+                      _selectedJob = null;
+                    });
+                  },
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 12),
+            const Text('التخصص', style: HerafiStyles.text16BlackBold),
+            const SizedBox(height: 8),
+            CustomDropdownFormField(
+              key: ValueKey(_selectedSector),
+              categories: _selectedSector.serviceCategories
+                  .where((category) => category.name != 'الكل')
+                  .toList(),
+              onChanged: (value) => _selectedJob = value,
+            ),
           ],
           const SizedBox(height: 12),
           Text(
@@ -152,6 +178,12 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
           const SizedBox(height: 16),
           BlocConsumer<AuthCubit, AuthState>(
             listener: (context, state) {
+              if (state is AuthError) {
+                CustomSnackBarWidget.showToast(
+                  message: state.failure.message,
+                  type: SnackBarType.error,
+                );
+              }
               if (state is AuthSuccess && state.profileCompleted) {
                 context.go(HerafiRoutes.home);
               }
@@ -161,38 +193,28 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (state is AuthError) ...[
-                    Text(
-                      state.failure.message,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
                   CustomButton(
-                    onPressed: isLoading
-                        ? null
-                        : () async {
-                            if (!_formKey.currentState!.validate()) return;
-                            final selectedJob = _selectedJob;
-                            if (_isServiceProvider && selectedJob == null) {
-                              return;
-                            }
-
-                            await context.read<AuthCubit>().createAccount(
-                              name: _nameController.text.trim(),
-                              role: _isServiceProvider
-                                  ? _selectedSector.role
-                                  : ServiceProviderRole.user,
-                              job: selectedJob ?? '',
-                              phoneNumber: _phoneController.text.trim(),
-                            );
-                          },
-                    text: isLoading
-                        ? 'جارٍ إنشاء الحساب...'
-                        : 'إنشاء الحساب',
+                    onPressed: isLoading ? null : _submit,
+                    text: isLoading ? 'جارٍ إنشاء الحساب...' : 'إنشاء الحساب',
                     color: HerafiColors.goldColor,
                     textStyle: HerafiStyles.text20White,
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text('لديك حساب بالفعل؟'),
+                      TextButton(
+                        onPressed: isLoading ? null : _goToSignIn,
+                        child: const Text(
+                          'سجّل الدخول',
+                          style: TextStyle(
+                            color: HerafiColors.darkBlueColor,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               );

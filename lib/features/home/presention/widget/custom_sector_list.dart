@@ -21,7 +21,7 @@ class CustomSectorList extends StatelessWidget {
           height: 38,
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            scrollDirection: Axis.horizontal,
+            scrollDirection: Axis.horizontal,physics: NeverScrollableScrollPhysics(),
             itemCount: Sector.values.length,
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (context, i) {

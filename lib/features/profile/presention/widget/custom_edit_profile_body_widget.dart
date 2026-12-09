@@ -47,7 +47,7 @@ class _CustomEditProfileBodyWidgetState
       ServiceProviderRole.doctor => AppList.doctorList
           .where((category) => category.name != 'الكل')
           .toList(),
-      ServiceProviderRole.emergency => AppList.emergencyServices,
+      ServiceProviderRole.trasport => AppList.trasportList,
 
       ServiceProviderRole.user => const [],
     };

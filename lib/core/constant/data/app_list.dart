@@ -3,13 +3,13 @@ import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 
-enum Sector { herafi, doctor, emergency,  }
+enum Sector { herafi, doctor, trasport,  }
 
 extension SectorX on Sector {
-  List<ServiceCategoryModel> get categories => switch (this) {
+  List<ServiceCategoryModel> get serviceCategories  => switch (this) {
     Sector.herafi => AppList.herafiList,
     Sector.doctor => AppList.doctorList,
-    Sector.emergency => AppList.emergencyServices,
+    Sector.trasport => AppList.trasportList,
   
   };
    
@@ -18,7 +18,7 @@ extension Sectory on Sector {
   ServiceProviderRole get role => switch (this) {
         Sector.herafi => ServiceProviderRole.herafi,
         Sector.doctor => ServiceProviderRole.doctor,
-        Sector.emergency => ServiceProviderRole.emergency,
+        Sector.trasport => ServiceProviderRole.trasport,
       
       };
 }
@@ -35,16 +35,12 @@ class AppList {
       color: Color(0xFFE8F3F5),
       imagePath: AppImage.allDoctor,
     ),
+   
     ServiceCategoryModel(
-      name: 'طوارئ',
-      color: Color(0xFFFFF3C4),
-      imagePath: AppImage.pharmacy,
+      name: 'توصيل ونقل',
+      color: Color(0xFFE5EEF9),
+      imagePath: AppImage.delivery,
     ),
-    // ServiceCategoryModel(
-    //   name: 'توصيل ونقل',
-    //   color: Color(0xFFE5EEF9),
-    //   imagePath: AppImage.delivery,
-    // ),
   ];
 
   static List<ServiceCategoryModel> herafiList = [
@@ -119,6 +115,11 @@ class AppList {
       name: 'الكل',
       imagePath: AppImage.internal,
       color: Color(0xffD5D8DD),
+    ),
+     ServiceCategoryModel(
+      name: 'صيدلية',
+      imagePath: AppImage.pharmacy,
+      color: Color(0xffF0FDF4),
     ),
     ServiceCategoryModel(
       name: 'طب عام',
@@ -205,11 +206,11 @@ class AppList {
 
 
   // صيدليات وطوارئ
-  static final List<ServiceCategoryModel> emergencyServices = [
-    ServiceCategoryModel(
-      name: 'صيدلية',
-      imagePath: AppImage.pharmacy,
-      color: Color(0xffF0FDF4),
+  static final List<ServiceCategoryModel> trasportList = [
+      ServiceCategoryModel(
+      name: 'الكل',
+      imagePath: AppImage.allHerafi,
+      color: Color(0xffFFF1EC),
     ),
      ServiceCategoryModel(
       name: 'دليفري',

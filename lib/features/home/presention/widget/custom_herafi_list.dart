@@ -29,12 +29,14 @@ class CustomHerafiList extends StatelessWidget {
           final sector = context.select((HomeCubit c) => c.selectedSector);
           // ...
           final sectorName = AppList.serviceList[sector.index].name;
-          Text('لا يوجد $sectorName في هذا التصنيف');
+
           if (state.herafiList.isEmpty) {
             return Center(
               child: Padding(
                 padding: EdgeInsets.only(top: 20),
-                child: Text(
+                child: Text(sector.index == 2
+                    ? 'لا يوجد بيانات'
+                    :
                   'لا يوجد $sectorName في هذا التصنيف',
                   style: TextStyle(fontSize: 20),
                 ),
@@ -43,7 +45,7 @@ class CustomHerafiList extends StatelessWidget {
           }
 
           return ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
+           physics: const NeverScrollableScrollPhysics(),
             itemCount: state.herafiList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
