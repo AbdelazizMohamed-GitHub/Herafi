@@ -9,6 +9,7 @@ import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
+import 'package:herafi_app/features/auth/presention/screens/email_sign_up_screen.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
@@ -20,7 +21,9 @@ import 'package:herafi_app/features/settings/presention/screen/settings_screen.d
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 final appRouter = GoRouter(
-  initialLocation:FirebaseAuth.instance.currentUser ==null?HerafiRoutes.welcome:HerafiRoutes.home ,
+  initialLocation: FirebaseAuth.instance.currentUser == null
+      ? HerafiRoutes.welcome
+      : HerafiRoutes.home,
   //HerafiRoutes.checkAuth,
 
   routes: [
@@ -42,6 +45,10 @@ final appRouter = GoRouter(
         final user = state.extra;
         return SignUpScreen(user: user is UserEntity ? user : null);
       },
+    ),
+    GoRoute(
+      path: HerafiRoutes.emailSignUp,
+      builder: (context, state) => const EmailSignUpScreen(),
     ),
     GoRoute(
       path: HerafiRoutes.home,
@@ -90,12 +97,10 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: HerafiRoutes.settings,
-          builder: (context, state) => SettingsScreen(
-            isCustomer: state.extra as bool? ?? true,
-          ),
+          builder: (context, state) =>
+              SettingsScreen(isCustomer: state.extra as bool? ?? true),
         ),
       ],
     ),
-  
   ],
 );

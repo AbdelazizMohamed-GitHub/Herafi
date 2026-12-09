@@ -55,7 +55,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             herafi.name,
-                            style: HerafiStyles.text16BlackBold,
+                            style: HerafiStyles.text16Bold,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
@@ -66,7 +66,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                             '${NumberFormat.decimalPattern(
                               Localizations.localeOf(context).toString(),
                             ).format(herafi.rating)} ${context.l10n.profileReviewCount(herafi.reviewsCount)}',
-                            style: HerafiStyles.text14BoldBlack,
+                            style: HerafiStyles.text14Bold,
                           ),
                         ],
                       ),
@@ -89,7 +89,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                                             herafi.longitude != null
                                       ? context.l10n.commonLocationOnMap
                                       : context.l10n.commonNoAddress,
-                                  style: HerafiStyles.text12BoldBlack,
+                                  style: HerafiStyles.text12Bold,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),

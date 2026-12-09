@@ -12,6 +12,34 @@ class AppValidate {
     return null;
   }
 
+  static String? email(String? value, AppLocalizations l10n) {
+    final email = value?.trim() ?? '';
+    if (email.isEmpty) return l10n.validatorEmailRequired;
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      return l10n.validatorEmailInvalid;
+    }
+    return null;
+  }
+
+  static String? password(String? value, AppLocalizations l10n) {
+    final password = value ?? '';
+    if (password.isEmpty) return l10n.validatorPasswordRequired;
+    if (password.length < 8) return l10n.validatorPasswordTooShort;
+    return null;
+  }
+
+  static String? confirmPassword(
+    String? value,
+    String password,
+    AppLocalizations l10n,
+  ) {
+    if (value == null || value.isEmpty) {
+      return l10n.validatorPasswordRequired;
+    }
+    if (value != password) return l10n.validatorPasswordsDoNotMatch;
+    return null;
+  }
+
   static String? phone(String? value, AppLocalizations l10n) {
     final phone = value?.trim().replaceAll(' ', '') ?? '';
     if (phone.isEmpty) {

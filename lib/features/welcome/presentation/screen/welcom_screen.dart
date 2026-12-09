@@ -53,7 +53,7 @@ class WelcomeScreen extends StatelessWidget {
                       SizedBox(height: 10),
                       Text(
                         context.l10n.welcomeChooseAccountType,
-                        style: HerafiStyles.text20Black,
+                        style: HerafiStyles.text16Bold,
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -71,9 +71,7 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               context.l10n.welcomeCustomer,
-                              style: HerafiStyles.text26BoldDarkBlue.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                              style: HerafiStyles.text20Bold,
                             ),
                             trailing: Icon(
                               Icons.person_outlined,
@@ -83,7 +81,7 @@ class WelcomeScreen extends StatelessWidget {
                           ),
                           Text(
                             context.l10n.welcomeServiceDescription,
-                            style: HerafiStyles.text20Black,
+                            style: HerafiStyles.text16Bold,
                           ),
                           SizedBox(height: 12),
                           CustomButton(
@@ -94,7 +92,7 @@ class WelcomeScreen extends StatelessWidget {
                             text: context.l10n.welcomeChooseCustomer,
                             color: Theme.of(context).colorScheme.primary,
                             iconColor: Colors.white,
-                            textStyle: HerafiStyles.text26BoldWhite,
+                            textStyle: HerafiStyles.text16BoldWhite,
                           ),
                           SizedBox(height: 12),
                         ],
@@ -114,9 +112,7 @@ class WelcomeScreen extends StatelessWidget {
                           ListTile(
                             title: Text(
                               context.l10n.welcomeProvider,
-                              style: HerafiStyles.text26BoldDarkBlue.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                              style: HerafiStyles.text20Bold,
                             ),
                             trailing: Icon(
                               Icons.handyman_outlined,
@@ -126,19 +122,18 @@ class WelcomeScreen extends StatelessWidget {
                           ),
                           Text(
                             context.l10n.welcomeServiceDescription,
-                            style: HerafiStyles.text20Black,
+                            style: HerafiStyles.text16Bold,
                           ),
                           SizedBox(height: 12),
                           CustomButton(
                             icon: Icons.handyman,
+                            iconColor: Colors.white,
                             onPressed: () {
-                              context.push(HerafiRoutes.signUp);
+                              context.push(HerafiRoutes.emailSignUp);
                             },
                             text: context.l10n.welcomeChooseProvider,
                             color: AppColors.goldColor,
-                            textStyle: HerafiStyles.text26BoldDarkBlue.copyWith(
-                              color: Colors.black,
-                            ),
+                            textStyle: HerafiStyles.text16BoldWhite,
                           ),
                           SizedBox(height: 12),
                         ],
@@ -151,7 +146,7 @@ class WelcomeScreen extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.welcomeHaveAccount,
-                        style: HerafiStyles.text20Black,
+                        style: HerafiStyles.text20Bold,
                       ),
                       TextButton(
                         onPressed: () {
@@ -159,9 +154,7 @@ class WelcomeScreen extends StatelessWidget {
                         },
                         child: Text(
                           context.l10n.welcomeSignIn,
-                          style: HerafiStyles.text20Gold.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: HerafiStyles.text20Bold,
                         ),
                       ),
                     ],

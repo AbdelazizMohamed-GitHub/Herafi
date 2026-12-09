@@ -2,20 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 
 class HerafiStyles {
-  static const TextStyle text20BoldBlack = TextStyle(
+  static const TextStyle text20Bold = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.bold,
   );
-  static const TextStyle text20Black = TextStyle(fontSize: 20);
-  static const TextStyle text16BlackBold = TextStyle(
+    static const TextStyle text18Bold = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.bold,
+  );
+  static const TextStyle text16Bold = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.bold,
   );
-  static const TextStyle text14BoldBlack = TextStyle(
+  static const TextStyle text14Bold = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.bold,
   );
-  static const TextStyle text12BoldBlack = TextStyle(
+  static const TextStyle text12Bold= TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,
   );

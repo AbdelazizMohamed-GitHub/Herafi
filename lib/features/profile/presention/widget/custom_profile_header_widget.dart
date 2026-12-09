@@ -92,7 +92,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                       children: [
                         CustomProfileButton(
                           buttonText: context.l10n.profileCallButton,
-                          buttonTextStyle: HerafiStyles.text20Black,
+                          buttonTextStyle: HerafiStyles.text20Bold,
                           buttonColor: scheme.surface,
                           buttonIcon: const Icon(Icons.phone),
                           onTap: () {

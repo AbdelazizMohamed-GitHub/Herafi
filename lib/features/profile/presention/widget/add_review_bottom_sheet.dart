@@ -87,7 +87,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
               children: [
                 Text(
                   context.l10n.profileAddReviewTitle,
-                  style: HerafiStyles.text20Black,
+                  style: HerafiStyles.text20Bold,
                 ),
 
                 const SizedBox(height: 16),

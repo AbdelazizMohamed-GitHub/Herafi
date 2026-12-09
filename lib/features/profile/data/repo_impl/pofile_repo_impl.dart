@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart'
     show ServiceProviderModel;
@@ -155,12 +156,19 @@ class ProfileRepoImpl implements ProfileRepo {
       await userService.deleteUserData();
       await authService.deleteAccount();
       return const Right(null);
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Account deletion authentication failure (${e.code}): ${e.message}');
+      return Left(Failure.fromCode(e.code));
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } on StateError catch (e) {
       return Left(Failure(message: e.message));
-    } catch (_) {
-      return const Left(Failure(code: FailureCode.deleteAccount));
+    } catch (error, stackTrace) {
+      debugPrint('Account deletion failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      return Left(
+        Failure(code: FailureCode.deleteAccount, message: error.toString()),
+      );
     }
   }
 }

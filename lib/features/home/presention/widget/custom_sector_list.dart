@@ -60,7 +60,7 @@ class CustomSectorList extends StatelessWidget {
                         sector.localizedName(context),
                         style: selected
                             ? HerafiStyles.text12BoldWhite
-                            : HerafiStyles.text12BoldBlack.copyWith(
+                            : HerafiStyles.text12Bold.copyWith(
                                 color: Colors.black,
                               ),
                       ),

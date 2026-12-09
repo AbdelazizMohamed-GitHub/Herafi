@@ -122,7 +122,7 @@ class _CustomAccountManagementWidgetState
         children: [
           Text(
             context.l10n.settingsAccountManagement,
-            style: HerafiStyles.text20BoldBlack,
+            style: HerafiStyles.text20Bold,
           ),
           const SizedBox(height: 16),
           CustomButton(
@@ -130,7 +130,7 @@ class _CustomAccountManagementWidgetState
             onPressed: _isDeleting ? null : _logout,
             text: context.l10n.settingsLogout,
             color: AppColors.goldColor,
-            textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
+            textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
           ),
           const SizedBox(height: 20),
           OutlinedButton.icon(

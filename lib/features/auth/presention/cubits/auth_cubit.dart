@@ -3,18 +3,55 @@ import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
+
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit({required this.authRepo}) : super(AuthInitial());
+  AuthCubit({
+    required this.authRepo,
+   
+  }) :
+       super(AuthInitial());
 
   final AuthRepo authRepo;
+  
   UserEntity? _currentUser;
 
   void setAuthenticatedUser(UserEntity user) => _currentUser = user;
 
+  Future<void> signUpWithEmail({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    if (_isBusy) return;
+    emit(EmailAuthLoading());
+    final result = await authRepo.signUpWithEmailAndPassword(
+      name: name,
+      email: email,
+      password: password,
+    );
+    result.fold((failure) => emit(EmailAuthError(failure: failure)), (user) {
+      _currentUser = user;
+      emit(EmailAuthSuccess(user: user));
+    });
+  }
+
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    if (_isBusy) return;
+    emit(EmailAuthLoading());
+    final result = await authRepo.signInWithEmailAndPassword(email: email, password: password);
+    result.fold((failure) => emit(EmailAuthError(failure: failure)), (user) {
+      _currentUser = user;
+      emit(EmailAuthSuccess(user: user));
+    });
+  }
+
   Future<void> signInWithGoogle() async {
-    if (state is AuthLoading) return;
+    if (_isBusy) return;
     emit(AuthLoading());
 
     final user = await _signInAndSync();
@@ -23,8 +60,7 @@ class AuthCubit extends Cubit<AuthState> {
     final profile = await authRepo.checkProfileCompleted();
     profile.fold(
       _fail,
-      (completed) =>
-          emit(AuthSuccess(user: user, profileCompleted: completed)),
+      (completed) => emit(AuthSuccess(user: user, profileCompleted: completed)),
     );
   }
 
@@ -34,15 +70,11 @@ class AuthCubit extends Cubit<AuthState> {
     required String job,
     required String phoneNumber,
   }) async {
-    if (state is AuthLoading) return;
+    if (_isBusy) return;
 
     final user = _currentUser;
     if (user == null) {
-      emit(
-        AuthError(
-          failure: const Failure(code: FailureCode.sessionExpired),
-        ),
-      );
+      emit(AuthError(failure: const Failure(code: FailureCode.sessionExpired)));
       return;
     }
 
@@ -75,13 +107,10 @@ class AuthCubit extends Cubit<AuthState> {
   /// Google sign-in + upsert. يرجع المستخدم أو null بعد ما يبعت الخطأ.
   Future<UserEntity?> _signInAndSync() async {
     final signIn = await authRepo.signInWithGoogle();
-    final user = signIn.fold<UserEntity?>(
-      (failure) {
-        _fail(failure);
-        return null;
-      },
-      (user) => user,
-    );
+    final user = signIn.fold<UserEntity?>((failure) {
+      _fail(failure);
+      return null;
+    }, (user) => user);
     if (user == null) return null;
 
     final upsert = await authRepo.upsertGoogleUser(user: user);
@@ -102,4 +131,6 @@ class AuthCubit extends Cubit<AuthState> {
       emit(AuthError(failure: failure));
     }
   }
+
+  bool get _isBusy => state is AuthLoading || state is EmailAuthLoading;
 }

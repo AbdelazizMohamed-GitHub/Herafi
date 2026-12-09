@@ -68,7 +68,7 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Text(
                 context.l10n.homeCategoriesTitle,
-                style: HerafiStyles.text20Black,
+                style: HerafiStyles.text20Bold,
               ),
             ),
             const SizedBox(height: 100, child: CustomCategoryList()),

@@ -12,7 +12,10 @@ class UserService {
 
   String? get userId => FirebaseAuth.instance.currentUser?.uid;
 
-  Future<void> upsertGoogleUser({required UserEntity user}) async {
+  Future<void> upsertGoogleUser({required UserEntity user}) =>
+      upsertUser(user: user);
+
+  Future<void> upsertUser({required UserEntity user}) async {
     if (userId != user.uid) {
       throw StateError('google_user_mismatch');
     }
@@ -306,8 +309,5 @@ class UserService {
 
     batch.delete(userRef);
     await batch.commit();
-
-    // TODO: نقل حذف التقييمات المجمّعة والبيانات الأخرى إلى Cloud Function
-    // إذا أضيفت مجموعات بيانات جديدة تخص المستخدم مستقبلاً.
   }
 }

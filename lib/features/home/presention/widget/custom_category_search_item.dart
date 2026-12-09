@@ -32,7 +32,7 @@ class CustomCategorySearchItem extends StatelessWidget {
           category.localizedName(context),
           style: currentIndex == index
               ? HerafiStyles.text16BoldWhite.copyWith(color: scheme.onPrimary)
-              : HerafiStyles.text16BlackBold,
+              : HerafiStyles.text16Bold,
         ),
       ),
     );

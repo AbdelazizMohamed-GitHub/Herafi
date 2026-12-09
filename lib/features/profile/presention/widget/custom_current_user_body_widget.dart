@@ -74,6 +74,12 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
             type: SnackBarType.error,
           );
         }
+        if (state is DeleteAccountError) {
+          CustomSnackBarWidget.showToast(
+            message: state.failure.localizedMessage(context),
+            type: SnackBarType.error,
+          );
+        }
       },
       builder: (context, state) {
         if (state is GetProfileDataLoading) {

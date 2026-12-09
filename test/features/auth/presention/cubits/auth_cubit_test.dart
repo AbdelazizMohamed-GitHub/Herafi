@@ -17,43 +17,49 @@ void main() {
     createdAt: null,
   );
 
-  test('incomplete Google profile can be completed without signing in again', () async {
-    final repo = _FakeAuthRepo(user: user);
-    final cubit = AuthCubit(authRepo: repo);
-    addTearDown(cubit.close);
+  test(
+    'incomplete Google profile can be completed without signing in again',
+    () async {
+      final repo = _FakeAuthRepo(user: user);
+      final cubit = AuthCubit(authRepo: repo);
+      addTearDown(cubit.close);
 
-    await cubit.signInWithGoogle();
+      await cubit.signInWithGoogle();
 
-    expect(cubit.state, isA<AuthSuccess>());
-    expect((cubit.state as AuthSuccess).profileCompleted, isFalse);
-    expect(repo.upsertCalls, 1);
+      expect(cubit.state, isA<AuthSuccess>());
+      expect((cubit.state as AuthSuccess).profileCompleted, isFalse);
+      expect(repo.upsertCalls, 1);
 
-    await cubit.createAccount(
-      name: user.name,
-      role: ServiceProviderRole.user,
-      job: '',
-      phoneNumber: '',
-    );
+      await cubit.createAccount(
+        name: user.name,
+        role: ServiceProviderRole.user,
+        job: '',
+        phoneNumber: '',
+      );
 
-    expect(cubit.state, isA<AuthSuccess>());
-    expect((cubit.state as AuthSuccess).profileCompleted, isTrue);
-    expect(repo.signInCalls, 1);
-    expect(repo.createAccountCalls, 1);
-  });
+      expect(cubit.state, isA<AuthSuccess>());
+      expect((cubit.state as AuthSuccess).profileCompleted, isTrue);
+      expect(repo.signInCalls, 1);
+      expect(repo.createAccountCalls, 1);
+    },
+  );
 
-  test('profile-check failure does not emit success for an incomplete user', () async {
-    final repo = _FakeAuthRepo(
-      user: user,
-      profileCheckFailure: const Failure(message: 'Firestore unavailable'),
-    );
-    final cubit = AuthCubit(authRepo: repo);
-    addTearDown(cubit.close);
+  test(
+    'profile-check failure does not emit success for an incomplete user',
+    () async {
+      final repo = _FakeAuthRepo(
+        user: user,
+        profileCheckFailure: const Failure(message: 'Firestore unavailable'),
+      );
+      final cubit = AuthCubit(authRepo: repo);
+      addTearDown(cubit.close);
 
-    await cubit.signInWithGoogle();
+      await cubit.signInWithGoogle();
 
-    expect(cubit.state, isA<AuthError>());
-    expect(repo.upsertCalls, 1);
-  });
+      expect(cubit.state, isA<AuthError>());
+      expect(repo.upsertCalls, 1);
+    },
+  );
 
   test('registration rejects a profile that already exists', () async {
     final repo = _FakeAuthRepo(user: user)..profileCompleted = true;
@@ -75,13 +81,26 @@ void main() {
     expect(repo.signInCalls, 1);
     expect(repo.createAccountCalls, 0);
   });
+
+  test('email sign-up emits its own success state', () async {
+    final repo = _FakeAuthRepo(user: user);
+    final cubit = AuthCubit(authRepo: repo);
+    addTearDown(cubit.close);
+
+    await cubit.signUpWithEmail(
+      name: user.name,
+      email: user.email,
+      password: 'password123',
+    );
+
+    expect(cubit.state, isA<EmailAuthSuccess>());
+    expect((cubit.state as EmailAuthSuccess).user.uid, user.uid);
+    expect(repo.emailSignUpCalls, 1);
+  });
 }
 
 class _FakeAuthRepo implements AuthRepo {
-  _FakeAuthRepo({
-    required this.user,
-    this.profileCheckFailure,
-  });
+  _FakeAuthRepo({required this.user, this.profileCheckFailure});
 
   final UserEntity user;
   final Failure? profileCheckFailure;
@@ -89,12 +108,29 @@ class _FakeAuthRepo implements AuthRepo {
   int signInCalls = 0;
   int upsertCalls = 0;
   int createAccountCalls = 0;
+  int emailSignUpCalls = 0;
 
   @override
   Future<Either<Failure, UserEntity>> signInWithGoogle() async {
     signInCalls++;
     return Right(user);
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signUpWithEmailAndPassword({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    emailSignUpCalls++;
+    return Right(user);
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async => Right(user);
 
   @override
   Future<Either<Failure, void>> upsertGoogleUser({

@@ -99,7 +99,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureWrongPassword => 'The password is incorrect';
 
   @override
-  String get failureEmailAlreadyInUse => 'This email address is already in use';
+  String get failureEmailAlreadyInUse =>
+      'This email is already registered. If you used Google, sign in with Google';
+
+  @override
+  String get failureSaveUserData => 'Could not save your account details';
 
   @override
   String get failureSignInMethodDisabled =>
@@ -220,6 +224,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validatorNameTooShort => 'Your name must be at least 3 characters';
 
   @override
+  String get validatorEmailRequired => 'Please enter your email address';
+
+  @override
+  String get validatorEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get validatorPasswordRequired => 'Please enter your password';
+
+  @override
+  String get validatorPasswordTooShort =>
+      'Password must be at least 8 characters';
+
+  @override
+  String get validatorPasswordsDoNotMatch => 'Passwords do not match';
+
+  @override
   String get validatorPhoneInvalid => 'Enter a valid Egyptian phone number';
 
   @override
@@ -239,7 +259,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInLoading => 'Signing in...';
 
   @override
+  String get signInEmailLabel => 'Email';
+
+  @override
+  String get signInEmailHint => 'Enter your email';
+
+  @override
+  String get signInPasswordLabel => 'Password';
+
+  @override
+  String get signInPasswordHint => 'Enter your password';
+
+  @override
+  String get signInEmailSubmit => 'Sign in';
+
+  @override
+  String get signInEmailSubmitting => 'Signing in...';
+
+  @override
+  String get signInCreateAccountWithEmail =>
+      'Create account with email and password';
+
+  @override
   String get signUpTitle => 'Create an account';
+
+  @override
+  String get emailSignUpEmailLabel => 'Email';
+
+  @override
+  String get emailSignUpEmailHint => 'Enter your email';
+
+  @override
+  String get emailSignUpPasswordLabel => 'Password';
+
+  @override
+  String get emailSignUpPasswordHint => 'Create a password';
+
+  @override
+  String get emailSignUpConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get emailSignUpConfirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get emailSignUpSubmit => 'Sign up';
+
+  @override
+  String get emailSignUpSubmitting => 'Creating account...';
+
+  @override
+  String get emailSignUpShowPassword => 'Show password';
+
+  @override
+  String get emailSignUpHidePassword => 'Hide password';
+
+  @override
+  String get emailSignUpAlreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get emailSignUpSignIn => 'Log in';
+
+  @override
+  String get commonOr => 'or';
 
   @override
   String get signUpNameLabel => 'Name';

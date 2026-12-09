@@ -91,7 +91,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.l10n.signUpNameLabel, style: HerafiStyles.text16BlackBold),
+          Text(context.l10n.signUpNameLabel, style: HerafiStyles.text16Bold),
           const SizedBox(height: 4),
           CustomTextForm(
             textController: _nameController,
@@ -101,7 +101,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             validator: (value) => AppValidate.name(value, context.l10n),
           ),
           const SizedBox(height: 12),
-          Text(context.l10n.signUpCategoryLabel, style: HerafiStyles.text16BlackBold),
+          Text(context.l10n.signUpCategoryLabel, style: HerafiStyles.text16Bold),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -141,7 +141,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
                   selectedColor: Theme.of(context).colorScheme.primary,
                   labelStyle: isSelected
                       ? HerafiStyles.text16BoldWhite
-                      : HerafiStyles.text16BlackBold,
+                      : HerafiStyles.text16Bold,
                   onSelected: (selected) {
                     if (!selected) return;
                     setState(() {
@@ -155,7 +155,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             const SizedBox(height: 12),
             Text(
               context.l10n.signUpSpecialtyLabel,
-              style: HerafiStyles.text16BlackBold,
+              style: HerafiStyles.text16Bold,
             ),
             const SizedBox(height: 8),
             CustomDropdownFormField(
@@ -171,7 +171,7 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             _isServiceProvider
                 ? context.l10n.signUpPhoneRequiredLabel
                 : context.l10n.signUpPhoneOptionalLabel,
-            style: HerafiStyles.text16BlackBold,
+            style: HerafiStyles.text16Bold,
           ),
           const SizedBox(height: 4),
           CustomTextForm(

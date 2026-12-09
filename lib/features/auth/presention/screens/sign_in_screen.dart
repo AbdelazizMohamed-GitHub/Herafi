@@ -5,6 +5,7 @@ import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/widget/auth_appbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_sign_in_body_widget.dart';
+import 'package:herafi_app/features/auth/presention/widget/email_sign_in_body_widget.dart';
 
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
@@ -26,6 +27,10 @@ class SignInScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const EmailSignInBodyWidget(),
+                    const SizedBox(height: 20),
+                    Text(context.l10n.commonOr, textAlign: TextAlign.center),
+                    const SizedBox(height: 8),
                     const CustomSignInBodyWidget(),
                   ],
                 ),

@@ -16,7 +16,7 @@ class CustomSettingsBodyWidget extends StatelessWidget {
         children: [
           Text(
             context.l10n.settingsAppPreferences,
-            style: HerafiStyles.text20BoldBlack,
+            style: HerafiStyles.text20Bold,
           ),
           const SizedBox(height: 12),
           const CustomProfileSettingsSection(),

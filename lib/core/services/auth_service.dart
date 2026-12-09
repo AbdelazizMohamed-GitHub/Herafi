@@ -39,6 +39,25 @@ class AuthService {
     return _auth.signInWithCredential(credential);
   }
 
+  Future<UserCredential> signUpWithEmailAndPassword({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final credential = await _auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    await credential.user?.updateDisplayName(name.trim());
+    return credential;
+  }
+
+  Future<UserCredential> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) =>
+      _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+
   Future<void> signOut() async {
     await _initializeGoogleSignIn();
     await _googleSignIn.signOut();

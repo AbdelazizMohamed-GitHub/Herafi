@@ -24,9 +24,7 @@ class AuthRepoImpl implements AuthRepo {
       final credential = await authService.signInWithGoogle();
       final firebaseUser = credential.user;
       if (firebaseUser == null) {
-        return const Left(
-          Failure(code: FailureCode.googleUserData),
-        );
+        return const Left(Failure(code: FailureCode.googleUserData));
       }
 
       return Right(
@@ -43,11 +41,69 @@ class AuthRepoImpl implements AuthRepo {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return const Left(GoogleSignInCancelledFailure());
       }
-      return const Left(
-        Failure(code: FailureCode.googleSignIn),
-      );
+      return const Left(Failure(code: FailureCode.googleSignIn));
     } catch (e) {
       return Left(_mapError(e, FailureCode.googleSignIn));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signUpWithEmailAndPassword({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final credential = await authService.signUpWithEmailAndPassword(
+        name: name,
+        email: email,
+        password: password,
+      );
+      final firebaseUser = credential.user;
+      if (firebaseUser == null) {
+        return const Left(Failure(code: FailureCode.userNotFound));
+      }
+
+      final user = UserEntity(
+        uid: firebaseUser.uid,
+        name: name.trim(),
+        email: firebaseUser.email ?? email.trim(),
+        photoUrl: firebaseUser.photoURL,
+        createdAt: firebaseUser.metadata.creationTime,
+      );
+      await userService.upsertUser(user: user);
+      return Right(user);
+    } catch (e) {
+      return Left(_mapError(e, FailureCode.saveUserData));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final credential = await authService.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      final firebaseUser = credential.user;
+      if (firebaseUser == null) {
+        return const Left(Failure(code: FailureCode.userNotFound));
+      }
+
+      return Right(
+        UserEntity(
+          uid: firebaseUser.uid,
+          name: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? email.trim(),
+          photoUrl: firebaseUser.photoURL,
+          createdAt: firebaseUser.metadata.creationTime,
+        ),
+      );
+    } catch (e) {
+      return Left(_mapError(e, FailureCode.userNotFound));
     }
   }
 
@@ -59,10 +115,8 @@ class AuthRepoImpl implements AuthRepo {
       );
 
   @override
-  Future<Either<Failure, bool>> checkProfileCompleted() => _guard<bool>(
-        userService.checkProfileCompleted,
-        FailureCode.checkProfile,
-      );
+  Future<Either<Failure, bool>> checkProfileCompleted() =>
+      _guard<bool>(userService.checkProfileCompleted, FailureCode.checkProfile);
 
   @override
   Future<Either<Failure, void>> signOut() =>
@@ -71,11 +125,10 @@ class AuthRepoImpl implements AuthRepo {
   @override
   Future<Either<Failure, void>> createAccount({
     required ServiceProviderModel herafi,
-  }) =>
-      _guard<void>(
-        () => userService.createUserProfile(herafi: herafi),
-        FailureCode.saveProfile,
-      );
+  }) => _guard<void>(
+    () => userService.createUserProfile(herafi: herafi),
+    FailureCode.saveProfile,
+  );
 
   Future<Either<Failure, T>> _guard<T>(
     Future<T> Function() action,

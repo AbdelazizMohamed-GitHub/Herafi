@@ -99,7 +99,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failureWrongPassword => 'كلمة المرور غير صحيحة';
 
   @override
-  String get failureEmailAlreadyInUse => 'هذا البريد الإلكتروني مستخدم بالفعل';
+  String get failureEmailAlreadyInUse =>
+      'هذا البريد الإلكتروني مسجل بالفعل. إذا استخدمت Google، سجّل الدخول باستخدام Google';
+
+  @override
+  String get failureSaveUserData => 'تعذر حفظ بيانات حسابك';
 
   @override
   String get failureSignInMethodDisabled => 'طريقة تسجيل الدخول غير مفعّلة';
@@ -207,6 +211,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validatorNameTooShort => 'يجب أن يحتوي الاسم على 3 أحرف على الأقل';
 
   @override
+  String get validatorEmailRequired => 'الرجاء إدخال البريد الإلكتروني';
+
+  @override
+  String get validatorEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get validatorPasswordRequired => 'الرجاء إدخال كلمة المرور';
+
+  @override
+  String get validatorPasswordTooShort =>
+      'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
+
+  @override
+  String get validatorPasswordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
   String get validatorPhoneInvalid => 'أدخل رقم هاتف مصري صحيح';
 
   @override
@@ -226,7 +246,68 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInLoading => 'جارٍ تسجيل الدخول...';
 
   @override
+  String get signInEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get signInEmailHint => 'أدخل بريدك الإلكتروني';
+
+  @override
+  String get signInPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get signInPasswordHint => 'أدخل كلمة المرور';
+
+  @override
+  String get signInEmailSubmit => 'تسجيل الدخول';
+
+  @override
+  String get signInEmailSubmitting => 'جارٍ تسجيل الدخول...';
+
+  @override
+  String get signInCreateAccountWithEmail =>
+      'إنشاء حساب بالبريد الإلكتروني وكلمة المرور';
+
+  @override
   String get signUpTitle => 'إنشاء حساب';
+
+  @override
+  String get emailSignUpEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get emailSignUpEmailHint => 'أدخل بريدك الإلكتروني';
+
+  @override
+  String get emailSignUpPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get emailSignUpPasswordHint => 'أنشئ كلمة مرور';
+
+  @override
+  String get emailSignUpConfirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get emailSignUpConfirmPasswordHint => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get emailSignUpSubmit => 'إنشاء حساب';
+
+  @override
+  String get emailSignUpSubmitting => 'جارٍ إنشاء الحساب...';
+
+  @override
+  String get emailSignUpShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get emailSignUpHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get emailSignUpAlreadyHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get emailSignUpSignIn => 'تسجيل الدخول';
+
+  @override
+  String get commonOr => 'أو';
 
   @override
   String get signUpNameLabel => 'الاسم';

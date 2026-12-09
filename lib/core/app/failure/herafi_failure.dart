@@ -9,6 +9,7 @@ enum FailureCode {
   weakPassword,
   accountMismatch,
   accountVerification,
+  recentLoginRequired,
   permissionDenied,
   dataNotFound,
   alreadyExists,
@@ -21,6 +22,7 @@ enum FailureCode {
   googleUserData,
   googleSignIn,
   saveGoogleData,
+  saveUserData,
   checkProfile,
   signOut,
   sessionExpired,
@@ -69,6 +71,10 @@ class Failure {
       case 'invalid-credential':
         return const Failure(code: FailureCode.accountVerification);
 
+      case 'requires-recent-login':
+      case 'user-token-expired':
+        return const Failure(code: FailureCode.recentLoginRequired);
+
       case 'permission-denied':
         return const Failure(code: FailureCode.permissionDenied);
 
@@ -88,6 +94,7 @@ class Failure {
         return const Failure(code: FailureCode.timeout);
 
       case 'resource-exhausted':
+      case 'too-many-requests':
         return const Failure(code: FailureCode.rateLimit);
 
       case 'unavailable':

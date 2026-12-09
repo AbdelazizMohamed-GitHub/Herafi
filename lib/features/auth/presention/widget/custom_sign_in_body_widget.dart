@@ -31,7 +31,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        final isLoading = state is AuthLoading;
+        final isLoading = state is AuthLoading || state is EmailAuthLoading;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -39,7 +39,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
             Text(
               context.l10n.signInWithGoogle,
               textAlign: TextAlign.center,
-              style: HerafiStyles.text20Black,
+              style: HerafiStyles.text20Bold,
             ),
             const SizedBox(height: 24),
             OutlinedButton.icon(
@@ -59,7 +59,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
                 isLoading
                     ? context.l10n.signInLoading
                     : context.l10n.signInGoogleContinue,
-                style: HerafiStyles.text16BlackBold,
+                style: HerafiStyles.text16Bold,
               ),
             ),
           ],

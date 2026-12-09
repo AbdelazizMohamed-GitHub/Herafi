@@ -38,7 +38,7 @@ class CustomReviewButton extends StatelessWidget {
         },
         text: context.l10n.profileRetryButton,
         color: AppColors.goldColor,
-        textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
+        textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
         icon: Icons.refresh,
       );
     }
@@ -64,7 +64,7 @@ class CustomReviewButton extends StatelessWidget {
             HerafiFunctions.openReviewSheet(context, serviceProvider.id),
         text: context.l10n.profileAddReviewButton,
         color: AppColors.goldColor,
-        textStyle: HerafiStyles.text20Black.copyWith(color: Colors.black),
+        textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
         icon: Icons.edit_outlined,
       );
     }

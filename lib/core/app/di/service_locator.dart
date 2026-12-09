@@ -6,6 +6,7 @@ import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/auth/data/auth_repo_impl.dart';
+
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/home/data/repo_impl/home_repo_impl.dart';
@@ -36,6 +37,7 @@ void setupServiceLocator() {
       userService: getIt<UserService>(),
     ),
   );
+ 
   getIt.registerLazySingleton<HomeRepo>(
     () => HomeRepoImpl(herfaService: getIt<HerfaService>()),
   );
@@ -48,7 +50,10 @@ void setupServiceLocator() {
   );
 
   getIt.registerFactory<AuthCubit>(
-    () => AuthCubit(authRepo: getIt<AuthRepo>()),
+    () => AuthCubit(
+      authRepo: getIt<AuthRepo>(),
+     
+    ),
   );
   getIt.registerFactory<HomeCubit>(
     () => HomeCubit(homeRepo: getIt<HomeRepo>()),

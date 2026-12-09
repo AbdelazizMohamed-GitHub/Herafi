@@ -269,8 +269,14 @@ abstract class AppLocalizations {
   /// No description provided for @failureEmailAlreadyInUse.
   ///
   /// In ar, this message translates to:
-  /// **'هذا البريد الإلكتروني مستخدم بالفعل'**
+  /// **'هذا البريد الإلكتروني مسجل بالفعل. إذا استخدمت Google، سجّل الدخول باستخدام Google'**
   String get failureEmailAlreadyInUse;
+
+  /// No description provided for @failureSaveUserData.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر حفظ بيانات حسابك'**
+  String get failureSaveUserData;
 
   /// No description provided for @failureSignInMethodDisabled.
   ///
@@ -470,6 +476,36 @@ abstract class AppLocalizations {
   /// **'يجب أن يحتوي الاسم على 3 أحرف على الأقل'**
   String get validatorNameTooShort;
 
+  /// No description provided for @validatorEmailRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء إدخال البريد الإلكتروني'**
+  String get validatorEmailRequired;
+
+  /// No description provided for @validatorEmailInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدًا إلكترونيًا صحيحًا'**
+  String get validatorEmailInvalid;
+
+  /// No description provided for @validatorPasswordRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء إدخال كلمة المرور'**
+  String get validatorPasswordRequired;
+
+  /// No description provided for @validatorPasswordTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل'**
+  String get validatorPasswordTooShort;
+
+  /// No description provided for @validatorPasswordsDoNotMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين'**
+  String get validatorPasswordsDoNotMatch;
+
   /// No description provided for @validatorPhoneInvalid.
   ///
   /// In ar, this message translates to:
@@ -506,11 +542,131 @@ abstract class AppLocalizations {
   /// **'جارٍ تسجيل الدخول...'**
   String get signInLoading;
 
+  /// No description provided for @signInEmailLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get signInEmailLabel;
+
+  /// No description provided for @signInEmailHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدك الإلكتروني'**
+  String get signInEmailHint;
+
+  /// No description provided for @signInPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get signInPasswordLabel;
+
+  /// No description provided for @signInPasswordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور'**
+  String get signInPasswordHint;
+
+  /// No description provided for @signInEmailSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signInEmailSubmit;
+
+  /// No description provided for @signInEmailSubmitting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تسجيل الدخول...'**
+  String get signInEmailSubmitting;
+
+  /// No description provided for @signInCreateAccountWithEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب بالبريد الإلكتروني وكلمة المرور'**
+  String get signInCreateAccountWithEmail;
+
   /// No description provided for @signUpTitle.
   ///
   /// In ar, this message translates to:
   /// **'إنشاء حساب'**
   String get signUpTitle;
+
+  /// No description provided for @emailSignUpEmailLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get emailSignUpEmailLabel;
+
+  /// No description provided for @emailSignUpEmailHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدك الإلكتروني'**
+  String get emailSignUpEmailHint;
+
+  /// No description provided for @emailSignUpPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get emailSignUpPasswordLabel;
+
+  /// No description provided for @emailSignUpPasswordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ كلمة مرور'**
+  String get emailSignUpPasswordHint;
+
+  /// No description provided for @emailSignUpConfirmPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور'**
+  String get emailSignUpConfirmPasswordLabel;
+
+  /// No description provided for @emailSignUpConfirmPasswordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد إدخال كلمة المرور'**
+  String get emailSignUpConfirmPasswordHint;
+
+  /// No description provided for @emailSignUpSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get emailSignUpSubmit;
+
+  /// No description provided for @emailSignUpSubmitting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ إنشاء الحساب...'**
+  String get emailSignUpSubmitting;
+
+  /// No description provided for @emailSignUpShowPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة المرور'**
+  String get emailSignUpShowPassword;
+
+  /// No description provided for @emailSignUpHidePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة المرور'**
+  String get emailSignUpHidePassword;
+
+  /// No description provided for @emailSignUpAlreadyHaveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حساب بالفعل؟'**
+  String get emailSignUpAlreadyHaveAccount;
+
+  /// No description provided for @emailSignUpSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get emailSignUpSignIn;
+
+  /// No description provided for @commonOr.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو'**
+  String get commonOr;
 
   /// No description provided for @signUpNameLabel.
   ///
