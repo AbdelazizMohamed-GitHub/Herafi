@@ -16,6 +16,7 @@ import 'package:herafi_app/features/profile/presention/screen/edit_profile_scree
 import 'package:herafi_app/features/profile/presention/screen/profile_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
+import 'package:herafi_app/features/settings/presention/screen/privacy_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: HerafiRoutes.checkAuth,
@@ -87,5 +88,9 @@ final appRouter = GoRouter(
         ),
       ],
     ),
+    GoRoute(
+  path: HerafiRoutes.privacy,
+  builder: (context, state) => const PrivacyScreen(),
+),
   ],
 );

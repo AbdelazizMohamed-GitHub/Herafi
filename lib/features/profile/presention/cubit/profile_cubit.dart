@@ -112,4 +112,12 @@ class ProfileCubit extends Cubit<ProfileState> {
       (_) => emit(ProfileLoggedOut()),
     );
   }
+
+  Future<void> deleteAccount() async {
+    final result = await profileRepo.deleteAccount();
+    result.fold(
+      (failure) => emit(DeleteAccountError(failure: failure)),
+      (_) => emit(AccountDeleted()),
+    );
+  }
 }

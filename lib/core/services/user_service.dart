@@ -275,4 +275,40 @@ class UserService {
     }
   }
 
+  Future<void> deleteUserData() async {
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) {
+      throw StateError('لا يوجد مستخدم مسجل');
+    }
+
+    final uid = currentUser.uid;
+    final userRef = _firestore.collection('users').doc(uid);
+    final snapshot = await userRef.get();
+    final imageUrl = snapshot.data()?['imageUrl'] as String?;
+
+    if (imageUrl != null && imageUrl.isNotEmpty) {
+      await SupabaseService().deleteImageByUrl(imageUrl);
+    }
+
+    final ownReviews = await userRef.collection('reviews').get();
+    final batch = _firestore.batch();
+    for (final review in ownReviews.docs) {
+      batch.delete(review.reference);
+    }
+
+    final submittedReviews = await _firestore
+        .collectionGroup('reviews')
+        .where('userId', isEqualTo: uid)
+        .get();
+    for (final review in submittedReviews.docs) {
+      batch.delete(review.reference);
+    }
+
+    batch.delete(userRef);
+    await batch.commit();
+
+    // TODO: نقل حذف التقييمات المجمّعة والبيانات الأخرى إلى Cloud Function
+    // إذا أضيفت مجموعات بيانات جديدة تخص المستخدم مستقبلاً.
+  }
+
 }

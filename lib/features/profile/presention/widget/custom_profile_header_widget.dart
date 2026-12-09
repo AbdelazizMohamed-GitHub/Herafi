@@ -19,6 +19,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -33,7 +34,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 100,
-            backgroundColor: Colors.white,
+            backgroundColor: scheme.surface,
             child: ClipOval(
               child: CustomImageLoading(
                 imageUrl: serviceProvider.imageUrl,
@@ -84,7 +85,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
               CustomProfileButton(
                 buttonText: 'اتصال',
                 buttonTextStyle: HerafiStyles.text20Black,
-                buttonColor: HerafiColors.background,
+                buttonColor: scheme.surface,
                 buttonIcon: const Icon(Icons.phone),
                 onTap: () {
                   final phoneUrl = Uri.parse('tel:${serviceProvider.phoneNumber}');

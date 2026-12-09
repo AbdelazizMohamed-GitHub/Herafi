@@ -31,6 +31,14 @@ class AddReviewLoading extends ProfileState {}
 
 class AddReviewSuccess extends ProfileState {}
 
+class AccountDeleted extends ProfileState {}
+
+class DeleteAccountError extends ProfileState {
+  final Failure failure;
+
+  DeleteAccountError({required this.failure});
+}
+
 class ProfileError extends ProfileState {
   final Failure failure;
 
@@ -38,3 +46,4 @@ class ProfileError extends ProfileState {
 }
 
 class ProfileLoggedOut extends ProfileState {}
+

@@ -6,6 +6,8 @@ import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
 abstract class ProfileRepo {
+  Future<Either<Failure, void>> deleteAccount();
+
   Future<Either<Failure, ServiceProviderModel>> getHerafiData();
 
   Future<Either<Failure, ServiceProviderModel>> getHerafiById({

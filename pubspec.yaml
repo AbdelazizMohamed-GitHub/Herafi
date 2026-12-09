@@ -37,6 +37,8 @@ dependencies:
   firebase_core: ^4.15.2
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_map: ^8.3.2
   flutter_rating_bar: ^5.0.0

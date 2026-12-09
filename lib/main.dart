@@ -6,6 +6,8 @@ import 'package:herafi_app/core/app/herafi_app.dart';
 import 'package:herafi_app/core/app/utils/app_keys.dart';
 import 'package:herafi_app/firebase_options.dart';
 import 'package:herafi_app/observer.dart';
+import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
@@ -17,5 +19,11 @@ void main() async {
     publishableKey: AppKeys.supbaseApiKey,
   );
   setupServiceLocator();
-  runApp(const HerafiApp());
+  final prefs = await SharedPreferences.getInstance();
+  runApp(
+    BlocProvider(
+      create: (_) => SettingsCubit(prefs),
+      child: const HerafiApp(),
+    ),
+  );
 }

@@ -41,7 +41,10 @@ void setupServiceLocator() {
   );
   getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl());
   getIt.registerLazySingleton<ProfileRepo>(
-    () => ProfileRepoImpl(userService: getIt<UserService>()),
+    () => ProfileRepoImpl(
+      userService: getIt<UserService>(),
+      authService: getIt<AuthService>(),
+    ),
   );
 
   getIt.registerFactory<AuthCubit>(

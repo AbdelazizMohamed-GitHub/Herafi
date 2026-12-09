@@ -12,30 +12,32 @@ class CustomHerafiDataWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          CustomProfileHeaderWidget(serviceProvider: serviceProvider),
-          const SizedBox(height: 16),
-          CustomProfileDetailTileWidget(
-            icon: Icons.phone,
-            label: 'رقم الهاتف',
-            value: serviceProvider.phoneNumber,
-            ontap: () {},
-          ),
-          CustomProfileDetailTileWidget(
-            icon: serviceProvider.latitude != null && serviceProvider.longitude != null
-                ? (Icons.location_on)
-                : Icons.location_off,
-            label: 'الموقع',
-            value: serviceProvider.location?.trim().isNotEmpty == true
-                ? serviceProvider.location!
-                : serviceProvider.latitude != null && serviceProvider.longitude != null
-                ? 'تم تحديد الموقع على الخريطة'
-                : 'لا يوجد عنوان',
-            ontap: serviceProvider.latitude == null || serviceProvider.longitude == null
-                ? null
-                : () async {
+    return Column(
+      children: [
+        CustomProfileHeaderWidget(serviceProvider: serviceProvider),
+        const SizedBox(height: 16),
+        CustomProfileDetailTileWidget(
+          icon: Icons.phone,
+          label: 'رقم الهاتف',
+          value: serviceProvider.phoneNumber,
+          ontap: () {},
+        ),
+        CustomProfileDetailTileWidget(
+          icon: serviceProvider.latitude != null &&
+                  serviceProvider.longitude != null
+              ? Icons.location_on
+              : Icons.location_off,
+          label: 'الموقع',
+          value: serviceProvider.location?.trim().isNotEmpty == true
+              ? serviceProvider.location!
+              : serviceProvider.latitude != null &&
+                    serviceProvider.longitude != null
+              ? 'تم تحديد الموقع على الخريطة'
+              : 'لا يوجد عنوان',
+          ontap: serviceProvider.latitude == null ||
+                  serviceProvider.longitude == null
+              ? null
+              : () async {
                     final latitude = serviceProvider.latitude!;
                     final longitude = serviceProvider.longitude!;
                     final mapUrl = Uri.https('www.openstreetmap.org', '/', {
@@ -53,10 +55,9 @@ class CustomHerafiDataWidget extends StatelessWidget {
                         const SnackBar(content: Text('تعذر فتح الخريطة')),
                       );
                     }
-                  },
-          ),
-        ],
-      ),
+                },
+        ),
+      ],
     );
   }
 }

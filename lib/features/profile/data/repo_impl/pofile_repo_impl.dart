@@ -7,13 +7,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart'
     show ServiceProviderModel;
+import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 
 class ProfileRepoImpl implements ProfileRepo {
   final UserService userService;
-  ProfileRepoImpl({required this.userService});
+  final AuthService authService;
+  ProfileRepoImpl({required this.userService, required this.authService});
 
   Future<bool> _hasInternetConnection() async {
     try {
@@ -144,4 +146,21 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
+  @override
+  Future<Either<Failure, void>> deleteAccount() async {
+    if (!await _hasInternetConnection()) {
+      return const Left(Failure(message: 'No Internet Connection.'));
+    }
+    try {
+      await userService.deleteUserData();
+      await authService.deleteAccount();
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } on StateError catch (e) {
+      return Left(Failure(message: e.message));
+    } catch (_) {
+      return const Left(Failure(message: 'تعذر مسح الحساب'));
+    }
+  }
 }

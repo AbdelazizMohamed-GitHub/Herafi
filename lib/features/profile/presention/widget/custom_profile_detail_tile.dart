@@ -19,15 +19,16 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Card(
-      color: Colors.white,
+      color: scheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: HerafiColors.background,
+            color: scheme.primaryContainer,
           ),
           child: IconButton(onPressed: ontap, icon: Icon(icon, size: 30)),
         ),
@@ -37,7 +38,7 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           value,
           maxLines: 2,
-          style: HerafiStyles.text12BoldBlack,
+        style: Theme.of(context).textTheme.bodyMedium,
         ),
       ),
     );
