@@ -58,7 +58,7 @@ class _EmailSignUpBodyWidgetState extends State<EmailSignUpBodyWidget> {
             type: SnackBarType.error,
           );
         } else if (state is EmailAuthSuccess) {
-          context.go(HerafiRoutes.home);
+          context.go(HerafiRoutes.signUp, extra: state.user);
         }
       },
       builder: (context, state) {
@@ -153,7 +153,7 @@ class _EmailSignUpBodyWidgetState extends State<EmailSignUpBodyWidget> {
                   TextButton(
                     onPressed: isLoading
                         ? null
-                        : () => context.go(HerafiRoutes.signIn),
+                        : () => context.push(HerafiRoutes.signIn),
                     child: Text(context.l10n.emailSignUpSignIn),
                   ),
                 ],

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -277,37 +278,66 @@ class UserService {
       await SupabaseService().deleteImageByUrl(oldImageUrl);
     }
   }
-
   Future<void> deleteUserData() async {
-    final currentUser = FirebaseAuth.instance.currentUser;
-    if (currentUser == null) {
-      throw StateError('not_authenticated');
-    }
+  final currentUser = FirebaseAuth.instance.currentUser;
+  if (currentUser == null) {
+    throw StateError('not_authenticated');
+  }
 
-    final uid = currentUser.uid;
-    final userRef = _firestore.collection('users').doc(uid);
-    final snapshot = await userRef.get();
-    final imageUrl = snapshot.data()?['imageUrl'] as String?;
+  final uid = currentUser.uid;
+  final userRef = _firestore.collection('users').doc(uid);
+  final snapshot = await userRef.get();
+  final imageUrl = snapshot.data()?['imageUrl'] as String?;
 
-    if (imageUrl != null && imageUrl.isNotEmpty) {
-      await SupabaseService().deleteImageByUrl(imageUrl);
-    }
+  final ownReviews = await userRef.collection('reviews').get();
+  final submittedReviews = await _firestore
+      .collectionGroup('reviews')
+      .where('userId', isEqualTo: uid)
+      .get();
 
-    final ownReviews = await userRef.collection('reviews').get();
+  // Collect refs in a map to avoid deleting the same doc twice
+  final refsToDelete = <String, DocumentReference>{
+    for (final d in ownReviews.docs) d.reference.path: d.reference,
+    for (final d in submittedReviews.docs) d.reference.path: d.reference,
+  };
+
+  // Firestore batch limit is 500 operations, so commit in chunks
+  const chunkSize = 400;
+  final refs = refsToDelete.values.toList();
+  for (var i = 0; i < refs.length; i += chunkSize) {
     final batch = _firestore.batch();
-    for (final review in ownReviews.docs) {
-      batch.delete(review.reference);
+    for (final ref in refs.skip(i).take(chunkSize)) {
+      batch.delete(ref);
     }
-
-    final submittedReviews = await _firestore
-        .collectionGroup('reviews')
-        .where('userId', isEqualTo: uid)
-        .get();
-    for (final review in submittedReviews.docs) {
-      batch.delete(review.reference);
-    }
-
-    batch.delete(userRef);
     await batch.commit();
   }
+
+  await userRef.delete();
+
+  // Best effort: never let image deletion block account deletion
+  if (imageUrl != null && imageUrl.isNotEmpty) {
+    try {
+      await SupabaseService().deleteImageByUrl(imageUrl);
+    } catch (e) {
+      log('Skipping image deletion: $e');
+    }
+  }
+}
+
+Future<void> ensureUserDocument( {required UserEntity user}) async {
+  final ref = _firestore.collection('users').doc(user.uid);
+  final snap = await ref.get();
+
+  if (!snap.exists) {
+    await ref.set({
+      'uid': user.uid,
+      'name': user.name,
+      'email': user.email,
+      'imageUrl': user.photoUrl,
+      'createdAt': FieldValue.serverTimestamp(),
+      'profileCompleted': false,
+    });
+  }
+  // If it exists, do nothing: role, job, and phone stay untouched.
+}
 }

@@ -154,4 +154,12 @@ class AuthRepoImpl implements AuthRepo {
     }
     return Failure(code: fallbackCode);
   }
+
+  @override
+  Future<Either<Failure, void>> ensureUserDocument({required UserEntity user}) async {
+    return _guard<void>(
+      () => userService.ensureUserDocument(user: user),
+      FailureCode.saveUserData,
+    );
+  }
 }

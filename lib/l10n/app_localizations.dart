@@ -302,6 +302,12 @@ abstract class AppLocalizations {
   /// **'تعذر التحقق من بيانات الحساب'**
   String get failureAccountVerification;
 
+  /// No description provided for @failureRecentLoginRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأسباب أمنية، سجّل الدخول مرة أخرى قبل حذف حسابك'**
+  String get failureRecentLoginRequired;
+
   /// No description provided for @failurePermissionDenied.
   ///
   /// In ar, this message translates to:
@@ -763,6 +769,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انتهت الجلسة، سجّل الدخول مرة أخرى'**
   String get signUpSessionExpired;
+
+  /// No description provided for @signUpExitTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكتمل إنشاء حسابك'**
+  String get signUpExitTitle;
+
+  /// No description provided for @signUpExitMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك لم تكتمل بعد. هل تريد المتابعة وإكمال التسجيل؟'**
+  String get signUpExitMessage;
+
+  /// No description provided for @signUpExitContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة التسجيل'**
+  String get signUpExitContinue;
+
+  /// No description provided for @signUpExitCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء وتسجيل الخروج'**
+  String get signUpExitCancel;
 
   /// No description provided for @signUpCheckAuthFailed.
   ///

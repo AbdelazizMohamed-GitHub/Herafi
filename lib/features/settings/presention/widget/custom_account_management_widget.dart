@@ -62,8 +62,6 @@ class _CustomAccountManagementWidgetState
     try {
       await context.read<ProfileCubit>().deleteAccount();
 
-      // AccountDeleted / ProfileError بيتعاملوا معاهم الـ BlocListener.
-      // ده fallback لو الـ Cubit مطلعش حالة نهائية.
       if (mounted && _isDeleting) {
         Navigator.of(context, rootNavigator: true).pop();
         setState(() => _isDeleting = false);

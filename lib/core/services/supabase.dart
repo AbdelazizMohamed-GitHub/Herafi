@@ -33,6 +33,7 @@ class SupabaseService {
   }
 
   Future<void> deleteImageByUrl(String url) async {
+     if (!url.contains('/storage/v1/object/')) return;
     const bucket = 'users';
 
     final path = HerafiFunctions.extractStoragePath(url, bucket: bucket);

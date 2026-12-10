@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/app/di/service_locator.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
@@ -29,7 +30,11 @@ class SignInScreen extends StatelessWidget {
                   children: [
                     const EmailSignInBodyWidget(),
                     const SizedBox(height: 20),
-                    Text(context.l10n.commonOr, textAlign: TextAlign.center),
+                    Text(
+                      context.l10n.commonOr,
+                      style: HerafiStyles.text20Bold,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 8),
                     const CustomSignInBodyWidget(),
                   ],

@@ -118,6 +118,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failureAccountVerification => 'تعذر التحقق من بيانات الحساب';
 
   @override
+  String get failureRecentLoginRequired =>
+      'لأسباب أمنية، سجّل الدخول مرة أخرى قبل حذف حسابك';
+
+  @override
   String get failurePermissionDenied => 'ليس لديك صلاحية لتنفيذ هذا الإجراء';
 
   @override
@@ -356,6 +360,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signUpSessionExpired => 'انتهت الجلسة، سجّل الدخول مرة أخرى';
+
+  @override
+  String get signUpExitTitle => 'لم يكتمل إنشاء حسابك';
+
+  @override
+  String get signUpExitMessage =>
+      'بياناتك لم تكتمل بعد. هل تريد المتابعة وإكمال التسجيل؟';
+
+  @override
+  String get signUpExitContinue => 'متابعة التسجيل';
+
+  @override
+  String get signUpExitCancel => 'إلغاء وتسجيل الخروج';
 
   @override
   String get signUpCheckAuthFailed => 'تعذر التحقق من حالة تسجيل الدخول';

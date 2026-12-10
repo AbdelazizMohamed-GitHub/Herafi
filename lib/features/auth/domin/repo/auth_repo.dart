@@ -26,4 +26,5 @@ abstract class AuthRepo {
   Future<Either<Failure, void>> createAccount({
     required ServiceProviderModel herafi,
   });
+  Future<Either<Failure, void>> ensureUserDocument({required UserEntity user});
 }

@@ -120,6 +120,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not verify the account details';
 
   @override
+  String get failureRecentLoginRequired =>
+      'For security, sign in again before deleting your account';
+
+  @override
   String get failurePermissionDenied =>
       'You do not have permission to perform this action';
 
@@ -371,6 +375,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signUpSessionExpired =>
       'Your session expired. Please sign in again';
+
+  @override
+  String get signUpExitTitle => 'Your account isn\'t complete';
+
+  @override
+  String get signUpExitMessage =>
+      'Your details are not finished yet. Do you want to continue signing up?';
+
+  @override
+  String get signUpExitContinue => 'Continue';
+
+  @override
+  String get signUpExitCancel => 'Cancel and sign out';
 
   @override
   String get signUpCheckAuthFailed => 'Could not verify your sign-in status';

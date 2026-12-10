@@ -25,7 +25,7 @@ class CustomErrorWidget extends StatelessWidget {
             style: TextStyle(fontSize: 18, color: errorColor),
           ),
           SizedBox(height: 20),
-          ElevatedButton(
+          TextButton(
             onPressed: onRetry,
             child: Text(context.l10n.commonRetry),
           ),

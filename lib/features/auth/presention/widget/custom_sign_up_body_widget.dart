@@ -80,8 +80,9 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
   }
 
   Future<void> _goToSignIn() async {
+   
     await context.read<AuthCubit>().signOut();
-    if (mounted) context.go(HerafiRoutes.signIn);
+    if (mounted) context.push(HerafiRoutes.signIn);
   }
 
   @override
@@ -101,7 +102,10 @@ class _CustomSignUpBodyWidgetState extends State<CustomSignUpBodyWidget> {
             validator: (value) => AppValidate.name(value, context.l10n),
           ),
           const SizedBox(height: 12),
-          Text(context.l10n.signUpCategoryLabel, style: HerafiStyles.text16Bold),
+          Text(
+            context.l10n.signUpCategoryLabel,
+            style: HerafiStyles.text16Bold,
+          ),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,

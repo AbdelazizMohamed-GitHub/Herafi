@@ -102,12 +102,7 @@ class _EmailSignInBodyWidgetState extends State<EmailSignInBodyWidget> {
                       )
                     : Text(context.l10n.signInEmailSubmit),
               ),
-              TextButton(
-                onPressed: isLoading
-                    ? null
-                    : () => context.go(HerafiRoutes.emailSignUp),
-                child: Text(context.l10n.signInCreateAccountWithEmail),
-              ),
+            
             ],
           ),
         );

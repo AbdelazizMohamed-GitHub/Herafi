@@ -158,4 +158,10 @@ class _FakeAuthRepo implements AuthRepo {
 
   @override
   Future<Either<Failure, void>> signOut() async => const Right(null);
+
+  @override
+  Future<Either<Failure, void>> ensureUserDocument({required UserEntity user}) {
+    // TODO: implement ensureUserDocument
+    throw UnimplementedError();
+  }
 }

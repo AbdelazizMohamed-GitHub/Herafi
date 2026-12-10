@@ -21,10 +21,7 @@ import 'package:herafi_app/features/settings/presention/screen/settings_screen.d
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 final appRouter = GoRouter(
-  initialLocation: FirebaseAuth.instance.currentUser == null
-      ? HerafiRoutes.welcome
-      : HerafiRoutes.home,
-  //HerafiRoutes.checkAuth,
+  initialLocation: HerafiRoutes.checkAuth,
 
   routes: [
     GoRoute(
@@ -42,8 +39,20 @@ final appRouter = GoRouter(
     GoRoute(
       path: HerafiRoutes.signUp,
       builder: (context, state) {
-        final user = state.extra;
-        return SignUpScreen(user: user is UserEntity ? user : null);
+        final extra = state.extra;
+        final firebaseUser = FirebaseAuth.instance.currentUser;
+        final user = extra is UserEntity
+            ? extra
+            : firebaseUser == null
+            ? null
+            : UserEntity(
+                uid: firebaseUser.uid,
+                name: firebaseUser.displayName ?? '',
+                email: firebaseUser.email ?? '',
+                photoUrl: firebaseUser.photoURL,
+                createdAt: firebaseUser.metadata.creationTime,
+              );
+        return SignUpScreen(user: user);
       },
     ),
     GoRoute(
@@ -103,4 +112,7 @@ final appRouter = GoRouter(
       ],
     ),
   ],
+ 
+  
+  
 );

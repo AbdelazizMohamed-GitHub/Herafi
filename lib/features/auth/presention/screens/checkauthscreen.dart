@@ -61,11 +61,13 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
     );
 
     try {
-      final upsertResult = await authRepo.upsertGoogleUser(user: userEntity);
-      final upsertFailure = upsertResult.fold((failure) => failure, (_) => null);
-      if (upsertFailure != null) {
+      // Creates the user document only if it doesn't exist yet.
+      // Must never overwrite role / job / phoneNumber of an existing user.
+      final ensureResult = await authRepo.ensureUserDocument(user: userEntity);
+      final ensureFailure = ensureResult.fold((failure) => failure, (_) => null);
+      if (ensureFailure != null) {
         if (!mounted || checkId != _checkId) return;
-        setState(() => _failure = upsertFailure);
+        setState(() => _failure = ensureFailure);
         return;
       }
 
@@ -79,7 +81,7 @@ class _CheckAuthScreenState extends State<CheckAuthScreen> {
           extra: profileCompleted ? null : userEntity,
         ),
       );
-    } on Exception {
+    } catch (_) {
       if (!mounted || checkId != _checkId) return;
       setState(() => _failure = const Failure(code: FailureCode.network));
     }

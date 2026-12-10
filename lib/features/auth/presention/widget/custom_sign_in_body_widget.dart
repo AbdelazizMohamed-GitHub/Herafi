@@ -6,6 +6,7 @@ import 'package:herafi_app/core/app/theme/herafi_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/failure/failure_localization.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_state.dart';
@@ -36,12 +37,12 @@ class CustomSignInBodyWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              context.l10n.signInWithGoogle,
-              textAlign: TextAlign.center,
-              style: HerafiStyles.text20Bold,
-            ),
-            const SizedBox(height: 24),
+            // Text(
+            //   context.l10n.signInWithGoogle,
+            //   textAlign: TextAlign.center,
+            //   style: HerafiStyles.text20Bold,
+            // ),
+            const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: isLoading
                   ? null
@@ -54,7 +55,7 @@ class CustomSignInBodyWidget extends StatelessWidget {
                         color: AppColors.goldColor,
                       ),
                     )
-                  : const Icon(Icons.login),
+                  : Image.asset(AppImage.google),
               label: Text(
                 isLoading
                     ? context.l10n.signInLoading
