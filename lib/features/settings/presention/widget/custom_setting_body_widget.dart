@@ -21,7 +21,7 @@ class CustomSettingsBodyWidget extends StatelessWidget {
           const SizedBox(height: 12),
           const CustomProfileSettingsSection(),
           const SizedBox(height: 28),
-           isCustomer?  const SizedBox.shrink():const CustomAccountManagementWidget(),
+           isCustomer?  const SizedBox.shrink():CustomAccountManagementWidget(),
           const SizedBox(height: 32),
         ],
       ),

@@ -22,7 +22,7 @@ class CustomAccountManagementWidget extends StatefulWidget {
 
 class _CustomAccountManagementWidgetState
     extends State<CustomAccountManagementWidget> {
-  bool _isDeleting = false;
+  bool _isLoadingDialogShown = false;
 
   Future<void> _confirmDeleteAccount() async {
     final confirmed = await showDialog<bool>(
@@ -47,55 +47,37 @@ class _CustomAccountManagementWidgetState
     );
 
     if (confirmed != true || !mounted) return;
+    context.read<ProfileCubit>().deleteAccount();
+  }
 
-    setState(() => _isDeleting = true);
-
+  void _showLoadingDialog() {
+    if (_isLoadingDialogShown) return;
+    _isLoadingDialogShown = true;
     showDialog<void>(
       context: context,
       barrierDismissible: false,
+      useRootNavigator: true,
       builder: (_) => const PopScope(
         canPop: false,
         child: Center(child: CustomLoadingWidget()),
       ),
     );
+  }
 
-    try {
-      await context.read<ProfileCubit>().deleteAccount();
-
-      if (mounted && _isDeleting) {
-        Navigator.of(context, rootNavigator: true).pop();
-        setState(() => _isDeleting = false);
-      }
-    } catch (_) {
-      if (!mounted) return;
-
-      if (_isDeleting) {
-        Navigator.of(context, rootNavigator: true).pop();
-        setState(() => _isDeleting = false);
-      }
-
-      CustomSnackBarWidget.showToast(
-        message: context.l10n.settingsDeleteFailed,
-        type: SnackBarType.error,
-      );
-    }
+  void _hideLoadingDialog() {
+    if (!_isLoadingDialogShown) return;
+    _isLoadingDialogShown = false;
+    Navigator.of(context, rootNavigator: true).pop();
   }
 
   void _handleProfileState(BuildContext context, ProfileState state) {
-    if (state is AccountDeleted) {
-      if (_isDeleting) {
-        _isDeleting = false;
-        Navigator.of(context, rootNavigator: true).pop();
-      }
+    if (state is AccountDeletLoading) {
+      _showLoadingDialog();
+    } else if (state is AccountDeleted) {
+      _hideLoadingDialog();
       context.go(HerafiRoutes.welcome);
-      return;
-    }
-
-    if (state is ProfileError) {
-      if (_isDeleting) {
-        _isDeleting = false;
-        Navigator.of(context, rootNavigator: true).pop();
-      }
+    } else if (state is ProfileError) {
+      _hideLoadingDialog();
       CustomSnackBarWidget.showToast(
         message: state.failure.localizedMessage(context),
         type: SnackBarType.error,
@@ -112,8 +94,14 @@ class _CustomAccountManagementWidgetState
   @override
   Widget build(BuildContext context) {
     final errorColor = Theme.of(context).colorScheme.error;
+    final isDeleting =
+        context.select<ProfileCubit, bool>((c) => c.state is AccountDeletLoading);
 
     return BlocListener<ProfileCubit, ProfileState>(
+      listenWhen: (prev, curr) =>
+          curr is AccountDeletLoading ||
+          curr is AccountDeleted ||
+          curr is ProfileError,
       listener: _handleProfileState,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,14 +113,14 @@ class _CustomAccountManagementWidgetState
           const SizedBox(height: 16),
           CustomButton(
             icon: Icons.logout,
-            onPressed: _isDeleting ? null : _logout,
+            onPressed: isDeleting ? null : _logout,
             text: context.l10n.settingsLogout,
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
           ),
           const SizedBox(height: 20),
           OutlinedButton.icon(
-            onPressed: _isDeleting ? null : _confirmDeleteAccount,
+            onPressed: isDeleting ? null : _confirmDeleteAccount,
             icon: Icon(Icons.delete_forever, color: errorColor),
             label: Text(
               context.l10n.settingsDeleteAccount,

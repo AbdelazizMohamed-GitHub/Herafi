@@ -31,6 +31,7 @@ class AddReviewLoading extends ProfileState {}
 
 class AddReviewSuccess extends ProfileState {}
 
+class AccountDeletLoading extends ProfileState {}
 class AccountDeleted extends ProfileState {}
 
 class DeleteAccountError extends ProfileState {

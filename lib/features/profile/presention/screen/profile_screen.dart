@@ -46,17 +46,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: const Icon(Icons.arrow_back_ios),
           ),
           actions: [
-            IconButton(
-              onPressed: () {
-                context.push(HerafiRoutes.settings, extra: false);
-              },
-              icon: const Icon(
-                Icons.settings_outlined,
-                color: Colors.white,
-                size: 26,
-              ),
-              tooltip: context.l10n.profileSettingsTooltip,
-            ),
+            isCurrentUser
+                ? IconButton(
+                    onPressed: () {
+                      context.push(HerafiRoutes.settings, extra: false);
+                    },
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                    tooltip: context.l10n.profileSettingsTooltip,
+                  )
+                : SizedBox(),
           ],
         ),
         body: isCurrentUser

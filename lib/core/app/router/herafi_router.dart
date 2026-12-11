@@ -10,7 +10,6 @@ import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/email_sign_up_screen.dart';
-import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
@@ -39,20 +38,9 @@ final appRouter = GoRouter(
     GoRoute(
       path: HerafiRoutes.signUp,
       builder: (context, state) {
-        final extra = state.extra;
-        final firebaseUser = FirebaseAuth.instance.currentUser;
-        final user = extra is UserEntity
-            ? extra
-            : firebaseUser == null
-            ? null
-            : UserEntity(
-                uid: firebaseUser.uid,
-                name: firebaseUser.displayName ?? '',
-                email: firebaseUser.email ?? '',
-                photoUrl: firebaseUser.photoURL,
-                createdAt: firebaseUser.metadata.creationTime,
-              );
-        return SignUpScreen(user: user);
+       
+       
+        return SignUpScreen();
       },
     ),
     GoRoute(

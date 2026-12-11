@@ -154,7 +154,7 @@ class ProfileRepoImpl implements ProfileRepo {
     }
     try {
       await userService.deleteUserData();
-      await authService.deleteAccount();
+    
       return const Right(null);
     } on FirebaseAuthException catch (e, stackTrace) {
       developer.log(

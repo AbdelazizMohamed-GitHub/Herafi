@@ -278,66 +278,116 @@ class UserService {
       await SupabaseService().deleteImageByUrl(oldImageUrl);
     }
   }
+
   Future<void> deleteUserData() async {
-  final currentUser = FirebaseAuth.instance.currentUser;
-  if (currentUser == null) {
-    throw StateError('not_authenticated');
-  }
+      await FirebaseAuth.instance.authStateChanges().first;
 
-  final uid = currentUser.uid;
-  final userRef = _firestore.collection('users').doc(uid);
-  final snapshot = await userRef.get();
-  final imageUrl = snapshot.data()?['imageUrl'] as String?;
-
-  final ownReviews = await userRef.collection('reviews').get();
-  final submittedReviews = await _firestore
-      .collectionGroup('reviews')
-      .where('userId', isEqualTo: uid)
-      .get();
-
-  // Collect refs in a map to avoid deleting the same doc twice
-  final refsToDelete = <String, DocumentReference>{
-    for (final d in ownReviews.docs) d.reference.path: d.reference,
-    for (final d in submittedReviews.docs) d.reference.path: d.reference,
-  };
-
-  // Firestore batch limit is 500 operations, so commit in chunks
-  const chunkSize = 400;
-  final refs = refsToDelete.values.toList();
-  for (var i = 0; i < refs.length; i += chunkSize) {
-    final batch = _firestore.batch();
-    for (final ref in refs.skip(i).take(chunkSize)) {
-      batch.delete(ref);
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) {
+      throw StateError('not_authenticated');
     }
-    await batch.commit();
+
+    final uid = currentUser.uid;
+    final userRef = _firestore.collection('users').doc(uid);
+
+    // 1) اقرأ رابط الصورة قبل أي حذف
+    final snapshot = await userRef.get();
+    if (!snapshot.exists) {
+      await _deleteAuthAccount(currentUser);
+      return;
+    }
+    final imageUrl = snapshot.data()?['imageUrl'] as String?;
+
+    // 2) اجمع المراجع المطلوب حذفها
+    final refsToDelete = <String, DocumentReference>{};
+
+    // 2a) المراجعات المكتوبة في أي مكان (collection group)
+    final submittedReviews = await _firestore
+        .collectionGroup('reviews')
+        .where('userId', isEqualTo: uid)
+        .get();
+    for (final d in submittedReviews.docs) {
+      refsToDelete[d.reference.path] = d.reference;
+    }
+
+    // 2b) المراجعات الموجودة تحت users/{uid}/reviews
+    final ownReviews = await userRef.collection('reviews').get();
+    for (final d in ownReviews.docs) {
+      refsToDelete[d.reference.path] = d.reference;
+
+      // لو فيه nested subcollections داخل كل مراجعة، احذفها أيضًا
+      // (اختياري – عدّل الأسماء حسب مشروعك)
+      for (final nestedName in ['comments', 'attachments']) {
+        final nested = await d.reference.collection(nestedName).get();
+        for (final nd in nested.docs) {
+          refsToDelete[nd.reference.path] = nd.reference;
+        }
+      }
+    }
+
+    // 2c) أي subcollections أخرى معروفة مسبقًا – أضفها هنا صراحةً
+    // مثال: إذا كان لديك "favorites" و"notifications" تحت users/{uid}
+    // for (final name in ['favorites', 'notifications']) {
+    //   final col = await userRef.collection(name).get();
+    //   for (final d in col.docs) {
+    //     refsToDelete[d.reference.path] = d.reference;
+    //   }
+    // }
+
+    // 3) الحذف على دفعات (batch limit = 500)
+    const chunkSize = 400;
+    final refs = refsToDelete.values.toList();
+    for (var i = 0; i < refs.length; i += chunkSize) {
+      final batch = _firestore.batch();
+      for (final ref in refs.skip(i).take(chunkSize)) {
+        batch.delete(ref);
+      }
+      await batch.commit();
+    }
+
+    // 4) حذف وثيقة المستخدم نفسها
+    await userRef.delete();
+
+    // 5) Best effort: حذف الصورة من Supabase
+    if (imageUrl != null && imageUrl.isNotEmpty) {
+      try {
+        await SupabaseService().deleteImageByUrl(imageUrl);
+      } catch (e) {
+        log('Skipping image deletion: $e');
+      }
+    }
+
+    // 6) حذف حساب Firebase Auth
+    await _deleteAuthAccount(currentUser);
   }
 
-  await userRef.delete();
-
-  // Best effort: never let image deletion block account deletion
-  if (imageUrl != null && imageUrl.isNotEmpty) {
+  Future<void> _deleteAuthAccount(User currentUser) async {
     try {
-      await SupabaseService().deleteImageByUrl(imageUrl);
-    } catch (e) {
-      log('Skipping image deletion: $e');
+      await currentUser.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        throw StateError('requires_recent_login');
+      }
+      rethrow;
     }
   }
-}
 
-Future<void> ensureUserDocument( {required UserEntity user}) async {
-  final ref = _firestore.collection('users').doc(user.uid);
-  final snap = await ref.get();
+  Future<void> ensureUserDocument({required UserEntity user}) async {
+    final ref = _firestore.collection('users').doc(user.uid);
 
-  if (!snap.exists) {
-    await ref.set({
-      'uid': user.uid,
-      'name': user.name,
-      'email': user.email,
-      'imageUrl': user.photoUrl,
-      'createdAt': FieldValue.serverTimestamp(),
-      'profileCompleted': false,
+    // نستخدم transaction لتفادي race condition لو أكتر من نداء اشتغل في نفس الوقت
+    await _firestore.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (snap.exists) return; // موجود بالفعل — سيب role/job/phone كما هي
+
+      tx.set(ref, {
+        'uid': user.uid,
+        'name': user.name,
+        'email': user.email,
+        'imageUrl': user.photoUrl,
+        'createdAt': FieldValue.serverTimestamp(),
+        'profileCompleted': false,
+      });
     });
   }
-  // If it exists, do nothing: role, job, and phone stay untouched.
-}
 }
