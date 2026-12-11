@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
@@ -24,7 +26,7 @@ final getIt = GetIt.instance;
 void setupServiceLocator() {
   getIt.registerLazySingleton<GoogleSignIn>(() => GoogleSignIn.instance);
   getIt.registerLazySingleton<AuthService>(
-    () => AuthService(googleSignIn: getIt<GoogleSignIn>()),
+    () => AuthService(googleSignIn: getIt<GoogleSignIn>(), auth: FirebaseAuth.instance, firestore: FirebaseFirestore.instance),
   );
   getIt.registerLazySingleton<UserService>(() => UserService());
   getIt.registerLazySingleton<HerfaService>(() => HerfaService());

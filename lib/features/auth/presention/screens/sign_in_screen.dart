@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/features/auth/presention/cubits/auth_cubit.dart';
 import 'package:herafi_app/features/auth/presention/widget/auth_appbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_sign_in_body_widget.dart';

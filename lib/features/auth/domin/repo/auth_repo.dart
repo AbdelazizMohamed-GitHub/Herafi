@@ -1,30 +1,39 @@
 import 'package:dartz/dartz.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
+import 'package:herafi_app/core/app/model/user_model.dart';
 
 abstract class AuthRepo {
-  Future<Either<Failure, UserEntity>> signInWithGoogle();
-
-  Future<Either<Failure, UserEntity>> signUpWithEmailAndPassword({
-    required String name,
+  // ---------- Sign up ----------
+  Future<Either<Failure, void>> createUserAccountWithEmailAndPassword({
+    required UserModel user,
     required String email,
     required String password,
   });
 
-  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword({
+  Future<Either<Failure, void>> createServiceProviderAccountWithEmailAndPassword({
+    required ServiceProviderModel provider,
     required String email,
     required String password,
   });
 
-  Future<Either<Failure, void>> upsertGoogleUser({required UserEntity user});
+  Future<Either<Failure, void>> createUserAccountWithGoogle({UserModel? user});
 
-  Future<Either<Failure, bool>> checkProfileCompleted();
+  Future<Either<Failure, void>> createServiceProviderAccountWithGoogle({
+    required ServiceProviderModel provider,
+  });
+
+  // ---------- Login ----------
+  /// returns uid
+  Future<Either<Failure, String>> loginWithEmailAndPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<Either<Failure, ({String uid, bool isNewUser})>> loginWithGoogle();
+
+  // ---------- Account ----------
+  Future<Either<Failure, void>> deleteAccount();
 
   Future<Either<Failure, void>> signOut();
-
-  Future<Either<Failure, void>> createAccount({
-    required ServiceProviderModel herafi,
-  });
-  Future<Either<Failure, void>> ensureUserDocument({required UserEntity user});
 }

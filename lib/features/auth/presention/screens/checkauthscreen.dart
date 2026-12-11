@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/failure/failure_localization.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';

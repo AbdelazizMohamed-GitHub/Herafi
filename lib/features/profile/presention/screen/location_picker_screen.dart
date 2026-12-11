@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:herafi_app/core/app/di/service_locator.dart';
+import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
 import 'package:herafi_app/core/app/utils/l10n_extension.dart';
