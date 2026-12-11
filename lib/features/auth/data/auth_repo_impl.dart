@@ -1,165 +1,149 @@
-import 'dart:async';
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
-import 'package:herafi_app/core/services/user_service.dart';
-import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 
 class AuthRepoImpl implements AuthRepo {
-  AuthRepoImpl({required this.authService, required this.userService});
+  AuthRepoImpl({required this.authService});
 
   final AuthService authService;
-  final UserService userService;
+
+  // ---------- Sign up ----------
+  @override
+  Future<Either<Failure, void>> createUserAccountWithEmailAndPassword({
+    required UserModel user,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      await authService.createUserAccountWithEmailAndPassword(
+        user: user,
+        email: email,
+        password: password,
+      );
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
 
   @override
-  Future<Either<Failure, UserEntity>> signInWithGoogle() async {
+  Future<Either<Failure, void>>
+      createServiceProviderAccountWithEmailAndPassword({
+    required ServiceProviderModel provider,
+    required String email,
+    required String password,
+  }) async {
     try {
-      final credential = await authService.signInWithGoogle();
-      final firebaseUser = credential.user;
-      if (firebaseUser == null) {
+      await authService.createServiceProviderAccountWithEmailAndPassword(
+        provider: provider,
+        email: email,
+        password: password,
+      );
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> createUserAccountWithGoogle({
+    UserModel? user,
+  }) async {
+    try {
+      await authService.createUserAccountWithGoogle(user: user);
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> createServiceProviderAccountWithGoogle({
+    required ServiceProviderModel provider,
+  }) async {
+    try {
+      await authService.createServiceProviderAccountWithGoogle(
+        provider: provider,
+      );
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  // ---------- Login ----------
+  @override
+  Future<Either<Failure, String>> loginWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final user = await authService.loginWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return Right(user.uid);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ({String uid, bool isNewUser})>>
+      loginWithGoogle() async {
+    try {
+      final credential = await authService.loginWithGoogle();
+      final user = credential.user;
+      if (user == null) {
         return const Left(Failure(code: FailureCode.googleUserData));
       }
-
-      return Right(
-        UserEntity(
-          uid: firebaseUser.uid,
-          name: firebaseUser.displayName ?? '',
-          email: firebaseUser.email ?? '',
-          photoUrl: firebaseUser.photoURL,
-          createdAt: firebaseUser.metadata.creationTime,
-        ),
-      );
-    } on GoogleSignInException catch (e) {
-      debugPrint('GoogleSignInException: ${e.code}');
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        return const Left(GoogleSignInCancelledFailure());
-      }
-      return const Left(Failure(code: FailureCode.googleSignIn));
+      return Right((
+        uid: user.uid,
+        isNewUser: credential.additionalUserInfo?.isNewUser ?? false,
+      ));
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(_mapError(e, FailureCode.googleSignIn));
+      return Left(Failure(message: e.toString()));
     }
   }
 
+  // ---------- Account ----------
   @override
-  Future<Either<Failure, UserEntity>> signUpWithEmailAndPassword({
-    required String name,
-    required String email,
-    required String password,
-  }) async {
+  Future<Either<Failure, void>> deleteAccount() async {
     try {
-      final credential = await authService.signUpWithEmailAndPassword(
-        name: name,
-        email: email,
-        password: password,
-      );
-      final firebaseUser = credential.user;
-      if (firebaseUser == null) {
-        return const Left(Failure(code: FailureCode.userNotFound));
-      }
-
-      final user = UserEntity(
-        uid: firebaseUser.uid,
-        name: name.trim(),
-        email: firebaseUser.email ?? email.trim(),
-        photoUrl: firebaseUser.photoURL,
-        createdAt: firebaseUser.metadata.creationTime,
-      );
-      await userService.upsertUser(user: user);
-      return Right(user);
+      await authService.deleteAccount();
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(_mapError(e, FailureCode.saveUserData));
+      return Left(Failure(message: e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, UserEntity>> signInWithEmailAndPassword({
-    required String email,
-    required String password,
-  }) async {
+  Future<Either<Failure, void>> signOut() async {
     try {
-      final credential = await authService.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      final firebaseUser = credential.user;
-      if (firebaseUser == null) {
-        return const Left(Failure(code: FailureCode.userNotFound));
-      }
-
-      return Right(
-        UserEntity(
-          uid: firebaseUser.uid,
-          name: firebaseUser.displayName ?? '',
-          email: firebaseUser.email ?? email.trim(),
-          photoUrl: firebaseUser.photoURL,
-          createdAt: firebaseUser.metadata.creationTime,
-        ),
-      );
+      await authService.signOut();
+      return const Right(null);
+    } on FirebaseException catch (e) {
+      return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(_mapError(e, FailureCode.userNotFound));
+      return Left(Failure(message: e.toString()));
     }
-  }
-
-  @override
-  Future<Either<Failure, void>> upsertGoogleUser({required UserEntity user}) =>
-      _guard<void>(
-        () => userService.upsertGoogleUser(user: user),
-        FailureCode.saveGoogleData,
-      );
-
-  @override
-  Future<Either<Failure, bool>> checkProfileCompleted() =>
-      _guard<bool>(userService.checkProfileCompleted, FailureCode.checkProfile);
-
-  @override
-  Future<Either<Failure, void>> signOut() =>
-      _guard<void>(authService.signOut, FailureCode.signOut);
-
-  @override
-  Future<Either<Failure, void>> createAccount({
-    required ServiceProviderModel herafi,
-  }) => _guard<void>(
-    () => userService.createUserProfile(herafi: herafi),
-    FailureCode.saveProfile,
-  );
-
-  Future<Either<Failure, T>> _guard<T>(
-    Future<T> Function() action,
-    FailureCode fallbackCode,
-  ) async {
-    try {
-      return Right(await action());
-    } catch (e) {
-      return Left(_mapError(e, fallbackCode));
-    }
-  }
-
-  Failure _mapError(Object e, FailureCode fallbackCode) {
-    debugPrint('AuthRepo error: $e');
-
-    if (e is FirebaseException) return Failure.fromCode(e.code);
-    if (e is TimeoutException || e is SocketException || e is HttpException) {
-      return const Failure(code: FailureCode.network);
-    }
-    if (e is StateError) {
-      final failure = Failure.fromCode(e.message);
-      if (failure.code != FailureCode.unknown) return failure;
-    }
-    return Failure(code: fallbackCode);
-  }
-
-  @override
-  Future<Either<Failure, void>> ensureUserDocument({required UserEntity user}) async {
-    return _guard<void>(
-      () => userService.ensureUserDocument(user: user),
-      FailureCode.saveUserData,
-    );
   }
 }

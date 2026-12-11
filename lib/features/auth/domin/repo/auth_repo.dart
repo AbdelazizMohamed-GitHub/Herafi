@@ -25,12 +25,12 @@ abstract class AuthRepo {
 
   // ---------- Login ----------
   /// returns uid
-  Future<Either<Failure, String>> loginWithEmailAndPassword({
+  Future<Either<Failure, void>> loginWithEmailAndPassword({
     required String email,
     required String password,
   });
 
-  Future<Either<Failure, ({String uid, bool isNewUser})>> loginWithGoogle();
+  Future<Either<Failure, void>> loginWithGoogle();
 
   // ---------- Account ----------
   Future<Either<Failure, void>> deleteAccount();
