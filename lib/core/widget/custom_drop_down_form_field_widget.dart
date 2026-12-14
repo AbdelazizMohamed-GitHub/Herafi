@@ -27,7 +27,7 @@ class CustomDropdownFormField extends StatelessWidget {
       initialValue: initialValue,
 
       decoration: InputDecoration(hintText: 'اختر تخصصك'),
-      items: categoryOptions.map((category) {
+      items: categoryOptions.skip(1).map((category) {
         return DropdownMenuItem<String>(
           value: category.name,
           child: Text(category.name),

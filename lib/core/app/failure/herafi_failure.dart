@@ -85,6 +85,7 @@ class Failure {
         return const Failure(code: FailureCode.alreadyExists);
 
       case 'cancelled':
+      case 'google-sign-in-cancelled':
       case 'web-context-cancelled':
       case 'cancelled-popup-request':
       case 'popup-closed-by-user':
