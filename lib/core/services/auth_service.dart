@@ -136,13 +136,6 @@ Future<void> createServiceProviderAccountWithGoogle({
       collection: 'service_providers',
       did: uid,
       data: provider
-          .copyWith(
-            id: uid,
-            name: provider.name.isNotEmpty
-                ? provider.name
-                : (firebaseUser.displayName ?? ''),
-            createdAt: DateTime.now(),
-          )
           ,
     );
   } on GoogleSignInException catch (e) {

@@ -17,7 +17,7 @@ class HomeRepoImpl implements HomeRepo {
   }) async {
     try {
       final list = await herfaService.getCategoryList(
-        role: sector.role,
+        role: ServiceProviderRole.serviceProvider,
         category: category,
       );
       return Right(list);

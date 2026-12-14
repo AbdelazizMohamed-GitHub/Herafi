@@ -1,4 +1,4 @@
-enum ServiceProviderRole { herafi, doctor, trasport, user }
+enum ServiceProviderRole { serviceProvider, user }
 
 class ServiceProviderModel {
   final String id;
@@ -17,7 +17,7 @@ class ServiceProviderModel {
   const ServiceProviderModel({
     required this.id,
     required this.name,
-    this.role = ServiceProviderRole.herafi,
+    this.role = ServiceProviderRole.serviceProvider,
     this.jobTitle,
     this.location,
     this.latitude,
@@ -90,7 +90,7 @@ class ServiceProviderModel {
       name: map['name'] ?? '',
       role: ServiceProviderRole.values.firstWhere(
         (e) => e.name == map['role'],
-        orElse: () => ServiceProviderRole.herafi,
+        orElse: () => ServiceProviderRole.serviceProvider,
       ),
       jobTitle: List<String>.from(map['jobTitle'] ?? []),
       location: map['location'] as String?,
@@ -108,7 +108,7 @@ class ServiceProviderModel {
   static ServiceProviderModel fake() => ServiceProviderModel(
     id: '1',
     name: 'Abdelaziz Mohamed',
-    role: ServiceProviderRole.herafi,
+    role: ServiceProviderRole.serviceProvider,
     jobTitle: ['Flutter Dev'],
     location: 'Elshomot, banha ,Qlubia',
     latitude: 37.7749,

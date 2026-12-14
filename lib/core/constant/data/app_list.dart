@@ -14,14 +14,8 @@ extension SectorX on Sector {
   };
    
 }
-extension Sectory on Sector {
-  ServiceProviderRole get role => switch (this) {
-        Sector.herafi => ServiceProviderRole.herafi,
-        Sector.doctor => ServiceProviderRole.doctor,
-        Sector.trasport => ServiceProviderRole.trasport,
-      
-      };
-}
+
+
 
 class AppList {
   static List<ServiceCategoryModel> serviceList = [

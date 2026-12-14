@@ -43,16 +43,9 @@ class _CustomEditProfileBodyWidgetState
   void initState() {
     super.initState();
 
-    _jobCategories = switch (widget.herafi.role) {
-      ServiceProviderRole.herafi => AppList.herafiList.skip(1).toList(),
-      ServiceProviderRole.doctor => AppList.doctorList
-          .where((category) => category.name != 'الكل')
-          .toList(),
-      ServiceProviderRole.trasport => AppList.trasportList,
+     
 
-      ServiceProviderRole.user => const [],
-    };
-
+  
     if (_hasProfessionalRole) {
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
