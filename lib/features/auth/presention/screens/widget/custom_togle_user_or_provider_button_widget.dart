@@ -37,7 +37,7 @@ class CustomTogleUserOrProviderButtonWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: const Text('متجر'),
+            child: const Text('مقدم خدمة'),
           ),
         ),
         const SizedBox(width: 8),

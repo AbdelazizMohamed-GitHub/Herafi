@@ -32,6 +32,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is EmailAndPasswordSignUpSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
+                print('Error ${state.failure.message.toString()}');
                 CustomSnackBarWidget.showToast(
                   message: state.failure.message.toString(),
                 );
@@ -43,6 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is GoogleSignUpSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is GoogleFailure) {
+                   print('Error ${state.failure.message.toString()}');
                 CustomSnackBarWidget.showToast(
                   message: state.failure.message.toString(),
                 );
@@ -58,7 +60,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     emailState is EmailAndPasswordLoading ||
                     googleState is GoogleLoading;
 
-                return CustomSignUpBody(isLoading: isLoading,);
+                return CustomSignUpBody(isLoading: isLoading);
               },
             );
           },

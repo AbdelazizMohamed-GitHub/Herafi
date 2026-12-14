@@ -20,7 +20,7 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
       listener: (context, state) {
         if (state is ProfileError) {
           CustomSnackBarWidget.showToast(
-            message: state.failure.userMessage(),
+            message: state.failure.message.toString(),
             type: SnackBarType.error,
           );
         }

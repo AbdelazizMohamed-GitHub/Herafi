@@ -80,7 +80,7 @@ class _CustomAccountManagementWidgetState
     } else if (state is ProfileError) {
       _hideLoadingDialog();
       CustomSnackBarWidget.showToast(
-        message: state.failure.userMessage(),
+        message: state.failure.message.toString(),
         type: SnackBarType.error,
       );
     }

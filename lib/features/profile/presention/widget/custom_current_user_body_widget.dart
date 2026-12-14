@@ -69,13 +69,13 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
         }
         if (state is ProfileError) {
           CustomSnackBarWidget.showToast(
-            message: state.failure.userMessage(),
+            message: state.failure.message.toString(),
             type: SnackBarType.error,
           );
         }
         if (state is DeleteAccountError) {
           CustomSnackBarWidget.showToast(
-            message: state.failure.userMessage(),
+            message: state.failure.message.toString(),
             type: SnackBarType.error,
           );
         }
@@ -87,7 +87,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
 
         if (state is ProfileError) {
           return CustomErrorWidget(
-            errorMessage: state.failure.userMessage(),
+            errorMessage: state.failure.message.toString(),
             onRetry: () => context.read<ProfileCubit>().getHerafiData(),
           );
         }

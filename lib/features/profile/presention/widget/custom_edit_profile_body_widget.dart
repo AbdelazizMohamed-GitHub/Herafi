@@ -202,7 +202,7 @@ class _CustomEditProfileBodyWidgetState
                 });
                 CustomSnackBarWidget.show(
                   context,
-                  message: state.failure.userMessage(),
+                  message: state.failure.message.toString(),
                   type: SnackBarType.error,
                 );
               } else if (state is UpdateProfileDataLoading) {

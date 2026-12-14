@@ -77,23 +77,28 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
           AbsorbPointer(
             absorbing: isLoading,
             child: CustomTogleUserOrProviderButtonWidget(
-              selectedRole: true,
+              selectedRole: isServiceProvider,
               onChanged: (isProvider) {
                 setState(() => isServiceProvider = isProvider);
               },
             ),
           ),
+          SizedBox(height: 12),
           if (isServiceProvider) ...[
             CustomServiceProviderBody(
               selectedSector: selectedSector,
               onSectorChanged: (val) {
-                selectedSector = val;
+                setState(() {
+                  selectedSector = val;
+                  selectCategory = null;
+                });
               },
               onCategoryChanged: (categ) {
                 selectCategory = categ;
               },
             ),
           ],
+          SizedBox(height: 20),
           CustomButton(
             onPressed: () async {
               if (formKey.currentState!.validate()) {

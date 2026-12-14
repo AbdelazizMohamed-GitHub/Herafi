@@ -68,7 +68,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
         if (state is ProfileError) {
           CustomSnackBarWidget.show(
             context,
-            message: state.failure.userMessage(),
+            message: state.failure.message.toString(),
             type: SnackBarType.error,
           );
         }

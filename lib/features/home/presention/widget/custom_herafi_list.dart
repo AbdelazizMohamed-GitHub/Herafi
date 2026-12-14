@@ -21,7 +21,7 @@ class CustomHerafiList extends StatelessWidget {
 
         if (state is HomeError) {
           return CustomErrorWidget(
-            errorMessage: state.failure.userMessage(),
+            errorMessage: state.failure.message.toString(),
             onRetry: () => context.read<HomeCubit>().getHomeData(),
           );
         }
