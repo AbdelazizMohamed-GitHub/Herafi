@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
@@ -6,10 +5,7 @@ import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/animation.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
-import 'package:herafi_app/features/auth/presention/screens/checkauthscreen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
-import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
-import 'package:herafi_app/features/auth/presention/screens/email_sign_up_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
@@ -20,13 +16,9 @@ import 'package:herafi_app/features/settings/presention/screen/settings_screen.d
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 final appRouter = GoRouter(
-  initialLocation: HerafiRoutes.checkAuth,
+  initialLocation: HerafiRoutes.signIn,
 
   routes: [
-    GoRoute(
-      path: HerafiRoutes.checkAuth,
-      builder: (context, state) => const CheckAuthScreen(),
-    ),
     GoRoute(
       path: HerafiRoutes.welcome,
       builder: (context, state) => const WelcomeScreen(),
@@ -35,18 +27,13 @@ final appRouter = GoRouter(
       path: HerafiRoutes.signIn,
       builder: (context, state) => const SignInScreen(),
     ),
-    GoRoute(
-      path: HerafiRoutes.signUp,
-      builder: (context, state) {
-       
-       
-        return SignUpScreen();
-      },
-    ),
-    GoRoute(
-      path: HerafiRoutes.emailSignUp,
-      builder: (context, state) => const EmailSignUpScreen(),
-    ),
+    // GoRoute(
+    //   path: HerafiRoutes.signUp,
+    //   builder: (context, state) {
+
+    //     return SignUpScreen();
+    //   },
+    // ),
     GoRoute(
       path: HerafiRoutes.home,
       builder: (context, state) => const HomeScreen(),
@@ -100,7 +87,4 @@ final appRouter = GoRouter(
       ],
     ),
   ],
- 
-  
-  
 );

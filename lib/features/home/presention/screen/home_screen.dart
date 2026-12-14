@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_category_list.dart';
@@ -57,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
           ],
-          title: Text(context.l10n.homeTitle),
+          title: Text('الرئيسية'),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +66,7 @@ class HomeScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Text(
-                context.l10n.homeCategoriesTitle,
+                'التصنيفات',
                 style: HerafiStyles.text20Bold,
               ),
             ),

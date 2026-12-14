@@ -3,7 +3,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -87,7 +86,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.profileSelectLocationTitle),
+        title: Text('حدد موقع الحرفي'),
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
           icon: const Icon(Icons.arrow_back_ios),
@@ -143,7 +142,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                   end: 12,
                   child: FloatingActionButton.extended(
                     heroTag: 'current-location',
-                    tooltip: context.l10n.profileCurrentLocationTooltip,
+                    tooltip: 'موقعي الحالي',
                     onPressed: _isLocating ? null : _useCurrentLocation,
                     icon: _isLocating
                         ? const SizedBox(
@@ -152,7 +151,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.my_location),
-                    label: Text(context.l10n.profileCurrentLocationButton),
+                    label: Text('موقعي الحالي'),
                   ),
                 ),
                 PositionedDirectional(
@@ -171,7 +170,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       child: Text(
-                        context.l10n.profileMapAttribution,
+                        '© OpenStreetMap contributors',
                         style: TextStyle(
                           fontSize: 11,
                           color: Theme.of(context).colorScheme.onSurface,
@@ -189,8 +188,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
               children: [
                 Text(
                   _selectedLocation == null
-                      ? context.l10n.profileSelectWorkshopLocationHint
-                      : context.l10n.profileChangeSelectedLocationHint,
+                      ? 'اضغط على الخريطة لتحديد موقع الورشة أو نطاق الخدمة'
+                      : 'تم تحديد الموقع. حرّك الخريطة واضغط لتغييره.',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
@@ -200,7 +199,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     onPressed: _selectedLocation == null
                         ? null
                         : () => Navigator.of(context).pop(_selectedLocation),
-                    child: Text(context.l10n.profileConfirmLocation),
+                    child: Text('تأكيد الموقع'),
                   ),
                 ),
               ],

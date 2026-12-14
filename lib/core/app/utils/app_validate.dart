@@ -1,74 +1,70 @@
-import 'package:herafi_app/l10n/app_localizations.dart';
-
 class AppValidate {
-  static String? name(String? value, AppLocalizations l10n) {
+  static String? name(String? value) {
     final name = value?.trim() ?? '';
     if (name.isEmpty) {
-      return l10n.commonNameRequired;
+      return 'الرجاء إدخال الاسم';
     }
     if (name.length < 3) {
-      return l10n.validatorNameTooShort;
+      return 'يجب أن يحتوي الاسم على 3 أحرف على الأقل';
     }
     return null;
   }
 
-  static String? email(String? value, AppLocalizations l10n) {
+  static String? email(String? value) {
     final email = value?.trim() ?? '';
-    if (email.isEmpty) return l10n.validatorEmailRequired;
+    if (email.isEmpty) return 'الرجاء إدخال البريد الإلكتروني';
     if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-      return l10n.validatorEmailInvalid;
+      return 'أدخل بريدًا إلكترونيًا صحيحًا';
     }
     return null;
   }
 
-  static String? password(String? value, AppLocalizations l10n) {
+  static String? password(String? value) {
     final password = value ?? '';
-    if (password.isEmpty) return l10n.validatorPasswordRequired;
-    if (password.length < 8) return l10n.validatorPasswordTooShort;
-    return null;
-  }
-
-  static String? confirmPassword(
-    String? value,
-    String password,
-    AppLocalizations l10n,
-  ) {
-    if (value == null || value.isEmpty) {
-      return l10n.validatorPasswordRequired;
+    if (password.isEmpty) return 'الرجاء إدخال كلمة المرور';
+    if (password.length < 8) {
+      return 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
     }
-    if (value != password) return l10n.validatorPasswordsDoNotMatch;
     return null;
   }
 
-  static String? phone(String? value, AppLocalizations l10n) {
+  static String? confirmPassword(String? value, String password) {
+    if (value == null || value.isEmpty) {
+      return 'الرجاء إدخال كلمة المرور';
+    }
+    if (value != password) return 'كلمتا المرور غير متطابقتين';
+    return null;
+  }
+
+  static String? phone(String? value) {
     final phone = value?.trim().replaceAll(' ', '') ?? '';
     if (phone.isEmpty) {
-      return l10n.commonPhoneRequired;
+      return 'الرجاء إدخال رقم الهاتف';
     }
 
     final normalizedPhone = phone.startsWith('+20')
         ? '0${phone.substring(3)}'
         : phone;
     if (!RegExp(r'^01[0125][0-9]{8}$').hasMatch(normalizedPhone)) {
-      return l10n.validatorPhoneInvalid;
+      return 'أدخل رقم هاتف مصري صحيح';
     }
     return null;
   }
 
-  static String? location(String? value, AppLocalizations l10n) {
+  static String? location(String? value) {
     final location = value?.trim() ?? '';
     if (location.isEmpty) {
-      return l10n.commonLocationRequired;
+      return 'الرجاء إدخال الموقع';
     }
     if (location.length < 3) {
-      return l10n.validatorLocationTooShort;
+      return 'يجب أن يحتوي الموقع على 3 أحرف على الأقل';
     }
     return null;
   }
 
-  static String? job(String? value, AppLocalizations l10n) {
+  static String? job(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return l10n.commonJobRequired;
+      return 'الرجاء اختيار الحرفة';
     }
     return null;
   }

@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/services/location_service.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-
 class LocationFailure {
   static void show({
     required BuildContext context,
@@ -15,19 +13,19 @@ class LocationFailure {
 
     switch (failure) {
       case CurrentLocationFailure.serviceDisabled:
-        message = context.l10n.failureLocationServiceDisabled;
+        message = 'فعّل خدمة الموقع على جهازك ثم حاول مرة أخرى';
         settingsAction = locationService.openLocationSettings;
       case CurrentLocationFailure.permissionDenied:
-        message = context.l10n.failureLocationPermission;
+        message = 'اسمح بالوصول للموقع لاستخدام موقعك الحالي';
         settingsAction = null;
       case CurrentLocationFailure.permissionPermanentlyDenied:
-        message = context.l10n.failureLocationPermissionPermanentlyDenied;
+        message = 'إذن الموقع مرفوض. فعّله من إعدادات التطبيق';
         settingsAction = locationService.openAppSettings;
       case CurrentLocationFailure.timeout:
-        message = context.l10n.failureLocationTimeout;
+        message = 'انتهت مهلة تحديد موقعك. حاول مرة أخرى';
         settingsAction = null;
       case CurrentLocationFailure.unavailable:
-        message = context.l10n.failureLocationUnavailable;
+        message = 'تعذر تحديد موقعك الحالي';
         settingsAction = null;
     }
 
@@ -40,7 +38,7 @@ class LocationFailure {
           action: settingsAction == null
               ? null
               : SnackBarAction(
-                  label: context.l10n.commonSettings,
+                  label: 'الإعدادات',
                   onPressed: () {
                     final action = settingsAction;
                     if (action != null) {

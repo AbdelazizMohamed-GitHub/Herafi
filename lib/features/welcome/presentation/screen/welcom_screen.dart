@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -15,10 +14,7 @@ class WelcomeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.darkBlueColor,
         title: Text.rich(
-          TextSpan(
-            text: context.l10n.brandName,
-            style: HerafiStyles.text26BoldGold,
-          ),
+          TextSpan(text: 'حرفي', style: HerafiStyles.text26BoldGold),
         ),
       ),
 
@@ -37,13 +33,13 @@ class WelcomeScreen extends StatelessWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: '${context.l10n.welcomeGreeting} ',
+                              text: '${'مرحبا بك في'} ',
                               style: HerafiStyles.text26BoldDarkBlue.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                             TextSpan(
-                              text: context.l10n.brandName,
+                              text: 'حرفي',
                               style: HerafiStyles.text26BoldGold,
                             ),
                           ],
@@ -52,7 +48,7 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 10),
                       Text(
-                        context.l10n.welcomeChooseAccountType,
+                        'أختر نوع حسابك للمتابعة',
                         style: HerafiStyles.text16Bold,
                         textAlign: TextAlign.center,
                       ),
@@ -70,7 +66,7 @@ class WelcomeScreen extends StatelessWidget {
                         children: [
                           ListTile(
                             title: Text(
-                              context.l10n.welcomeCustomer,
+                              'أنا عميل',
                               style: HerafiStyles.text20Bold,
                             ),
                             trailing: Icon(
@@ -80,7 +76,7 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            context.l10n.welcomeServiceDescription,
+                            'ابحث عن حرفيين موثوقين للمهام المنزلية',
                             style: HerafiStyles.text16Bold,
                           ),
                           SizedBox(height: 12),
@@ -89,7 +85,7 @@ class WelcomeScreen extends StatelessWidget {
                             onPressed: () {
                               context.push(HerafiRoutes.home);
                             },
-                            text: context.l10n.welcomeChooseCustomer,
+                            text: 'اختر كعميل',
                             color: Theme.of(context).colorScheme.primary,
                             iconColor: Colors.white,
                             textStyle: HerafiStyles.text16BoldWhite,
@@ -111,7 +107,7 @@ class WelcomeScreen extends StatelessWidget {
                         children: [
                           ListTile(
                             title: Text(
-                              context.l10n.welcomeProvider,
+                              'أنا حرفي',
                               style: HerafiStyles.text20Bold,
                             ),
                             trailing: Icon(
@@ -121,7 +117,7 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            context.l10n.welcomeServiceDescription,
+                            'ابحث عن حرفيين موثوقين للمهام المنزلية',
                             style: HerafiStyles.text16Bold,
                           ),
                           SizedBox(height: 12),
@@ -131,7 +127,7 @@ class WelcomeScreen extends StatelessWidget {
                             onPressed: () {
                               context.push(HerafiRoutes.emailSignUp);
                             },
-                            text: context.l10n.welcomeChooseProvider,
+                            text: 'اختر كحرفي',
                             color: AppColors.goldColor,
                             textStyle: HerafiStyles.text16BoldWhite,
                           ),
@@ -144,16 +140,13 @@ class WelcomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        context.l10n.welcomeHaveAccount,
-                        style: HerafiStyles.text20Bold,
-                      ),
+                      Text('هل لديك حساب؟', style: HerafiStyles.text20Bold),
                       TextButton(
                         onPressed: () {
                           context.push(HerafiRoutes.signIn);
                         },
                         child: Text(
-                          context.l10n.welcomeSignIn,
+                          'تسجيل الدخول',
                           style: HerafiStyles.text20Bold,
                         ),
                       ),

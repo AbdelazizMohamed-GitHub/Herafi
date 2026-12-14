@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
 import 'package:intl/intl.dart';
@@ -15,6 +14,19 @@ class CustomHerafiItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reviewCount = herafi.reviewsCount;
+    final reviewCountLabel = reviewCount == 0
+        ? 'لا توجد تقييمات'
+        : reviewCount == 1
+        ? 'تقييم واحد'
+        : reviewCount == 2
+        ? 'تقييمان'
+        : reviewCount % 100 >= 3 && reviewCount % 100 <= 10
+        ? '$reviewCount تقييمات'
+        : reviewCount % 100 >= 11 && reviewCount % 100 <= 99
+        ? '$reviewCount تقييمًا'
+        : '$reviewCount تقييم';
+
     return GestureDetector(
       onTap: () {
         context.push(HerafiRoutes.profile, extra: herafi);
@@ -63,9 +75,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           const Icon(Icons.star, color: Colors.amber, size: 16),
                           const SizedBox(width: 4),
                           Text(
-                            '${NumberFormat.decimalPattern(
-                              Localizations.localeOf(context).toString(),
-                            ).format(herafi.rating)} ${context.l10n.profileReviewCount(herafi.reviewsCount)}',
+                            '${NumberFormat.decimalPattern(Localizations.localeOf(context).toString()).format(herafi.rating)} $reviewCountLabel',
                             style: HerafiStyles.text14Bold,
                           ),
                         ],
@@ -87,8 +97,8 @@ class CustomHerafiItemWidget extends StatelessWidget {
                                       ? herafi.location!
                                       : herafi.latitude != null &&
                                             herafi.longitude != null
-                                      ? context.l10n.commonLocationOnMap
-                                      : context.l10n.commonNoAddress,
+                                      ? 'موقع على الخريطة'
+                                      : 'لا يوجد عنوان',
                                   style: HerafiStyles.text12Bold,
                                   overflow: TextOverflow.ellipsis,
                                 ),

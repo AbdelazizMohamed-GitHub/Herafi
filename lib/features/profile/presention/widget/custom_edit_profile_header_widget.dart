@@ -2,8 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/funcation/funcation.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 
@@ -73,7 +72,7 @@ class _CustomEditProfileHeaderWidgetState
                     CustomSnackBarWidget.show(
                       // ignore: use_build_context_synchronously
                       context,
-                      message: context.l10n.profileImageNotSelected,
+                      message: 'لم يتم اختيار صورة',
                       type: SnackBarType.warning,
                     );
                   }

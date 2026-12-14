@@ -5,8 +5,6 @@ import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
@@ -91,14 +89,14 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
             return ChoiceChip(
               label: Text(
                 isDistanceLoading
-                    ? context.l10n.searchLocationLoading
+                    ? 'جاري تحديد موقعك...'
                     : switch (option) {
                         SearchSortOption.newest =>
-                          context.l10n.searchSortNewest,
+                          'الأحدث',
                         SearchSortOption.rating =>
-                          context.l10n.searchSortHighestRated,
+                          'الأعلى تقييماً',
                         SearchSortOption.distance =>
-                          context.l10n.searchSortNearest,
+                          'الأقرب',
                       },
               ),
               selected: _sortOption == option,
@@ -135,9 +133,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                 ),
                 title: Text(herafi.name),
                 subtitle: Text(
-                  herafi.jobTitle!
-                      .map((job) => localizedCategoryName(job, context))
-                      .join(' ${context.l10n.commonAnd} '),
+                  herafi.jobTitle!.join(' و '),
                 ),
               );
             },
@@ -156,13 +152,13 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
             children: [
               Expanded(
                 child: Text(
-                  context.l10n.searchHistoryTitle,
+                  'آخر الحرفيين اللي زرتهم',
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
               TextButton(
                 onPressed: widget.onClearHistory,
-                child: Text(context.l10n.searchHistoryClear),
+                child: Text('مسح'),
               ),
             ],
           ),
@@ -185,9 +181,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                 ),
                 title: Text(herafi.name),
                 subtitle: Text(
-                  herafi.jobTitle!
-                      .map((job) => localizedCategoryName(job, context))
-                      .join(' ${context.l10n.commonAnd} '),
+                  herafi.jobTitle!.join(' و '),
                 ),
               );
             },
@@ -199,7 +193,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
   Widget _buildHistoryState() {
     if (widget.historyLoadFailed) {
-      return Center(child: Text(context.l10n.searchHistoryLoadFailed));
+      return Center(child: Text('تعذر تحميل سجل البحث'));
     }
 
     if (widget.isHistoryLoading) {
@@ -209,7 +203,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
     if (widget.recentHerafis.isEmpty) {
       return Center(
         child: Text(
-          context.l10n.searchStart,
+          'ابدأ البحث',
           style: const TextStyle(fontSize: 16),
         ),
       );
@@ -230,7 +224,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
           return Expanded(
             child: Center(
               child: Text(
-                context.l10n.searchNoMatchingResults,
+                'لا توجد نتائج مطابقة للبحث',
                 style: const TextStyle(fontSize: 16),
               ),
             ),

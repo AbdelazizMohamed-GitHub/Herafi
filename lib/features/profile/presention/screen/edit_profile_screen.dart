@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_header_widget.dart';
 
@@ -27,7 +26,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           },
           icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: 25),
         ),
-        title: Text(context.l10n.profileEditTitle),
+        title: Text('تعديل الملف الشخصي'),
       ),
       body: SingleChildScrollView(
         child: Column(

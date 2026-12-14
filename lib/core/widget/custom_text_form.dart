@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-
 class CustomTextForm extends StatelessWidget {
   const CustomTextForm({
     super.key,
@@ -40,7 +38,7 @@ class CustomTextForm extends StatelessWidget {
           validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return context.l10n.commonEnterField(text);
+              return 'الرجاء إدخال $text';
             }
             return null;
           },

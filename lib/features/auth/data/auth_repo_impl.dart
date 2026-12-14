@@ -103,7 +103,7 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, ({String uid, bool isNewUser})>>
+  Future<Either<Failure, void>>
       loginWithGoogle() async {
     try {
       final credential = await authService.loginWithGoogle();
@@ -111,10 +111,7 @@ class AuthRepoImpl implements AuthRepo {
       if (user == null) {
         return const Left(Failure(code: FailureCode.googleUserData));
       }
-      return Right((
-        uid: user.uid,
-        isNewUser: credential.additionalUserInfo?.isNewUser ?? false,
-      ));
+      return Right(null);
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/failure/failure_localization.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
+import 'package:herafi_app/core/app/failure/failure_messages.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -22,7 +21,7 @@ class CustomHerafiList extends StatelessWidget {
 
         if (state is HomeError) {
           return CustomErrorWidget(
-            errorMessage: state.failure.localizedMessage(context),
+            errorMessage: state.failure.userMessage(),
             onRetry: () => context.read<HomeCubit>().getHomeData(),
           );
         }
@@ -30,7 +29,7 @@ class CustomHerafiList extends StatelessWidget {
         if (state is HomeLoaded) {
           final sector = context.select((HomeCubit c) => c.selectedSector);
           // ...
-          final sectorName = sector.localizedName(context);
+          final sectorName = AppList.serviceList[sector.index].name;
 
           if (state.herafiList.isEmpty) {
             return Center(
@@ -38,8 +37,8 @@ class CustomHerafiList extends StatelessWidget {
                 padding: EdgeInsets.only(top: 20),
                 child: Text(
                   sector.index == 2
-                      ? context.l10n.commonNoData
-                      : context.l10n.commonNoProvidersInCategory(sectorName),
+                      ? 'لا يوجد بيانات'
+                      : 'لا يوجد $sectorName في هذا التصنيف',
                   style: const TextStyle(fontSize: 20),
                 ),
               ),
@@ -47,7 +46,7 @@ class CustomHerafiList extends StatelessWidget {
           }
 
           return ListView.separated(
-           physics: const NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemCount: state.herafiList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {

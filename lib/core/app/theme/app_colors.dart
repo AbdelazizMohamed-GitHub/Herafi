@@ -20,4 +20,6 @@ class AppColors {
   static const Color darkOnSurfaceVariant = Color(0xFFB0B0C3);
   static const Color darkOutline = Color(0xFF3A3A55);
   static const Color darkError = Color(0xFFFF6B6B);
+
+
 }

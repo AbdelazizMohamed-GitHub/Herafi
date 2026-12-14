@@ -5,131 +5,15 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/services/supabase.dart';
-import 'package:herafi_app/features/auth/domin/entity/user_entity.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
 class UserService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
 
-  String? get userId => FirebaseAuth.instance.currentUser?.uid;
+  UserService(this._firestore, this._auth);
 
-  Future<void> upsertGoogleUser({required UserEntity user}) =>
-      upsertUser(user: user);
-
-  Future<void> upsertUser({required UserEntity user}) async {
-    if (userId != user.uid) {
-      throw StateError('google_user_mismatch');
-    }
-
-    final userRef = _firestore.collection('users').doc(user.uid);
-
-    await _firestore.runTransaction<void>((transaction) async {
-      final snapshot = await transaction.get(userRef);
-      final existingData = snapshot.data() ?? <String, dynamic>{};
-      final updates = <String, dynamic>{'uid': user.uid};
-
-      if (user.name.trim().isNotEmpty &&
-          (existingData['name'] as String?)?.trim().isNotEmpty != true) {
-        updates['name'] = user.name;
-      }
-      if (user.email.isNotEmpty) {
-        updates['email'] = user.email;
-      }
-      if (user.photoUrl != null &&
-          (existingData['photoUrl'] as String?)?.isNotEmpty != true) {
-        updates['photoUrl'] = user.photoUrl;
-      }
-
-      if (!snapshot.exists) {
-        updates
-          ..['role'] = ServiceProviderRole.user.name
-          ..['createdAt'] = FieldValue.serverTimestamp()
-          ..['profileCompleted'] = false;
-      }
-
-      transaction.set(userRef, updates, SetOptions(merge: true));
-    });
-  }
-
-  Future<void> createUserProfile({required ServiceProviderModel herafi}) async {
-    final currentUser = FirebaseAuth.instance.currentUser;
-    if (currentUser == null) {
-      throw StateError('not_authenticated');
-    }
-    if (currentUser.uid != herafi.id) {
-      throw StateError('profile_user_mismatch');
-    }
-
-    final userRef = _firestore.collection('users').doc(currentUser.uid);
-    await _firestore.runTransaction<void>((transaction) async {
-      final snapshot = await transaction.get(userRef);
-      final existingData = snapshot.data() ?? <String, dynamic>{};
-
-      if (existingData['profileCompleted'] == true) {
-        throw StateError('profile_already_completed');
-      }
-
-      final profile = herafi.toMap()
-        ..remove('createdAt')
-        ..addAll({
-          'uid': currentUser.uid,
-          'email': currentUser.email ?? '',
-          'photoUrl': currentUser.photoURL,
-          'profileCompleted': true,
-        });
-      if (!snapshot.exists || existingData['createdAt'] == null) {
-        profile['createdAt'] = FieldValue.serverTimestamp();
-      }
-
-      transaction.set(userRef, profile, SetOptions(merge: true));
-    });
-  }
-
-  Future<bool> checkProfileCompleted() async {
-    final currentUserId = userId;
-    if (currentUserId == null) {
-      throw StateError('not_authenticated');
-    }
-
-    final userRef = _firestore.collection('users').doc(currentUserId);
-    return _firestore.runTransaction<bool>((transaction) async {
-      final snapshot = await transaction.get(userRef);
-      final data = snapshot.data();
-      if (data == null) return false;
-
-      final profileCompleted = data['profileCompleted'];
-      if (profileCompleted is bool) return profileCompleted;
-      if (!_hasCompleteLegacyProfile(data)) return false;
-
-      transaction.update(userRef, {'profileCompleted': true});
-      return true;
-    });
-  }
-
-  bool _hasCompleteLegacyProfile(Map<String, dynamic> data) {
-    final name = data['name'];
-    final rawRole = data['role'];
-    if (name is! String || name.trim().isEmpty || rawRole is! String) {
-      return false;
-    }
-
-    ServiceProviderRole? role;
-    for (final candidate in ServiceProviderRole.values) {
-      if (candidate.name == rawRole) {
-        role = candidate;
-        break;
-      }
-    }
-    if (role == null) return false;
-    if (role == ServiceProviderRole.user) return true;
-
-    final phoneNumber = data['phoneNumber'];
-    final jobTitle = data['jobTitle'];
-    return phoneNumber is String &&
-        phoneNumber.trim().isNotEmpty &&
-        jobTitle is List &&
-        jobTitle.any((job) => job is String && job.trim().isNotEmpty);
-  }
+  late String?  userId = _auth.currentUser?.uid;
 
   Future<List<ReviewModel>> getReviews({required String herafiId}) async {
     final snapshot = await _firestore
@@ -205,12 +89,12 @@ class UserService {
   }
 
   Future<ServiceProviderModel?> getHerafiData() async {
-    final currentUserId = userId;
+    final currentUserId = _auth.currentUser?.uid;
     if (currentUserId == null) return null;
     final doc = await _firestore.collection('users').doc(currentUserId).get();
     final data = doc.data();
 
-    return data == null ? null : _serviceProviderFromMap(doc.id, data);
+    return data == null ? null : ServiceProviderModel.fromMap(data);
   }
 
   Future<ServiceProviderModel?> getHerafiById({
@@ -219,22 +103,7 @@ class UserService {
     final doc = await _firestore.collection('users').doc(herafiId).get();
     final data = doc.data();
 
-    return data == null ? null : _serviceProviderFromMap(doc.id, data);
-  }
-
-  ServiceProviderModel _serviceProviderFromMap(
-    String documentId,
-    Map<String, dynamic> data,
-  ) {
-    final normalizedData = Map<String, dynamic>.from(data);
-    normalizedData['id'] ??= normalizedData['uid'] ?? documentId;
-    normalizedData['imageUrl'] ??= normalizedData['photoUrl'] ?? '';
-    final createdAt = normalizedData['createdAt'];
-    if (createdAt is Timestamp) {
-      normalizedData['createdAt'] = createdAt.toDate().toIso8601String();
-    }
-
-    return ServiceProviderModel.fromMap(normalizedData);
+    return data == null ? null : ServiceProviderModel.fromMap(data);
   }
 
   Future<void> updateProfileData({
@@ -280,7 +149,7 @@ class UserService {
   }
 
   Future<void> deleteUserData() async {
-      await FirebaseAuth.instance.authStateChanges().first;
+    await FirebaseAuth.instance.authStateChanges().first;
 
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser == null) {
@@ -372,22 +241,5 @@ class UserService {
     }
   }
 
-  Future<void> ensureUserDocument({required UserEntity user}) async {
-    final ref = _firestore.collection('users').doc(user.uid);
-
-    // نستخدم transaction لتفادي race condition لو أكتر من نداء اشتغل في نفس الوقت
-    await _firestore.runTransaction((tx) async {
-      final snap = await tx.get(ref);
-      if (snap.exists) return; // موجود بالفعل — سيب role/job/phone كما هي
-
-      tx.set(ref, {
-        'uid': user.uid,
-        'name': user.name,
-        'email': user.email,
-        'imageUrl': user.photoUrl,
-        'createdAt': FieldValue.serverTimestamp(),
-        'profileCompleted': false,
-      });
-    });
-  }
+  
 }

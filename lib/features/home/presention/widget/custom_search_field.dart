@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 
 class CustomSearchField extends StatelessWidget {
@@ -37,11 +36,11 @@ class CustomSearchField extends StatelessWidget {
           Expanded(
             child: CustomTextForm(
               onChanged: onQueryChanged,
-              text: context.l10n.commonSearchFieldHint(searchCategory),
+              text: 'البحث عن $searchCategory',
               kType: TextInputType.text,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return context.l10n.commonSearchQueryRequired;
+                  return 'الرجاء إدخال نص للبحث';
                 }
                 return null;
               },

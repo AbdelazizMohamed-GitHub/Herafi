@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 
 class CustomHerafiJobtitleWidget extends StatelessWidget {
@@ -13,9 +11,7 @@ class CustomHerafiJobtitleWidget extends StatelessWidget {
       spacing: 8,
       children: [
         Text(
-          jobTitle
-              .map((title) => localizedCategoryName(title.toString(), context))
-              .join(' ${context.l10n.commonAnd} '),
+          jobTitle.map((title) => title.toString()).join(' و '),
           style: HerafiStyles.text14BoldGold,
         ),
       ],

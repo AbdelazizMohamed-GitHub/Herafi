@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 
 class CustomCategorySearchItem extends StatelessWidget {
@@ -29,7 +28,7 @@ class CustomCategorySearchItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
-          category.localizedName(context),
+          category.name,
           style: currentIndex == index
               ? HerafiStyles.text16BoldWhite.copyWith(color: scheme.onPrimary)
               : HerafiStyles.text16Bold,

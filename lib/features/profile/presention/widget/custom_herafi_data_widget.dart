@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
@@ -19,7 +18,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
         const SizedBox(height: 16),
         CustomProfileDetailTileWidget(
           icon: Icons.phone,
-          label: context.l10n.profilePhoneLabel,
+          label: 'رقم الهاتف',
           value: serviceProvider.phoneNumber,
           ontap: () {},
         ),
@@ -30,13 +29,13 @@ class CustomHerafiDataWidget extends StatelessWidget {
                         serviceProvider.longitude != null
                     ? Icons.location_on
                     : Icons.location_off,
-                label: context.l10n.profileLocationLabel,
+                label: 'الموقع',
                 value: serviceProvider.location?.trim().isNotEmpty == true
                     ? serviceProvider.location!
                     : serviceProvider.latitude != null &&
                           serviceProvider.longitude != null
-                    ? context.l10n.commonLocationSetOnMap
-                    : context.l10n.commonNoAddress,
+                    ? 'تم تحديد الموقع على الخريطة'
+                    : 'لا يوجد عنوان',
                 ontap:
                     serviceProvider.latitude == null ||
                         serviceProvider.longitude == null
@@ -57,7 +56,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
                         if (!opened && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(context.l10n.profileMapOpenFailed),
+                              content: Text('تعذر فتح الخريطة'),
                             ),
                           );
                         }

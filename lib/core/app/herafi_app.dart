@@ -4,7 +4,6 @@ import 'package:herafi_app/core/app/router/herafi_router.dart';
 import 'package:herafi_app/core/app/theme/app_theme.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_state.dart';
-import 'package:herafi_app/l10n/app_localizations.dart';
 
 class HerafiApp extends StatelessWidget {
   const HerafiApp({super.key});
@@ -17,12 +16,13 @@ class HerafiApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: settings.themeMode,
-          locale: settings.locale,
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
           routerConfig: appRouter,
           debugShowCheckedModeBanner: false,
-          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          onGenerateTitle: (_) => 'حرفي',
+          builder: (_, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: child!,
+          ),
         );
       },
     );

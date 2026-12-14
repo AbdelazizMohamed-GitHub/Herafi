@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
@@ -67,7 +66,7 @@ class CustomCategoryList extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      category.localizedName(context),
+                      category.name,
                       maxLines: 2,
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,

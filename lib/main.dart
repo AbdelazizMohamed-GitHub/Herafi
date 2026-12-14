@@ -22,10 +22,6 @@ void main() async {
   setupServiceLocator();
   final prefs = await SharedPreferences.getInstance();
   final settingsCubit = SettingsCubit(prefs);
-  await FirebaseAuth.instance.setLanguageCode(
-    settingsCubit.state.locale.languageCode,
-  );
-  runApp(
-    BlocProvider.value(value: settingsCubit, child: const HerafiApp()),
-  );
+  await FirebaseAuth.instance.setLanguageCode('ar');
+  runApp(BlocProvider.value(value: settingsCubit, child: const HerafiApp()));
 }

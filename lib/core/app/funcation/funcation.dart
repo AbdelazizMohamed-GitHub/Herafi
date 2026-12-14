@@ -5,8 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -60,7 +59,7 @@ class HerafiFunctions {
   static Future<Uint8List?> pickImageFromGallery(
     BuildContext context,
   ) async {
-    final cropTitle = context.l10n.profileImageCropTitle;
+    final cropTitle = 'قص الصورة';
     final ImagePicker picker = ImagePicker();
 
     final XFile? image = await picker.pickImage(
@@ -101,10 +100,10 @@ class HerafiFunctions {
     if (currentUser == null) {
       CustomSnackBarWidget.show(
         context,
-        message: context.l10n.failureSignInToReview,
+        message: 'سجّل الدخول لإضافة تقييم',
         type: SnackBarType.warning,
         onTap: () => context.push(HerafiRoutes.signIn),
-        textButton: context.l10n.signInTitle,
+        textButton: 'تسجيل الدخول',
       );
       return;
     }
@@ -112,7 +111,7 @@ class HerafiFunctions {
     if (currentUser.uid ==herafiId ) {
       CustomSnackBarWidget.show(
         context,
-        message: context.l10n.failureReviewOwnProfile,
+        message: 'لا يمكنك تقييم ملفك الشخصي',
         type: SnackBarType.warning,
       );
       return;

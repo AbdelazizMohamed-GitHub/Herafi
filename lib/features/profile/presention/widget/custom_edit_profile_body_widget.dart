@@ -6,11 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/failure/failure_messages.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -132,22 +131,22 @@ class _CustomEditProfileBodyWidgetState
           const SizedBox(height: 16),
           CustomTextForm(
             enabled: editMode,
-            text: context.l10n.profileEditName,
+            text: 'تعديل الاسم',
             kType: TextInputType.name,
             pIcon: Icons.person,
             textController: nameController,
-            validator: (value) => AppValidate.name(value, context.l10n),
+            validator: AppValidate.name,
           ),
           const SizedBox(height: 16),
           CustomTextForm(
             enabled: editMode,
-            text: context.l10n.profilePhoneLabel,
+            text: 'رقم الهاتف',
             kType: TextInputType.phone,
             pIcon: Icons.phone,
             textController: phoneController,
             validator: (value) {
               if (              _hasProfessionalRole || (value?.trim().isNotEmpty ?? false)) {
-                return AppValidate.phone(value, context.l10n);
+                return AppValidate.phone(value);
               }
               return null;
             },
@@ -177,17 +176,17 @@ class _CustomEditProfileBodyWidgetState
 
                     CustomTextForm(
                       enabled: editMode,
-                      text: context.l10n.profileEditLocation,
+                      text: 'تعديل الموقع',
                       kType: TextInputType.streetAddress,
                       pIcon: Icons.location_on,
                       textController: locationController,
                       validator: (value) => _hasValidSelectedLocation
                           ? null
-                          : AppValidate.location(value, context.l10n),
+                          : AppValidate.location(value),
                       sIcon: IconButton(
                         onPressed: editMode ? _selectLocation : null,
                         icon: const Icon(Icons.map_outlined),
-                        tooltip: context.l10n.profileChooseLocationOnMap,
+                        tooltip: 'اختيار الموقع من الخريطة',
                       ),
                     ),
                     if (_hasValidSelectedLocation)
@@ -195,7 +194,7 @@ class _CustomEditProfileBodyWidgetState
                         padding: EdgeInsetsDirectional.only(top: 6, start: 12),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(context.l10n.commonLocationSetOnMap),
+                          child: Text('تم تحديد الموقع على الخريطة'),
                         ),
                       ),
                     const SizedBox(height: 16),
@@ -210,7 +209,7 @@ class _CustomEditProfileBodyWidgetState
                 });
                 CustomSnackBarWidget.show(
                   context,
-                  message: state.failure.localizedMessage(context),
+                  message: state.failure.userMessage(),
                   type: SnackBarType.error,
                 );
               } else if (state is UpdateProfileDataLoading) {
@@ -219,7 +218,7 @@ class _CustomEditProfileBodyWidgetState
                 });
                 customSnackbarloadingwidget(
                   context: context,
-                  message: context.l10n.profileSavingChanges,
+                  message: 'جارٍ حفظ التعديلات...',
                 );
               } else if (state is ProfileLoaded) {
                 context.pop(true); // إغلاق الشاشة والعودة إلى الشاشة السابقة
@@ -240,7 +239,7 @@ class _CustomEditProfileBodyWidgetState
                             selectedJob1!.trim().isEmpty) {
                           CustomSnackBarWidget.show(
                             context,
-                            message: context.l10n.profileChooseFirstJob,
+                            message: 'الرجاء اختيار الحرفة الأولى',
                             type: SnackBarType.error,
                           );
                           return;
@@ -249,7 +248,7 @@ class _CustomEditProfileBodyWidgetState
                             selectedJob2 == selectedJob1) {
                           CustomSnackBarWidget.show(
                             context,
-                            message: context.l10n.profileJobsMustDiffer,
+                            message: 'يجب أن تكون الحرفتان مختلفتين',
                             type: SnackBarType.error,
                           );
                           return;
@@ -289,8 +288,8 @@ class _CustomEditProfileBodyWidgetState
                         );
                       },
                 text: isLoading
-                    ? context.l10n.profileSaving
-                    : context.l10n.profileSave,
+                    ? 'جارٍ الحفظ...'
+                    : 'حفظ التعديلات',
                 color: AppColors.goldColor,
                 textStyle: HerafiStyles.text20White,
               );

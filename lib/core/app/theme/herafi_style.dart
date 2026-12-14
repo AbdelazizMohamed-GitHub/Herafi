@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 
 class HerafiStyles {
   static const TextStyle text20Bold = TextStyle(

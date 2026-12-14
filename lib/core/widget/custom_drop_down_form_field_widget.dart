@@ -2,8 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
-import 'package:herafi_app/core/app/utils/localized_labels.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
@@ -28,11 +26,11 @@ class CustomDropdownFormField extends StatelessWidget {
     return DropdownButtonFormField<String>(
       initialValue: initialValue,
 
-      decoration: InputDecoration(hintText: context.l10n.signUpSpecialtyHint),
+      decoration: InputDecoration(hintText: 'اختر تخصصك'),
       items: categoryOptions.map((category) {
         return DropdownMenuItem<String>(
           value: category.name,
-          child: Text(category.localizedName(context)),
+          child: Text(category.name),
         );
       }).toList(),
       onChanged: onChanged,
@@ -40,7 +38,7 @@ class CustomDropdownFormField extends StatelessWidget {
           validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return context.l10n.commonJobRequired;
+              return 'الرجاء اختيار الحرفة';
             }
             return null;
           },

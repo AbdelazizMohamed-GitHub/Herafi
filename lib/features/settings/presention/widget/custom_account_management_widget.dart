@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/failure/failure_localization.dart';
+import 'package:herafi_app/core/app/failure/failure_messages.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -28,17 +27,19 @@ class _CustomAccountManagementWidgetState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(context.l10n.profileDeleteDialogTitle),
-        content: Text(context.l10n.profileDeleteDialogMessage),
+        title: Text('حذف الحساب'),
+        content: Text(
+          'سيتم حذف حسابك وبياناتك نهائياً، ولن تتمكن من استعادتها. هل أنت متأكد؟',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(context.l10n.commonCancel),
+            child: Text('إلغاء'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              context.l10n.commonDelete,
+              'حذف',
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -79,7 +80,7 @@ class _CustomAccountManagementWidgetState
     } else if (state is ProfileError) {
       _hideLoadingDialog();
       CustomSnackBarWidget.showToast(
-        message: state.failure.localizedMessage(context),
+        message: state.failure.userMessage(),
         type: SnackBarType.error,
       );
     }
@@ -94,8 +95,9 @@ class _CustomAccountManagementWidgetState
   @override
   Widget build(BuildContext context) {
     final errorColor = Theme.of(context).colorScheme.error;
-    final isDeleting =
-        context.select<ProfileCubit, bool>((c) => c.state is AccountDeletLoading);
+    final isDeleting = context.select<ProfileCubit, bool>(
+      (c) => c.state is AccountDeletLoading,
+    );
 
     return BlocListener<ProfileCubit, ProfileState>(
       listenWhen: (prev, curr) =>
@@ -106,15 +108,12 @@ class _CustomAccountManagementWidgetState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            context.l10n.settingsAccountManagement,
-            style: HerafiStyles.text20Bold,
-          ),
+          Text('إدارة الحساب', style: HerafiStyles.text20Bold),
           const SizedBox(height: 16),
           CustomButton(
             icon: Icons.logout,
             onPressed: isDeleting ? null : _logout,
-            text: context.l10n.settingsLogout,
+            text: 'تسجيل الخروج',
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
           ),
@@ -123,7 +122,7 @@ class _CustomAccountManagementWidgetState
             onPressed: isDeleting ? null : _confirmDeleteAccount,
             icon: Icon(Icons.delete_forever, color: errorColor),
             label: Text(
-              context.l10n.settingsDeleteAccount,
+              'حذف الحساب',
               style: TextStyle(
                 color: errorColor,
                 fontWeight: FontWeight.bold,

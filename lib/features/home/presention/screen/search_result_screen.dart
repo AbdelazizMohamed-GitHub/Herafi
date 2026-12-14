@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
 
 class SearchResultScreen extends StatelessWidget {
@@ -11,7 +10,7 @@ class SearchResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.searchResultsTitle),
+        title: Text('نتائج البحث'),
         leading: IconButton(
           onPressed: () {
             context.pop();

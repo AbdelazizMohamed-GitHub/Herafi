@@ -3,9 +3,8 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/theme/herafi_colors.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/app/utils/l10n_extension.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
@@ -79,9 +78,19 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          context.l10n.profileReviewCount(
-                            serviceProvider.reviewsCount,
-                          ),
+                          serviceProvider.reviewsCount == 0
+                              ? 'لا توجد تقييمات'
+                              : serviceProvider.reviewsCount == 1
+                              ? 'تقييم واحد'
+                              : serviceProvider.reviewsCount == 2
+                              ? 'تقييمان'
+                              : serviceProvider.reviewsCount % 100 >= 3 &&
+                                    serviceProvider.reviewsCount % 100 <= 10
+                              ? '${serviceProvider.reviewsCount} تقييمات'
+                              : serviceProvider.reviewsCount % 100 >= 11 &&
+                                    serviceProvider.reviewsCount % 100 <= 99
+                              ? '${serviceProvider.reviewsCount} تقييمًا'
+                              : '${serviceProvider.reviewsCount} تقييم',
                           style: HerafiStyles.text16BoldWhite,
                         ),
                       ],
@@ -91,7 +100,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CustomProfileButton(
-                          buttonText: context.l10n.profileCallButton,
+                          buttonText: 'اتصال',
                           buttonTextStyle: HerafiStyles.text20Bold,
                           buttonColor: scheme.surface,
                           buttonIcon: const Icon(Icons.phone),
@@ -104,7 +113,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: 12),
                         CustomProfileButton(
-                          buttonText: context.l10n.profileWhatsAppButton,
+                          buttonText: 'واتساب',
                           buttonTextStyle: HerafiStyles.text20White,
                           buttonColor: AppColors.goldColor,
                           buttonIcon: SvgPicture.asset(AppImage.whatsapp),
