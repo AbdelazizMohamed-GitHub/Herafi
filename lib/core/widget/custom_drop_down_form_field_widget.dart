@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
   const CustomDropdownFormField({

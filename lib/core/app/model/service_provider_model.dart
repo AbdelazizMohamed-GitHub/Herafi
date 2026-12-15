@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 
 class ServiceProviderModel {
   final String id;
@@ -11,6 +11,7 @@ class ServiceProviderModel {
   final double? latitude;
   final double? longitude;
   final String phoneNumber;
+  final String? whatsappNumber;
   final String? imageUrl;
   final double rating;
   final int reviewsCount;
@@ -26,6 +27,7 @@ class ServiceProviderModel {
     this.latitude,
     this.longitude,
     required this.phoneNumber,
+    this.whatsappNumber,
     this.imageUrl,
     this.rating = 0,
     this.reviewsCount = 0,
@@ -46,6 +48,7 @@ class ServiceProviderModel {
     double? latitude,
     double? longitude,
     String? phoneNumber,
+    String? whatsappNumber,
     String? imageUrl,
     double? rating,
     int? reviewsCount,
@@ -61,6 +64,7 @@ class ServiceProviderModel {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       phoneNumber: phoneNumber ?? this.phoneNumber,
+      whatsappNumber: whatsappNumber ?? this.whatsappNumber,
       imageUrl: imageUrl ?? this.imageUrl,
       rating: rating ?? this.rating,
       reviewsCount: reviewsCount ?? this.reviewsCount,
@@ -90,6 +94,7 @@ class ServiceProviderModel {
       'latitude': latitude,
       'longitude': longitude,
       'phoneNumber': phoneNumber,
+      'whatsappNumber': whatsappNumber,
       'imageUrl': imageUrl,
     };
   }
@@ -111,6 +116,7 @@ class ServiceProviderModel {
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
       phoneNumber: (map['phoneNumber'] ?? '') as String,
+      whatsappNumber: (map['whatsappNumber'] ?? '') as String,
       imageUrl: (map['imageUrl'] ?? map['photoUrl']) as String?,
       rating: (map['rating'] as num?)?.toDouble() ?? 0,
       reviewsCount: (map['reviewsCount'] as num?)?.toInt() ?? 0,

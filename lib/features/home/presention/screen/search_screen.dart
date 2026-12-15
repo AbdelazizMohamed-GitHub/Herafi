@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/services/recent_herafi_service.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';

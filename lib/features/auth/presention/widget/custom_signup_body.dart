@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/assets/app_image.dart';
+import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_email_password_body.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_google_body.dart';
 import 'package:herafi_app/features/auth/presention/widget/custom_togle_button_widget.dart';

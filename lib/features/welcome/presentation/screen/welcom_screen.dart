@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';

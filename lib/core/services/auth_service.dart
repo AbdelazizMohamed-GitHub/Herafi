@@ -5,7 +5,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 /// NOTE: call `GoogleSignIn.instance.initialize(serverClientId: ...)`

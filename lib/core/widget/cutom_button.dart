@@ -30,7 +30,7 @@ class CustomButton extends StatelessWidget {
       // null = الزرار يتعطل أثناء التحميل
       onPressed: isLoading ? null : onPressed,
       color: color,
-      disabledColor: color.withValues(alpha: 0.7),
+      disabledColor: color.withValues(alpha: 0.9),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

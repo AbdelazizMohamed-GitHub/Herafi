@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/app/herafi_app.dart';
+import 'package:herafi_app/herafi_app.dart';
 import 'package:herafi_app/core/app/utils/app_keys.dart';
 import 'package:herafi_app/firebase_options.dart';
 import 'package:herafi_app/observer.dart';

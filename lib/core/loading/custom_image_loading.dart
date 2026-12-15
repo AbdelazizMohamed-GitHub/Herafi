@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/constant/assets/app_image.dart';
+import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomImageLoading extends StatelessWidget {

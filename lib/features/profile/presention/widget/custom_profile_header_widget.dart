@@ -5,8 +5,8 @@ import 'package:herafi_app/core/app/funcation/funcation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
-import 'package:herafi_app/core/constant/assets/app_image.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/constant/assets/app_image.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_button.dart';
@@ -118,9 +118,9 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                           buttonTextStyle: HerafiStyles.text20White,
                           buttonColor: AppColors.goldColor,
                           buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                          onTap: () => HerafiFunctions.openWhatsApp(
-                            serviceProvider.phoneNumber,
-                          ),
+                          onTap: () =>serviceProvider.whatsappNumber != null || serviceProvider.whatsappNumber?.isNotEmpty == true
+                              ? HerafiFunctions.openWhatsApp(serviceProvider.whatsappNumber!)
+                              : HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
                         ),
                       ],
                     ),

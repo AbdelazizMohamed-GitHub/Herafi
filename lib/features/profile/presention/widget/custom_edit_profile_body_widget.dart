@@ -8,8 +8,10 @@ import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
+
 import 'package:herafi_app/core/app/utils/app_validate.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/utils/appfucation.dart';
+import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -39,7 +41,11 @@ class _CustomEditProfileBodyWidgetState
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _whatsappController = TextEditingController();
   final _locationController = TextEditingController();
+
+  /// هل الواتساب نفس رقم الهاتف؟
+  bool _sameWhatsAppAsPhone = true;
 
   AutovalidateMode _autovalidate = AutovalidateMode.disabled;
 
@@ -51,18 +57,8 @@ class _CustomEditProfileBodyWidgetState
 
   bool get _isProvider => widget.herafi.role != AccountType.client;
 
-  bool get _hasValidLocation {
-    final lat = _latitude;
-    final lng = _longitude;
-    return lat != null &&
-        lng != null &&
-        lat.isFinite &&
-        lng.isFinite &&
-        lat >= -90 &&
-        lat <= 90 &&
-        lng >= -180 &&
-        lng <= 180;
-  }
+  bool get _hasValidLocation =>
+      AppFunction.isValidLocation(_latitude, _longitude);
 
   // ───────────────────────────── Lifecycle ─────────────────────────────
 
@@ -74,6 +70,11 @@ class _CustomEditProfileBodyWidgetState
     _nameController.text = herafi.name;
     _phoneController.text = herafi.phoneNumber;
 
+    // تهيئة الواتساب
+    final wa = herafi.whatsappNumber?.trim() ?? '';
+    _whatsappController.text = wa;
+    _sameWhatsAppAsPhone = wa.isEmpty || wa == herafi.phoneNumber.trim();
+
     if (_isProvider) {
       _jobCategories = herafi.sector.serviceCategories;
       _locationController.text = herafi.location ?? '';
@@ -81,8 +82,14 @@ class _CustomEditProfileBodyWidgetState
       _longitude = herafi.longitude;
 
       final jobs = herafi.jobTitle ?? const <String>[];
-      _job1 = _validJobOrNull(jobs.isNotEmpty ? jobs[0] : null);
-      _job2 = _validJobOrNull(jobs.length > 1 ? jobs[1] : null);
+      _job1 = AppFunction.validJobOrNull(
+        jobs.isNotEmpty ? jobs[0] : null,
+        _jobCategories,
+      );
+      _job2 = AppFunction.validJobOrNull(
+        jobs.length > 1 ? jobs[1] : null,
+        _jobCategories,
+      );
     } else {
       _jobCategories = const [];
     }
@@ -92,15 +99,9 @@ class _CustomEditProfileBodyWidgetState
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
+    _whatsappController.dispose();
     _locationController.dispose();
     super.dispose();
-  }
-
-  /// Dropdown throws an assertion if the value isn't in its items,
-  /// so drop saved jobs that don't exist in the current category list.
-  String? _validJobOrNull(String? job) {
-    if (job == null) return null;
-    return _jobCategories.any((c) => c.name == job) ? job : null;
   }
 
   // ───────────────────────────── Actions ─────────────────────────────
@@ -131,21 +132,25 @@ class _CustomEditProfileBodyWidgetState
   }
 
   bool _validateJobs() {
-    if (_job1 == null || _job1!.trim().isEmpty) {
-      _showError('الرجاء اختيار الحرفة الأولى');
-      return false;
-    }
-    if (_job2 != null && _job2 == _job1) {
-      _showError('يجب أن تكون الحرفتان مختلفتين');
+    final error = AppFunction.validateJobs(job1: _job1, job2: _job2);
+    if (error != null) {
+      _showError(error);
       return false;
     }
     return true;
   }
 
   ServiceProviderModel _buildUpdatedModel() {
+    final phone = _phoneController.text.trim();
+
+    // لو «نفس الرقم» أو الحقل فاضي → نستخدم رقم الهاتف
+    final rawWa = _sameWhatsAppAsPhone ? '' : _whatsappController.text.trim();
+    final whatsapp = rawWa.isEmpty ? phone : rawWa;
+
     final base = widget.herafi.copyWith(
       name: _nameController.text.trim(),
-      phoneNumber: _phoneController.text.trim(),
+      phoneNumber: phone,
+      whatsappNumber: whatsapp,
     );
     if (!_isProvider) return base;
 
@@ -153,7 +158,10 @@ class _CustomEditProfileBodyWidgetState
       location: _locationController.text.trim(),
       latitude: _latitude,
       longitude: _longitude,
-      jobTitle: [_job1!, if (_job2 != null && _job2!.trim().isNotEmpty) _job2!],
+      jobTitle: [
+        _job1!,
+        if (_job2 != null && _job2!.trim().isNotEmpty) _job2!,
+      ],
     );
   }
 
@@ -208,8 +216,8 @@ class _CustomEditProfileBodyWidgetState
         }
       },
       builder: (context, state) {
-        final isLoading =
-            state is UpdateProfileDataLoading || state is GetProfileDataLoading;
+        final isLoading = state is UpdateProfileDataLoading ||
+            state is GetProfileDataLoading;
 
         return Form(
           key: _formKey,
@@ -260,6 +268,53 @@ class _CustomEditProfileBodyWidgetState
             return (_isProvider || hasValue) ? AppValidate.phone(value) : null;
           },
         ),
+        const SizedBox(height: 8),
+
+        // اختيار: الواتساب بنفس رقم الهاتف
+        CheckboxListTile(
+          value: _sameWhatsAppAsPhone,
+          onChanged: enabled
+              ? (v) {
+                  setState(() {
+                    _sameWhatsAppAsPhone = v ?? true;
+                    if (_sameWhatsAppAsPhone) {
+                      _whatsappController.clear();
+                    }
+                  });
+                }
+              : null,
+          title: const Text(
+            'الواتساب بنفس رقم الهاتف',
+            style: TextStyle(fontSize: 14),
+          ),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+        ),
+
+        // حقل الواتساب — يظهر بس لو مختلف
+        if (!_sameWhatsAppAsPhone) ...[
+          const SizedBox(height: 8),
+          CustomTextForm(
+            enabled: enabled,
+            text: 'رقم الواتساب',
+            kType: TextInputType.phone,
+            pIcon: Icons.chat,
+            textController: _whatsappController,
+            validator: (value) {
+              final hasValue = value?.trim().isNotEmpty ?? false;
+              // لو فاضي نستخدم رقم الهاتف، لو مكتوب لازم يكون رقم صحيح
+              return hasValue ? AppValidate.phone(value) : null;
+            },
+          ),
+          const Padding(
+            padding: EdgeInsetsDirectional.only(top: 6, start: 12),
+            child: Text(
+              'اتركه فارغًا لاستخدام رقم الهاتف',
+              style: TextStyle(fontSize: 12),
+            ),
+          ),
+        ],
       ],
     );
   }
