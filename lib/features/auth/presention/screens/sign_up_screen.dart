@@ -36,12 +36,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   message: state.failure.message.toString(),
                 );
               }
-               else if (state is EmailAndPasswordLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جاري انشاء الحساب',
-                );
-              }
+              
             },
           ),
           BlocListener<GoogleCubit, GoogleState>(
@@ -53,12 +48,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   type: SnackBarType.error,
                   message: state.failure.message.toString(),
                 );
-              } else if (state is GoogleLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جاري انشاء الحساب',
-                );
-              }
+              } 
             },
           ),
         ],

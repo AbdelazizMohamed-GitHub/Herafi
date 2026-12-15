@@ -12,8 +12,13 @@ import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/
 import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
 
 class CustomSignInBody extends StatefulWidget {
-  const CustomSignInBody({super.key, required this.isLoading});
-  final bool isLoading;
+  const CustomSignInBody({
+    super.key,
+    required this.isgoogleLoading,
+    required this.isEmailLoading,
+  });
+  final bool isgoogleLoading;
+  final bool isEmailLoading;
   @override
   State<CustomSignInBody> createState() => _CustomSignInBodyState();
 }
@@ -67,7 +72,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                       text: 'ادخل البريد الالكتروني',
                       textController: emailController,
                       kType: TextInputType.emailAddress,
-                      enabled: !widget.isLoading,
+                      enabled: !widget.isEmailLoading,
                       validator: (val) {
                         return AppValidate.email(val);
                       },
@@ -77,7 +82,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                       text: 'ادخل الباسورد',
                       textController: passwordController,
                       kType: TextInputType.text,
-                      enabled: !widget.isLoading,
+                      enabled: !widget.isEmailLoading,
                       obscureText: obscureText,
                       validator: (val) {
                         return AppValidate.password(val);
@@ -97,18 +102,22 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                     ),
                     SizedBox(height: 20),
                     CustomButton(
-                      onPressed: () async {
-                        await context.read<EmailAndPasswordCubit>().login(
-                          email: emailController.text.trim(),
-                          password: passwordController.text.trim(),
-                        );
-                      },
-                      text: widget.isLoading
+                      isLoading: widget.isEmailLoading,
+                      onPressed: widget.isgoogleLoading
+                          ? null
+                          : () => context.read<EmailAndPasswordCubit>().login(
+                              email: emailController.text.trim(),
+                              password: passwordController.text.trim(),
+                            ),
+                      text: widget.isEmailLoading
                           ? 'جاري تسجيل الدخول'
-                          : ' تسجيل الدخول',
+                          : 'تسجيل الدخول',
                       color: AppColors.goldColor,
                       textStyle: HerafiStyles.text16BoldWhite,
                     ),
+
+                    // ...
+                   
 
                     Row(
                       children: [
@@ -118,13 +127,14 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                       ],
                     ),
                     CustomButton(
-                      onPressed: () async {
-                        await context.read<GoogleCubit>().login();
-                      },
+                      isLoading: widget.isgoogleLoading,
+                      onPressed: widget.isEmailLoading
+                          ? null
+                          : () => context.read<GoogleCubit>().login(),
                       text: 'المتابعة بجوجل',
                       color: AppColors.darkBlueColor,
                       textStyle: HerafiStyles.text16BoldWhite,
-                      buttonIcon: Image.asset(AppImage.google),
+                      buttonIcon: Image.asset(AppImage.google, height: 24),
                     ),
 
                     SizedBox(height: 24),

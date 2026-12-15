@@ -16,7 +16,6 @@ import 'package:herafi_app/features/auth/presention/widget/custom_signin_body.da
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -34,13 +33,7 @@ class SignInScreen extends StatelessWidget {
                 CustomSnackBarWidget.showToast(
                   message: state.failure.message.toString(),
                 );
-              }
-               else if (state is EmailAndPasswordLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جاري  تسجيل الدخول',
-                );
-              }
+              } 
             },
           ),
           BlocListener<GoogleCubit, GoogleState>(
@@ -52,12 +45,7 @@ class SignInScreen extends StatelessWidget {
                   type: SnackBarType.error,
                   message: state.failure.message.toString(),
                 );
-              } else if (state is GoogleLoading) {
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جاري تسجيل الدخول ',
-                );
-              }
+              } 
             },
           ),
         ],
@@ -65,11 +53,13 @@ class SignInScreen extends StatelessWidget {
           builder: (context, emailState) {
             return BlocBuilder<GoogleCubit, GoogleState>(
               builder: (context, googleState) {
-                final isLoading =
-                    emailState is EmailAndPasswordLoading ||
-                    googleState is GoogleLoading;
+                final isgoogleLoading = googleState is GoogleLoading;
+                final isEmailLoading = emailState is EmailAndPasswordLoading;
 
-                return CustomSignInBody(isLoading: isLoading);
+                return CustomSignInBody(
+                  isgoogleLoading: isgoogleLoading,
+                  isEmailLoading: isEmailLoading,
+                );
               },
             );
           },

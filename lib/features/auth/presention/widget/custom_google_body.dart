@@ -32,6 +32,8 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
   Sector selectedSector = Sector.herafi;
   String? selectCategory;
   final formKey = GlobalKey<FormState>();
+  AutovalidateMode vali = AutovalidateMode.disabled;
+
   @override
   void initState() {
     super.initState();
@@ -52,6 +54,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
+      autovalidateMode: vali,
       child: Column(
         children: [
           CustomTextForm(
@@ -125,30 +128,28 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
                   await context.read<GoogleCubit>().signUpUser(user: user);
                 }
               } else {
-                CustomSnackBarWidget.show(context, message: 'املاء كل الحقول');
+                setState(() => vali = AutovalidateMode.always);
               }
             },
+            isLoading: widget.isLoading,
             text: widget.isLoading ? "جاري انشاء الحساب" : 'ْانشاء الحساب',
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text16BoldWhite,
           ),
 
-          SizedBox(height: 24,),
-           Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('هل لديك حساب؟', style: HerafiStyles.text20Bold),
-                      TextButton(
-                        onPressed: () {
-                          context.push(HerafiRoutes.signIn);
-                        },
-                        child: Text(
-                          'تسجيل الدخول',
-                          style: HerafiStyles.text20Bold,
-                        ),
-                      ),
-                    ],
-                  ),
+          SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('هل لديك حساب؟', style: HerafiStyles.text20Bold),
+              TextButton(
+                onPressed: () {
+                  context.push(HerafiRoutes.signIn);
+                },
+                child: Text('تسجيل الدخول', style: HerafiStyles.text20Bold),
+              ),
+            ],
+          ),
         ],
       ),
     );
