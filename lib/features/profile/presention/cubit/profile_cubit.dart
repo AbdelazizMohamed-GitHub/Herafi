@@ -98,7 +98,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
     result.fold(
       (failure) => emit(ProfileError(failure: failure)),
-      (_) => getHerafiData(),
+      (_)async =>await getHerafiData(),
     );
   }
 
@@ -115,7 +115,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await profileRepo.deleteAccount();
     result.fold((failure) {
       print("Error ${failure.message}");
-      emit(DeleteAccountError(failure: failure));
+      emit(ProfileError(failure: failure));
     }, (_) => emit(AccountDeleted()));
   }
 }

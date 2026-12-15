@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 enum AccountType { client, provider }
+
 enum Sector { herafi, doctor, trasport,  }
 
 extension SectorX on Sector {

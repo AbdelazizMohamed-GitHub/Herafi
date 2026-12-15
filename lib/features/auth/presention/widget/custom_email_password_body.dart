@@ -142,13 +142,13 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
               if (formKey.currentState!.validate()) {
                 FocusScope.of(context).unfocus();
                 if (isServiceProvider) {
-                  final provider = ServiceProviderModel(
+                  final provider = ServiceProviderModel(sector: selectedSector,
                     id: '',
                     name: nameController.text.trim(),
                     phoneNumber: phoneController.text.trim(),
-                    createdAt: DateTime.now(),
+
                     jobTitle: selectCategory != null ? [selectCategory!] : null,
-                    role: AppRole.serviceProvider,
+                    role: AccountType.provider,
                   );
                   await context
                       .read<EmailAndPasswordCubit>()
@@ -159,7 +159,6 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                       );
                 } else {
                   final user = UserModel(
-                    createdAt: DateTime.now(),
                     id: '',
                     name: nameController.text.trim(),
                     phone: phoneController.text.trim(),
@@ -173,7 +172,6 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                 }
               } else {
                 setState(() => vali = AutovalidateMode.always);
-                
               }
             },
             isLoading: widget.isLoading,

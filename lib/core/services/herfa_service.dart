@@ -1,16 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 
 class HerfaService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<List<ServiceProviderModel>> getCategoryList({
-    required AppRole role,
+    required AccountType role,
     required String category,
   }) async {
     Query<Map<String, dynamic>> query = _firestore
         .collection('users')
-        .where('role', isEqualTo: role.name); 
+        .where('role', isEqualTo: role.name);
 
     if (category != 'الكل') {
       query = query.where('jobTitle', arrayContains: category);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
@@ -22,7 +23,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
           value: serviceProvider.phoneNumber,
           ontap: () {},
         ),
-        serviceProvider.role != AppRole.user
+        serviceProvider.role != AccountType.client
             ? CustomProfileDetailTileWidget(
                 icon:
                     serviceProvider.latitude != null &&
@@ -55,9 +56,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
 
                         if (!opened && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('تعذر فتح الخريطة'),
-                            ),
+                            SnackBar(content: Text('تعذر فتح الخريطة')),
                           );
                         }
                       },

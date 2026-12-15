@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
@@ -28,7 +29,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -49,7 +50,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -63,7 +64,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -77,10 +78,9 @@ class AuthRepoImpl implements AuthRepo {
       );
       return const Right(null);
     } on FirebaseException catch (e) {
-    
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -95,11 +95,17 @@ class AuthRepoImpl implements AuthRepo {
         email: email,
         password: password,
       );
+
+      if (!await authService.userDocExists(user.uid)) {
+        await authService.signOut();
+        return const Left(Failure(message: 'بيانات الحساب غير موجودة'));
+      }
+
       return Right(user.uid);
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -111,24 +117,32 @@ class AuthRepoImpl implements AuthRepo {
       if (user == null) {
         return const Left(Failure(message: 'معرفناش نجيب بيانات حساب جوجل'));
       }
-      return Right(null);
+
+      if (!await authService.userDocExists(user.uid)) {
+        await authService.signOut();
+        return const Left(Failure(message: 'بيانات الحساب غير موجودة'));
+      }
+
+      return const Right(null);
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
   // ---------- Account ----------
   @override
-  Future<Either<Failure, void>> deleteAccount() async {
+  Future<Either<Failure, void>> deleteAccount({
+    AuthCredential? reauthCredential,
+  }) async {
     try {
-      await authService.deleteAccount();
+      await authService.deleteAccount(reauthCredential: reauthCredential);
       return const Right(null);
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
   }
 
@@ -140,7 +154,13 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: _unexpected(e)));
     }
+  }
+
+  /// رسالة عامة للمستخدم، والخطأ الأصلي يتسجّل في الـ log
+  String _unexpected(Object e) {
+    debugPrint('AuthRepo unexpected error: $e');
+    return 'حصل خطأ غير متوقع';
   }
 }

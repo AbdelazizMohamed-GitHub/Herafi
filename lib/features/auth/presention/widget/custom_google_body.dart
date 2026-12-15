@@ -8,6 +8,7 @@ import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
+import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
@@ -112,15 +113,15 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
                     id: '',
                     name: nameController.text.trim(),
                     phoneNumber: phoneController.text.trim(),
-                    createdAt: DateTime.now(),
+
                     jobTitle: selectCategory != null ? [selectCategory!] : null,
+                    sector: selectedSector,
                   );
                   await context.read<GoogleCubit>().signUpServiceProvider(
                     provider: provider,
                   );
                 } else {
                   final user = UserModel(
-                    createdAt: DateTime.now(),
                     id: '',
                     name: nameController.text.trim(),
                     phone: phoneController.text.trim(),
@@ -132,8 +133,9 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
               }
             },
             isLoading: widget.isLoading,
-            text: widget.isLoading ? "جاري انشاء الحساب" : 'ْانشاء الحساب',
+            text: 'المتابعة بجوجل',
             color: AppColors.goldColor,
+            buttonIcon: Image.asset(AppImage.google),
             textStyle: HerafiStyles.text16BoldWhite,
           ),
 

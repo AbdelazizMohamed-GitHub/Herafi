@@ -3,10 +3,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
-import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
-
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 /// NOTE: call `GoogleSignIn.instance.initialize(serverClientId: ...)`
 /// once in main() before runApp.
@@ -22,13 +22,13 @@ class AuthService {
   final FirebaseFirestore firestore;
 
   static const usersCollection = 'users';
-  
+
   Future<void> addData({
     required String collection,
     required String did,
-    required dynamic data,
+    required Map<String, dynamic> data,
   }) async {
-    await firestore.collection(collection).doc(did).set(data.toMap());
+    await firestore.collection(collection).doc(did).set(data);
   }
 
   // ───────────────────────── Email & Password ─────────────────────────
@@ -56,10 +56,9 @@ class AuthService {
           phone: user.phone,
           imageUrl: user.imageUrl,
           createdAt: DateTime.now(),
-        ),
+        ).toMap(),
       );
-    } catch (e) {
-      
+    } catch (_) {
       await _rollbackNewUser(firebaseUser);
       rethrow;
     }
@@ -79,12 +78,15 @@ class AuthService {
 
     try {
       await addData(
-        collection:usersCollection,
+        collection: usersCollection,
         did: firebaseUser.uid,
-        data: provider.copyWith(
-          id: firebaseUser.uid,role: AppRole.serviceProvider,
-          createdAt: DateTime.now(),
-        ),
+        data: provider
+            .copyWith(
+              id: firebaseUser.uid,
+              role: AccountType.provider,
+              createdAt: DateTime.now(),
+            )
+            .toMap(),
       );
     } catch (_) {
       await _rollbackNewUser(firebaseUser);
@@ -109,19 +111,13 @@ class AuthService {
   /// Create user account with Google
   Future<void> createUserAccountWithGoogle({UserModel? user}) async {
     final firebaseUser = await _createGoogleUser();
-    if (!await InternetConnection().hasInternetAccess) {
-      throw FirebaseAuthException(
-        code: 'network-request-failed',
-        message: 'لا يوجد اتصال بالإنترنت',
-      );
-    }
 
     try {
       await addData(
         collection: usersCollection,
         did: firebaseUser.uid,
         data: UserModel(
-          role: user?.role ?? AppRole.user,
+          role: user?.role ?? AccountType.client,
           id: firebaseUser.uid,
           name: (user?.name.isNotEmpty ?? false)
               ? user!.name
@@ -129,7 +125,7 @@ class AuthService {
           phone: user?.phone,
           imageUrl: user?.imageUrl ?? firebaseUser.photoURL,
           createdAt: DateTime.now(),
-        ),
+        ).toMap(),
       );
     } catch (_) {
       await _rollbackNewUser(firebaseUser);
@@ -142,22 +138,18 @@ class AuthService {
     required ServiceProviderModel provider,
   }) async {
     final firebaseUser = await _createGoogleUser();
-    if (!await InternetConnection().hasInternetAccess) {
-      throw FirebaseAuthException(
-        code: 'network-request-failed',
-        message: 'لا يوجد اتصال بالإنترنت',
-      );
-    }
 
     try {
       await addData(
         collection: usersCollection,
         did: firebaseUser.uid,
-        
-        data: provider.copyWith(role: AppRole.serviceProvider,
-          id: firebaseUser.uid,
-          createdAt: DateTime.now(),
-        ),
+        data: provider
+            .copyWith(
+              id: firebaseUser.uid,
+              role: AccountType.provider,
+              createdAt: DateTime.now(),
+            )
+            .toMap(),
       );
     } catch (_) {
       await _rollbackNewUser(firebaseUser);
@@ -181,13 +173,25 @@ class AuthService {
 
   // ───────────────────────────── Account ─────────────────────────────
 
-  /// Delete the current account
-  Future<void> deleteAccount() async {
+  /// Delete the current account and its Firestore document.
+  ///
+  /// Pass [reauthCredential] (email/password or Google credential) so we
+  /// re-authenticate BEFORE deleting any data. This avoids ending up with
+  /// the document deleted but the account still alive
+  /// (`requires-recent-login`).
+  Future<void> deleteAccount({AuthCredential? reauthCredential}) async {
     final user = auth.currentUser;
     if (user == null) {
       throw Failure(message: 'الحساب غير موجود');
     }
-    await user.delete(); // may throw 'requires-recent-login'
+
+    if (reauthCredential != null) {
+      await user.reauthenticateWithCredential(reauthCredential);
+    }
+
+    // Delete the data while still signed in (Firestore rules need auth.uid)
+    await firestore.collection(usersCollection).doc(user.uid).delete();
+    await user.delete();
     await googleSignIn.signOut();
   }
 
@@ -250,5 +254,10 @@ class AuthService {
     } catch (e) {
       debugPrint('cleanup error: $e');
     }
+  }
+
+  Future<bool> userDocExists(String uid) async {
+    final doc = await firestore.collection(usersCollection).doc(uid).get();
+    return doc.exists;
   }
 }

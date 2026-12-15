@@ -35,16 +35,16 @@ class _CustomEditProfileBodyWidgetState
     extends State<CustomEditProfileBodyWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final List<ServiceCategoryModel> _jobCategories;
-  bool get _hasProfessionalRole =>
-      widget.herafi.role != AppRole.user;
+  bool get _hasProfessionalRole => widget.herafi.role != AccountType.client;
 
   @override
   void initState() {
     super.initState();
+ _jobCategories =
+    widget.herafi.sector?.serviceCategories ?? [];
+    super.initState();
 
-     
-
-  
+    // _jobCategories = widget.herafi.sector.serviceCategories;
     if (_hasProfessionalRole) {
       nameController.text = widget.herafi.name;
       phoneController.text = widget.herafi.phoneNumber;
@@ -137,13 +137,12 @@ class _CustomEditProfileBodyWidgetState
             pIcon: Icons.phone,
             textController: phoneController,
             validator: (value) {
-              if (              _hasProfessionalRole || (value?.trim().isNotEmpty ?? false)) {
+              if (_hasProfessionalRole || (value?.trim().isNotEmpty ?? false)) {
                 return AppValidate.phone(value);
               }
               return null;
             },
           ),
-         
 
           // Job Title Dropdowns
           _hasProfessionalRole
@@ -182,7 +181,7 @@ class _CustomEditProfileBodyWidgetState
                       ),
                     ),
                     if (_hasValidSelectedLocation)
-                       Padding(
+                      Padding(
                         padding: EdgeInsetsDirectional.only(top: 6, start: 12),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
@@ -279,9 +278,7 @@ class _CustomEditProfileBodyWidgetState
                           selectedImage: widget.selectedImage,
                         );
                       },
-                text: isLoading
-                    ? 'جارٍ الحفظ...'
-                    : 'حفظ التعديلات',
+                text: isLoading ? 'جارٍ الحفظ...' : 'حفظ التعديلات',
                 color: AppColors.goldColor,
                 textStyle: HerafiStyles.text20White,
               );

@@ -52,10 +52,7 @@ class CustomButton extends StatelessWidget {
               const SizedBox(width: 6),
               Icon(icon, color: iconColor),
             ],
-            if (buttonIcon != null) ...[
-              const SizedBox(width: 6),
-              buttonIcon!,
-            ],
+            if (buttonIcon != null) ...[const SizedBox(width: 8), buttonIcon!],
           ],
         ],
       ),
