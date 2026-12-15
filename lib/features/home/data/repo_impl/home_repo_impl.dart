@@ -18,7 +18,7 @@ class HomeRepoImpl implements HomeRepo {
     try {
       final list = await herfaService.getCategoryList(
         role: AccountType.provider,
-        category: category,
+        category: category, sector: sector,
       );
       return Right(list);
     } on FirebaseException catch (e) {

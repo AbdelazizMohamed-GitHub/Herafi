@@ -2,16 +2,22 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 
+
+
+
+
 class HerfaService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<List<ServiceProviderModel>> getCategoryList({
     required AccountType role,
+    required Sector sector,
     required String category,
   }) async {
     Query<Map<String, dynamic>> query = _firestore
         .collection('users')
-        .where('role', isEqualTo: role.name);
+        .where('role', isEqualTo: role.name)
+        .where('sector', isEqualTo: sector.name); // ✅ الفلتر الجديد
 
     if (category != 'الكل') {
       query = query.where('jobTitle', arrayContains: category);
@@ -26,8 +32,8 @@ class HerfaService {
       if (createdAt is Timestamp) {
         data['createdAt'] = createdAt.toDate().toIso8601String();
       }
-
       return ServiceProviderModel.fromMap(data);
     }).toList();
   }
 }
+
