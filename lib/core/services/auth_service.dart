@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
@@ -20,9 +21,8 @@ class AuthService {
   final GoogleSignIn googleSignIn;
   final FirebaseFirestore firestore;
 
-  static const _usersCollection = 'users';
-  static const _providersCollection = 'service_providers';
-
+  static const usersCollection = 'users';
+  
   Future<void> addData({
     required String collection,
     required String did,
@@ -47,17 +47,19 @@ class AuthService {
 
     try {
       await addData(
-        collection: _usersCollection,
+        collection: usersCollection,
         did: firebaseUser.uid,
         data: UserModel(
           id: firebaseUser.uid,
           name: user.name,
+          role: user.role,
           phone: user.phone,
           imageUrl: user.imageUrl,
           createdAt: DateTime.now(),
         ),
       );
-    } catch (_) {
+    } catch (e) {
+      
       await _rollbackNewUser(firebaseUser);
       rethrow;
     }
@@ -77,10 +79,10 @@ class AuthService {
 
     try {
       await addData(
-        collection: _providersCollection,
+        collection:usersCollection,
         did: firebaseUser.uid,
         data: provider.copyWith(
-          id: firebaseUser.uid,
+          id: firebaseUser.uid,role: AppRole.serviceProvider,
           createdAt: DateTime.now(),
         ),
       );
@@ -107,7 +109,7 @@ class AuthService {
   /// Create user account with Google
   Future<void> createUserAccountWithGoogle({UserModel? user}) async {
     final firebaseUser = await _createGoogleUser();
-if (!await InternetConnection().hasInternetAccess) {
+    if (!await InternetConnection().hasInternetAccess) {
       throw FirebaseAuthException(
         code: 'network-request-failed',
         message: 'لا يوجد اتصال بالإنترنت',
@@ -116,9 +118,10 @@ if (!await InternetConnection().hasInternetAccess) {
 
     try {
       await addData(
-        collection: _usersCollection,
+        collection: usersCollection,
         did: firebaseUser.uid,
         data: UserModel(
+          role: user?.role ?? AppRole.user,
           id: firebaseUser.uid,
           name: (user?.name.isNotEmpty ?? false)
               ? user!.name
@@ -139,7 +142,7 @@ if (!await InternetConnection().hasInternetAccess) {
     required ServiceProviderModel provider,
   }) async {
     final firebaseUser = await _createGoogleUser();
-if (!await InternetConnection().hasInternetAccess) {
+    if (!await InternetConnection().hasInternetAccess) {
       throw FirebaseAuthException(
         code: 'network-request-failed',
         message: 'لا يوجد اتصال بالإنترنت',
@@ -148,9 +151,10 @@ if (!await InternetConnection().hasInternetAccess) {
 
     try {
       await addData(
-        collection: _providersCollection,
+        collection: usersCollection,
         did: firebaseUser.uid,
-        data: provider.copyWith(
+        
+        data: provider.copyWith(role: AppRole.serviceProvider,
           id: firebaseUser.uid,
           createdAt: DateTime.now(),
         ),
@@ -181,10 +185,7 @@ if (!await InternetConnection().hasInternetAccess) {
   Future<void> deleteAccount() async {
     final user = auth.currentUser;
     if (user == null) {
-      throw FirebaseAuthException(
-        code: 'no-current-user',
-        message: 'No user is signed in',
-      );
+      throw Failure(message: 'الحساب غير موجود');
     }
     await user.delete(); // may throw 'requires-recent-login'
     await googleSignIn.signOut();
@@ -216,13 +217,13 @@ if (!await InternetConnection().hasInternetAccess) {
     } on GoogleSignInException catch (e) {
       debugPrint('Google error: ${e.code} - ${e.description}');
 
-      final cancelled = e.code == GoogleSignInExceptionCode.canceled &&
+      final cancelled =
+          e.code == GoogleSignInExceptionCode.canceled &&
           !(e.description?.contains('[16]') ?? false);
 
       throw FirebaseAuthException(
         code: cancelled ? 'google-sign-in-cancelled' : 'google-sign-in-failed',
-        message:
-            cancelled ? 'تم إلغاء تسجيل الدخول' : 'فشل تسجيل الدخول بجوجل',
+        message: cancelled ? 'تم إلغاء تسجيل الدخول' : 'فشل تسجيل الدخول بجوجل',
       );
     }
   }

@@ -1,6 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
+
 class UserModel {
   final String id;
   final String name;
+  final AppRole? role ;
   final String? phone;
   final String? imageUrl;
   final DateTime createdAt;
@@ -9,15 +13,17 @@ class UserModel {
   UserModel({
     required this.id,
     required this.name,
+     this.role,
     this.phone,
     this.imageUrl,
     this.email,
     required this.createdAt,
   });
 
-  UserModel copyWoth({
+  UserModel copyWith({
     String? id,
     String? name,
+    AppRole? role,
     String? phone,
     String? imageUrl,
     String? email,
@@ -26,6 +32,7 @@ class UserModel {
     return UserModel(
       id: id ?? this.id,
       name: name ?? this.id,
+      role: role ?? this.role,
       phone: phone ?? this.phone,
       imageUrl: imageUrl ?? this.id,
       createdAt: createdAt ?? this.createdAt,
@@ -40,7 +47,8 @@ class UserModel {
       'phone': phone,
       'imageUrl': imageUrl,
       'createdAt': createdAt,
-      'email':email
+      'email':email,
+      'role': role?.toString(),
     };
   }
 
@@ -51,7 +59,8 @@ class UserModel {
       phone: map['Phone'] ?? '',
       imageUrl: map['imageUrl'] ?? '',
       email: map['email']??'',
-      createdAt: map['createdAt'] ?? DateTime.now(),
+      role: map['role'] != null ? AppRole.values.firstWhere((e) => e.toString() == map['role']) : null,
+      createdAt: (map['createdAt'] as Timestamp).toDate(),
     );
   }
 }

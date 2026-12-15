@@ -9,7 +9,6 @@ import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
-import 'package:herafi_app/core/app/failure/failure_messages.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -37,7 +36,7 @@ class _CustomEditProfileBodyWidgetState
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final List<ServiceCategoryModel> _jobCategories;
   bool get _hasProfessionalRole =>
-      widget.herafi.role != ServiceProviderRole.user;
+      widget.herafi.role != AppRole.user;
 
   @override
   void initState() {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/failure/failure_messages.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
@@ -15,45 +14,6 @@ import 'package:herafi_app/features/settings/presention/widget/custom_profile_se
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});
-
-  Future<void> _confirmDeleteAccount(BuildContext context) async {
-    final cubit = context.read<ProfileCubit>();
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('حذف الحساب'),
-        content: Text('هيتم مسح حسابك وكل بياناتك نهائياً ومش هتقدر ترجعها. متأكد؟'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('إلغاء'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(
-              'حذف',
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => const PopScope(
-        canPop: false,
-        child: Center(child: CustomLoadingWidget()),
-      ),
-    );
-
-    await cubit.deleteAccount();
-
-    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,12 +28,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           context.go(HerafiRoutes.welcome);
         }
         if (state is ProfileError) {
-          CustomSnackBarWidget.showToast(
-            message: state.failure.message.toString(),
-            type: SnackBarType.error,
-          );
-        }
-        if (state is DeleteAccountError) {
+          print("Error ${state.failure.hashCode } ${state.failure.message.toString()}");
           CustomSnackBarWidget.showToast(
             message: state.failure.message.toString(),
             type: SnackBarType.error,

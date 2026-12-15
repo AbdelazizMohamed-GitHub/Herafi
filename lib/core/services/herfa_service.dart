@@ -5,7 +5,7 @@ class HerfaService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<List<ServiceProviderModel>> getCategoryList({
-    required ServiceProviderRole role,
+    required AppRole role,
     required String category,
   }) async {
     Query<Map<String, dynamic>> query = _firestore

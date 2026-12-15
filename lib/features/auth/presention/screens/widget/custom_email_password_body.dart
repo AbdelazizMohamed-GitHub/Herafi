@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +11,6 @@ import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
-import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
 import 'package:herafi_app/features/auth/presention/screens/widget/custom_service_provider_body.dart';
 import 'package:herafi_app/features/auth/presention/screens/widget/custom_togle_user_or_provider_button_widget.dart';
 
@@ -90,15 +87,16 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                 setState(() => isServiceProvider = isProvider);
               },
             ),
-          ), const SizedBox(height: 12),
+          ),
+          const SizedBox(height: 12),
           if (isServiceProvider) ...[
             CustomServiceProviderBody(
               selectedSector: selectedSector,
               onSectorChanged: (val) {
-              setState(() {
+                setState(() {
                   selectedSector = val;
-                  selectCategory  = null;
-              });
+                  selectCategory = null;
+                });
               },
               onCategoryChanged: (categ) {
                 selectCategory = categ;
@@ -139,12 +137,12 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
               if (formKey.currentState!.validate()) {
                 if (isServiceProvider) {
                   final provider = ServiceProviderModel(
-                    id: FirebaseAuth.instance.currentUser!.uid,
+                    id: '',
                     name: nameController.text.trim(),
                     phoneNumber: phoneController.text.trim(),
                     createdAt: DateTime.now(),
                     jobTitle: selectCategory != null ? [selectCategory!] : null,
-                    role: ServiceProviderRole.serviceProvider,
+                    role: AppRole.serviceProvider,
                   );
                   await context
                       .read<EmailAndPasswordCubit>()
@@ -155,8 +153,9 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                       );
                 } else {
                   final user = UserModel(
+                    
                     createdAt: DateTime.now(),
-                    id: FirebaseAuth.instance.currentUser!.uid,
+                    id: '',
                     name: nameController.text.trim(),
                     phone: phoneController.text.trim(),
                     email: emailController.text.trim(),
@@ -171,7 +170,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                 CustomSnackBarWidget.show(context, message: 'املاء كل الحقول');
               }
             },
-            text: 'ْانشاء الحساب',
+            text: widget.isLoading ? 'جاري انشاء الحساب' : 'ْانشاء الحساب',
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text16BoldWhite,
           ),

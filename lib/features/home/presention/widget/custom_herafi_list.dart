@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/failure/failure_messages.dart';
 import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';

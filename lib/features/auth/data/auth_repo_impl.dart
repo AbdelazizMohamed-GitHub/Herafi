@@ -34,7 +34,7 @@ class AuthRepoImpl implements AuthRepo {
 
   @override
   Future<Either<Failure, void>>
-      createServiceProviderAccountWithEmailAndPassword({
+  createServiceProviderAccountWithEmailAndPassword({
     required ServiceProviderModel provider,
     required String email,
     required String password,
@@ -77,6 +77,7 @@ class AuthRepoImpl implements AuthRepo {
       );
       return const Right(null);
     } on FirebaseException catch (e) {
+    
       return Left(Failure.fromCode(e.code));
     } catch (e) {
       return Left(Failure(message: e.toString()));
@@ -103,13 +104,12 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, void>>
-      loginWithGoogle() async {
+  Future<Either<Failure, void>> loginWithGoogle() async {
     try {
       final credential = await authService.loginWithGoogle();
       final user = credential.user;
       if (user == null) {
-        return const Left(Failure(code: FailureCode.googleUserData));
+        return const Left(Failure(message: 'معرفناش نجيب بيانات حساب جوجل'));
       }
       return Right(null);
     } on FirebaseException catch (e) {

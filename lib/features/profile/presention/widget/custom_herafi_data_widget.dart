@@ -22,7 +22,7 @@ class CustomHerafiDataWidget extends StatelessWidget {
           value: serviceProvider.phoneNumber,
           ontap: () {},
         ),
-        serviceProvider.role != ServiceProviderRole.user
+        serviceProvider.role != AppRole.user
             ? CustomProfileDetailTileWidget(
                 icon:
                     serviceProvider.latitude != null &&

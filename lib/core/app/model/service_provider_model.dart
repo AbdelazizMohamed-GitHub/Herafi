@@ -1,9 +1,11 @@
-enum ServiceProviderRole { serviceProvider, user }
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+enum AppRole { serviceProvider, user }
 
 class ServiceProviderModel {
   final String id;
   final String name;
-  final ServiceProviderRole role;
+  final AppRole role;
   final List<String>? jobTitle;
   final String? location;
   final double? latitude;
@@ -17,7 +19,7 @@ class ServiceProviderModel {
   const ServiceProviderModel({
     required this.id,
     required this.name,
-    this.role = ServiceProviderRole.serviceProvider,
+    this.role = AppRole.serviceProvider,
     this.jobTitle,
     this.location,
     this.latitude,
@@ -32,7 +34,7 @@ class ServiceProviderModel {
   ServiceProviderModel copyWith({
     String? id,
     String? name,
-    ServiceProviderRole? role,
+    AppRole? role,
     List<String>? jobTitle,
     String? location,
     double? latitude,
@@ -88,9 +90,9 @@ class ServiceProviderModel {
     return ServiceProviderModel(
       id: map['id'] ?? map['uid'] ?? '',
       name: map['name'] ?? '',
-      role: ServiceProviderRole.values.firstWhere(
+      role: AppRole.values.firstWhere(
         (e) => e.name == map['role'],
-        orElse: () => ServiceProviderRole.serviceProvider,
+        orElse: () => AppRole.serviceProvider,
       ),
       jobTitle: List<String>.from(map['jobTitle'] ?? []),
       location: map['location'] as String?,
@@ -100,15 +102,13 @@ class ServiceProviderModel {
       imageUrl: map['imageUrl'] ?? map['photoUrl'] ?? '',
       rating: (map['rating'] as num?)?.toDouble() ?? 0,
       reviewsCount: (map['reviewsCount'] as num?)?.toInt() ?? 0,
-      createdAt: rawCreatedAt is DateTime
-          ? rawCreatedAt
-          : DateTime.parse(rawCreatedAt as String),
+      createdAt: (map['createdAt'] as Timestamp).toDate(),
     );
   }
   static ServiceProviderModel fake() => ServiceProviderModel(
     id: '1',
     name: 'Abdelaziz Mohamed',
-    role: ServiceProviderRole.serviceProvider,
+    role: AppRole.serviceProvider,
     jobTitle: ['Flutter Dev'],
     location: 'Elshomot, banha ,Qlubia',
     latitude: 37.7749,

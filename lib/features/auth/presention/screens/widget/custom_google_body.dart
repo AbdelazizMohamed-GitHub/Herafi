@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -104,12 +102,12 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
               if (formKey.currentState!.validate()) {
                 if (isServiceProvider) {
                   final provider = ServiceProviderModel(
-                    id: FirebaseAuth.instance.currentUser!.uid,
+                    id: '',
                     name: nameController.text.trim(),
                     phoneNumber: phoneController.text.trim(),
                     createdAt: DateTime.now(),
                     jobTitle: selectCategory != null ? [selectCategory!] : null,
-                    role: ServiceProviderRole.serviceProvider,
+                  
                   );
                   await context.read<GoogleCubit>().signUpServiceProvider(
                     provider: provider,
@@ -117,7 +115,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
                 } else {
                   final user = UserModel(
                     createdAt: DateTime.now(),
-                    id: FirebaseAuth.instance.currentUser!.uid,
+                    id: '',
                     name: nameController.text.trim(),
                     phone: phoneController.text.trim(),
                   );
@@ -127,7 +125,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
                 CustomSnackBarWidget.show(context, message: 'املاء كل الحقول');
               }
             },
-            text: 'ْانشاء الحساب',
+            text: widget.isLoading ? "جاري انشاء الحساب" : 'ْانشاء الحساب',
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text16BoldWhite,
           ),

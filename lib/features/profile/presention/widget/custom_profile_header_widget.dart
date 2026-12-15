@@ -56,7 +56,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             ],
           ),
 
-          serviceProvider.role != ServiceProviderRole.user
+          serviceProvider.role != AppRole.user
               ? Column(
                   children: [
                     CustomHerafiJobtitleWidget(

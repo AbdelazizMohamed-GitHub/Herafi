@@ -32,9 +32,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is EmailAndPasswordSignUpSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
-                print('Error ${state.failure.message.toString()}');
                 CustomSnackBarWidget.showToast(
                   message: state.failure.message.toString(),
+                );
+              }
+               else if (state is EmailAndPasswordLoading) {
+                customSnackbarloadingwidget(
+                  context: context,
+                  message: 'جاري انشاء الحساب',
                 );
               }
             },
@@ -44,9 +49,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is GoogleSignUpSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is GoogleFailure) {
-                   print('Error ${state.failure.message.toString()}');
                 CustomSnackBarWidget.showToast(
+                  type: SnackBarType.error,
                   message: state.failure.message.toString(),
+                );
+              } else if (state is GoogleLoading) {
+                customSnackbarloadingwidget(
+                  context: context,
+                  message: 'جاري انشاء الحساب',
                 );
               }
             },

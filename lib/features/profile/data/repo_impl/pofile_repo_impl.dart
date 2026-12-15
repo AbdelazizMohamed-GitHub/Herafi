@@ -38,7 +38,7 @@ class ProfileRepoImpl implements ProfileRepo {
       if (herafiModel != null) {
         return Right(herafiModel);
       } else {
-        return const Left(Failure(code: FailureCode.userNotFound));
+        return const Left(Failure(message: 'معرفناش نجيب بيانات حساب جوجل'));
       }
     } on FirebaseAuthException catch (e) {
       return Left(Failure.fromCode(e.code));
@@ -56,7 +56,7 @@ class ProfileRepoImpl implements ProfileRepo {
       if (herafi != null) {
         return Right(herafi);
       }
-      return const Left(Failure(code: FailureCode.userNotFound));
+      return const Left(Failure(message: 'لم يتم العثور على معرف المستخدم'));
     } on FirebaseAuthException catch (e) {
       return Left(Failure.fromCode(e.code));
     } catch (e) {
@@ -101,7 +101,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required String comment,
   }) async {
     if (herafiId.isEmpty || userId.isEmpty) {
-      return const Left(Failure(code: FailureCode.reviewIdentifiers));
+      return const Left(Failure(message: ' فشل التحقق من بيانات التقييم'));
     }
 
     try {
@@ -126,7 +126,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required ServiceProviderModel herafi,
   }) async {
     if (!await _hasInternetConnection()) {
-      return const Left(Failure(code: FailureCode.network));
+      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
 
     try {
@@ -139,9 +139,9 @@ class ProfileRepoImpl implements ProfileRepo {
     } on FirebaseException catch (e) {
       return Left(Failure.fromCode(e.code));
     } on SocketException {
-      return const Left(Failure(code: FailureCode.network));
+      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
     } on TimeoutException {
-      return const Left(Failure(code: FailureCode.network));
+      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
     } catch (e) {
       return Left(Failure(message: e.toString()));
     }
@@ -150,7 +150,7 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<Either<Failure, void>> deleteAccount() async {
     if (!await _hasInternetConnection()) {
-      return const Left(Failure(code: FailureCode.network));
+      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
     try {
       await userService.deleteUserData();
@@ -179,7 +179,7 @@ class ProfileRepoImpl implements ProfileRepo {
         stackTrace: stackTrace,
       );
       return Left(
-        Failure(code: FailureCode.deleteAccount, message: error.toString()),
+        Failure( message: 'حدث خطأ'),
       );
     }
   }

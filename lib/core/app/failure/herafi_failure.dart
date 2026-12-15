@@ -1,88 +1,55 @@
-enum FailureCode {
-  network,
-  invalidEmail,
-  userDisabled,
-  userNotFound,
-  wrongPassword,
-  emailAlreadyInUse,
-  signInMethodDisabled,
-  weakPassword,
-  accountMismatch,
-  accountVerification,
-  recentLoginRequired,
-  permissionDenied,
-  dataNotFound,
-  alreadyExists,
-  timeout,
-  rateLimit,
-  serviceUnavailable,
-  dataLoss,
-  notAuthenticated,
-  googleSignInCancelled,
-  googleUserData,
-  googleSignIn,
-  saveGoogleData,
-  saveUserData,
-  checkProfile,
-  signOut,
-  sessionExpired,
-  saveProfile,
-  deleteAccount,
-  accountAlreadyCreated,
-  reviewIdentifiers,
-  unknown,
-}
-
 class Failure {
-  final FailureCode code;
-  final String? message;
+  final String message;
 
-  const Failure({this.code = FailureCode.unknown, this.message});
+  const Failure({required this.message});
 
   factory Failure.fromCode(String code) {
     switch (code) {
       case 'network-request-failed':
-        return const Failure(code: FailureCode.network);
+      case 'no-internet':
+        return const Failure(message: 'اتأكد من الاتصال بالإنترنت');
 
       case 'invalid-email':
-        return const Failure(code: FailureCode.invalidEmail);
+        return const Failure(message: 'صيغة الإيميل غلط');
 
       case 'user-disabled':
-        return const Failure(code: FailureCode.userDisabled);
+        return const Failure(message: 'الحساب ده متوقف');
 
       case 'user-not-found':
-        return const Failure(code: FailureCode.userNotFound);
+        return const Failure(message: 'الحساب غير مسجل، اعمل حساب الأول');
 
       case 'wrong-password':
-        return const Failure(code: FailureCode.wrongPassword);
-
-      case 'email-already-in-use':
-        return const Failure(code: FailureCode.emailAlreadyInUse);
-
-      case 'operation-not-allowed':
-        return const Failure(code: FailureCode.signInMethodDisabled);
-
-      case 'weak-password':
-        return const Failure(code: FailureCode.weakPassword);
-
-      case 'user-mismatch':
-        return const Failure(code: FailureCode.accountMismatch);
+        return const Failure(message: 'الباسورد غلط');
 
       case 'invalid-credential':
-        return const Failure(code: FailureCode.accountVerification);
+        return const Failure(message: 'بيانات الدخول غلط');
+
+      case 'email-already-in-use':
+        return const Failure(message: 'الإيميل ده مسجل قبل كده');
+
+      case 'operation-not-allowed':
+        return const Failure(message: 'طريقة التسجيل دي مش متاحة حاليًا');
+
+      case 'weak-password':
+        return const Failure(message: 'الباسورد ضعيف');
+
+      case 'user-mismatch':
+      case 'google_user_mismatch':
+      case 'profile_user_mismatch':
+        return const Failure(message: 'الحساب مش مطابق للحساب الحالي');
 
       case 'requires-recent-login':
       case 'user-token-expired':
-        return const Failure(code: FailureCode.recentLoginRequired);
+        return const Failure(message: 'سجل دخول تاني وبعدين حاول');
 
       case 'permission-denied':
-        return const Failure(code: FailureCode.permissionDenied);
+        return const Failure(message: 'مش مسموحلك تعمل العملية دي');
 
       case 'not-found':
-        return const Failure(code: FailureCode.dataNotFound);
+        return const Failure(message: 'البيانات مش موجودة');
 
       case 'already-exists':
-        return const Failure(code: FailureCode.alreadyExists);
+        return const Failure(message: 'البيانات دي موجودة قبل كده');
 
       case 'cancelled':
       case 'google-sign-in-cancelled':
@@ -91,40 +58,37 @@ class Failure {
       case 'popup-closed-by-user':
         return const GoogleSignInCancelledFailure();
 
+      case 'google-sign-in-failed':
+        return const Failure(message: 'فشل تسجيل الدخول بجوجل');
+
       case 'deadline-exceeded':
-        return const Failure(code: FailureCode.timeout);
+        return const Failure(message: 'العملية أخدت وقت طويل، حاول تاني');
 
       case 'resource-exhausted':
       case 'too-many-requests':
-        return const Failure(code: FailureCode.rateLimit);
+        return const Failure(message: 'محاولات كتير، استنى شوية');
 
       case 'unavailable':
-        return const Failure(code: FailureCode.serviceUnavailable);
+        return const Failure(message: 'الخدمة مش متاحة حاليًا، حاول بعدين');
 
       case 'data-loss':
-        return const Failure(code: FailureCode.dataLoss);
+        return const Failure(message: 'حصل فقد في البيانات');
 
+      case 'no-current-user':
       case 'unauthenticated':
       case 'not_authenticated':
-        return const Failure(code: FailureCode.notAuthenticated);
+        return const Failure(message: 'لازم تسجل دخول الأول');
 
       case 'profile_already_completed':
-        return const Failure(code: FailureCode.accountAlreadyCreated);
-
-      case 'google_user_mismatch':
-      case 'profile_user_mismatch':
-        return const Failure(code: FailureCode.accountMismatch);
-
-      case 'no-internet':
-        return const Failure(code: FailureCode.network);
+        return const Failure(message: 'الحساب متعمل بالفعل');
 
       default:
-        return const Failure();
+        return const Failure(message: 'حصلت مشكلة، حاول تاني');
     }
   }
 }
 
 class GoogleSignInCancelledFailure extends Failure {
   const GoogleSignInCancelledFailure()
-    : super(code: FailureCode.googleSignInCancelled);
+      : super(message: 'تم إلغاء تسجيل الدخول');
 }
