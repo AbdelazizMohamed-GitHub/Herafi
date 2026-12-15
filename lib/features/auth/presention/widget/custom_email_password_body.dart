@@ -1,8 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
+import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
@@ -135,6 +137,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
           CustomButton(
             onPressed: () async {
               if (formKey.currentState!.validate()) {
+                FocusScope.of(context).unfocus();
                 if (isServiceProvider) {
                   final provider = ServiceProviderModel(
                     id: '',
@@ -153,7 +156,6 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                       );
                 } else {
                   final user = UserModel(
-
                     createdAt: DateTime.now(),
                     id: '',
                     name: nameController.text.trim(),
@@ -174,6 +176,22 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
             color: AppColors.goldColor,
             textStyle: HerafiStyles.text16BoldWhite,
           ),
+            SizedBox(height: 24,),
+           Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('هل لديك حساب؟', style: HerafiStyles.text20Bold),
+                      TextButton(
+                        onPressed: () {
+                          context.push(HerafiRoutes.signIn);
+                        },
+                        child: Text(
+                          'تسجيل الدخول',
+                          style: HerafiStyles.text20Bold,
+                        ),
+                      ),
+                    ],
+                  ),
         ],
       ),
     );

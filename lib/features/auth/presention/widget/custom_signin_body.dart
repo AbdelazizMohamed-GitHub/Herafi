@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:herafi_app/core/app/router/hearfi_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/constant/assets/app_image.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_email_password_body.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_google_body.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_togle_button_widget.dart';
+import 'package:herafi_app/core/widget/cutom_button.dart';
+import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
+import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
 
 class CustomSignInBody extends StatefulWidget {
   const CustomSignInBody({super.key, required this.isLoading});
@@ -16,15 +19,16 @@ class CustomSignInBody extends StatefulWidget {
 }
 
 class _CustomSignInBodyState extends State<CustomSignInBody> {
- late TextEditingController emailController;
+  late TextEditingController emailController;
   late TextEditingController passwordController;
-  bool obscureText =true;
+  bool obscureText = true;
   @override
   void initState() {
     super.initState();
     emailController = TextEditingController();
     passwordController = TextEditingController();
   }
+
   @override
   void dispose() {
     emailController.dispose();
@@ -39,61 +43,113 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
       backgroundColor: AppColors.darkOnSurface,
       appBar: AppBar(title: const Text('تسجيل الدخول')),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Column(
-            children: [
-              SizedBox(height: 24),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Card(
+              margin: const EdgeInsets.all(12),
+              color: AppColors.background,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 24,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 8),
+                    Text(
+                      'اختر طريقة تسجيل الدخول',
+                      style: HerafiStyles.text16Bold,
+                    ),
+                    const SizedBox(height: 8),
+                    CustomTextForm(
+                      text: 'ادخل البريد الالكتروني',
+                      textController: emailController,
+                      kType: TextInputType.emailAddress,
+                      enabled: !widget.isLoading,
+                      validator: (val) {
+                        return AppValidate.email(val);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    CustomTextForm(
+                      text: 'ادخل الباسورد',
+                      textController: passwordController,
+                      kType: TextInputType.text,
+                      enabled: !widget.isLoading,
+                      obscureText: obscureText,
+                      validator: (val) {
+                        return AppValidate.password(val);
+                      },
+                      pIcon: Icons.lock,
+                      sIcon: IconButton(
+                        tooltip: obscureText
+                            ? 'إظهار كلمة المرور'
+                            : 'إخفاء كلمة المرور',
+                        onPressed: () =>
+                            setState(() => obscureText = !obscureText),
 
-              Card(
-                margin: const EdgeInsets.all(12),
-                color: AppColors.background,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 8),
-                      Text(
-                        'اختر طريقة تسجيل الدخول',
-                        style: HerafiStyles.text16Bold,
+                        icon: Icon(
+                          obscureText ? Icons.visibility : Icons.visibility_off,
+                        ),
                       ),
-                      const SizedBox(height: 8),
-                      CustomTextForm(
-            text: 'ادخل البريد الالكتروني',
-            textController: emailController,
-            kType: TextInputType.emailAddress,
-            enabled: !widget.isLoading,
-            validator: (val) {
-              return AppValidate.email(val);
-            },
-          ),
-          const SizedBox(height: 12),
-          CustomTextForm(
-            text: 'ادخل الباسورد',
-            textController: passwordController,
-            kType: TextInputType.text,
-            enabled: !widget.isLoading,
-            obscureText: obscureText,
-            validator: (val) {
-              return AppValidate.password(val);
- } ,
-            pIcon: Icons.lock,
-            sIcon: IconButton(
-              tooltip: obscureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور',
-              onPressed: () => setState(() => obscureText = !obscureText),
+                    ),
+                    SizedBox(height: 20),
+                    CustomButton(
+                      onPressed: () async {
+                        await context.read<EmailAndPasswordCubit>().login(
+                          email: emailController.text.trim(),
+                          password: passwordController.text.trim(),
+                        );
+                      },
+                      text: widget.isLoading
+                          ? 'جاري تسجيل الدخول'
+                          : ' تسجيل الدخول',
+                      color: AppColors.goldColor,
+                      textStyle: HerafiStyles.text16BoldWhite,
+                    ),
 
-              icon: Icon(obscureText ? Icons.visibility : Icons.visibility_off),
-            ),
-            
-                    )  ],
-                  ),
+                    Row(
+                      children: [
+                        Expanded(child: Divider(height: 60)),
+                        Text("أو", style: HerafiStyles.text18Bold),
+                        Expanded(child: Divider()),
+                      ],
+                    ),
+                    CustomButton(
+                      onPressed: () async {
+                        await context.read<GoogleCubit>().login();
+                      },
+                      text: 'المتابعة بجوجل',
+                      color: AppColors.darkBlueColor,
+                      textStyle: HerafiStyles.text16BoldWhite,
+                      buttonIcon: Image.asset(AppImage.google),
+                    ),
+
+                    SizedBox(height: 24),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'هل ليس لديك حساب؟',
+                          style: HerafiStyles.text20Bold,
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            context.push(HerafiRoutes.signUp);
+                          },
+                          child: Text(
+                            ' ءانشاء حساب',
+                            style: HerafiStyles.text20Bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),

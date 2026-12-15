@@ -2,15 +2,14 @@
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton({
+  const CustomButton( {this.buttonIcon,
     super.key,
     required this.onPressed,
     required this.text,
     required this.color,
     required this.textStyle,
     this.icon,
-    this.iconColor = Colors.black
-
+    this.iconColor = Colors.black,
   });
   final void Function()? onPressed;
   final String text;
@@ -18,6 +17,7 @@ class CustomButton extends StatelessWidget {
   final TextStyle textStyle;
   final IconData? icon;
   final Color? iconColor;
+  final Widget? buttonIcon;
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
@@ -33,7 +33,7 @@ class CustomButton extends StatelessWidget {
         children: [
           Text(text, style: textStyle),
           SizedBox(width: 6),
-          Icon(icon,color:iconColor ,),
+          Icon(icon, color: iconColor),?buttonIcon
         ],
       ),
     );

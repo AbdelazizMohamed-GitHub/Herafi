@@ -125,7 +125,7 @@ class WelcomeScreen extends StatelessWidget {
                             icon: Icons.handyman,
                             iconColor: Colors.white,
                             onPressed: () {
-                              context.push(HerafiRoutes.emailSignUp);
+                              context.push(HerafiRoutes.signUp);
                             },
                             text: 'اختر كحرفي',
                             color: AppColors.goldColor,

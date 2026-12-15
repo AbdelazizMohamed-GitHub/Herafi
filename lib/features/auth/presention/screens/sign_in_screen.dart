@@ -28,7 +28,7 @@ class SignInScreen extends StatelessWidget {
         listeners: [
           BlocListener<EmailAndPasswordCubit, EmailAndPasswordState>(
             listener: (context, state) {
-              if (state is EmailAndPasswordSignUpSuccess) {
+              if (state is EmailAndPasswordLoginSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
                 CustomSnackBarWidget.showToast(
@@ -45,7 +45,7 @@ class SignInScreen extends StatelessWidget {
           ),
           BlocListener<GoogleCubit, GoogleState>(
             listener: (context, state) {
-              if (state is GoogleSignUpSuccess) {
+              if (state is GoogleLoginSuccess) {
                 context.go(HerafiRoutes.home);
               } else if (state is GoogleFailure) {
                 CustomSnackBarWidget.showToast(
