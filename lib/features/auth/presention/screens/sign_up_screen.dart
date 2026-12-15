@@ -8,7 +8,7 @@ import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/
 import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
 import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_state.dart';
-import 'package:herafi_app/features/auth/presention/screens/widget/custom_signup_body.dart';
+import 'package:herafi_app/features/auth/presention/widget/custom_signup_body.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
