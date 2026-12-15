@@ -10,7 +10,7 @@ class UserModel {
   final DateTime? createdAt;
   final String? email;
 
-  UserModel({
+  const UserModel({
     required this.id,
     required this.name,
     this.role,
@@ -31,10 +31,10 @@ class UserModel {
   }) {
     return UserModel(
       id: id ?? this.id,
-      name: name ?? this.id,
+      name: name ?? this.name,
       role: role ?? this.role,
       phone: phone ?? this.phone,
-      imageUrl: imageUrl ?? this.id,
+      imageUrl: imageUrl ?? this.imageUrl,
       createdAt: createdAt ?? this.createdAt,
       email: email ?? this.email,
     );
@@ -42,27 +42,46 @@ class UserModel {
 
   Map<String, dynamic> toMap() {
     return {
-      "id": id,
+      'id': id,
       'name': name,
       'phone': phone,
+      'phoneNumber': phone, // عشان ServiceProviderModel يقراه
       'imageUrl': imageUrl,
-      'createdAt': createdAt,
       'email': email,
-      'role': role?.toString(),
+      'role': (role ?? AccountType.client).name,
+      'createdAt': createdAt != null
+          ? Timestamp.fromDate(createdAt!)
+          : FieldValue.serverTimestamp(),
     };
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      id: map['id'] ?? '',
-      name: map['name'] ?? '',
-      phone: map['Phone'] ?? '',
-      imageUrl: map['imageUrl'] ?? '',
-      email: map['email'] ?? '',
-      role: map['role'] != null
-          ? AccountType.values.firstWhere((e) => e.toString() == map['role'])
-          : null,
-      createdAt: (map['createdAt'] as Timestamp).toDate(),
+      id: (map['id'] ?? map['uid'] ?? '') as String,
+      name: (map['name'] ?? '') as String,
+      phone: (map['phone'] ?? map['phoneNumber'] ?? map['Phone']) as String?,
+      imageUrl: (map['imageUrl'] ?? map['photoUrl']) as String?,
+      email: map['email'] as String?,
+      role: parseAccountType(map['role']),
+      createdAt: _parseDate(map['createdAt']),
     );
   }
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value == null) return null;
+    if (value is Timestamp) return value.toDate();
+    if (value is String) return DateTime.tryParse(value);
+    if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
+    return null;
+  }
+}
+
+/// بيقبل "client" و"AccountType.client" (الداتا القديمة)
+AccountType? parseAccountType(dynamic value) {
+  if (value is! String) return null;
+  final clean = value.split('.').last;
+  for (final type in AccountType.values) {
+    if (type.name == clean) return type;
+  }
+  return null;
 }

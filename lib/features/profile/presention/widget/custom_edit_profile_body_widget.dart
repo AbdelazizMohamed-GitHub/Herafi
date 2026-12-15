@@ -5,16 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
+import 'package:herafi_app/core/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
-import 'package:herafi_app/features/profile/presention/screen/location_picker_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:herafi_app/features/profile/presention/screen/location_picker_screen.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_job_widget.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -24,8 +25,10 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
     required this.herafi,
     required this.selectedImage,
   });
+
   final ServiceProviderModel herafi;
   final Uint8List? selectedImage;
+
   @override
   State<CustomEditProfileBodyWidget> createState() =>
       _CustomEditProfileBodyWidgetState();
@@ -33,260 +36,266 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
 
 class _CustomEditProfileBodyWidgetState
     extends State<CustomEditProfileBodyWidget> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _locationController = TextEditingController();
+
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
+
   late final List<ServiceCategoryModel> _jobCategories;
-  bool get _hasProfessionalRole => widget.herafi.role != AccountType.client;
+  String? _job1;
+  String? _job2;
+  double? _latitude;
+  double? _longitude;
+
+  bool get _isProvider => widget.herafi.role != AccountType.client;
+
+  bool get _hasValidLocation {
+    final lat = _latitude;
+    final lng = _longitude;
+    return lat != null &&
+        lng != null &&
+        lat.isFinite &&
+        lng.isFinite &&
+        lat >= -90 &&
+        lat <= 90 &&
+        lng >= -180 &&
+        lng <= 180;
+  }
+
+  // ───────────────────────────── Lifecycle ─────────────────────────────
 
   @override
   void initState() {
     super.initState();
- _jobCategories =
-    widget.herafi.sector?.serviceCategories ?? [];
-    super.initState();
+    final herafi = widget.herafi;
 
-    // _jobCategories = widget.herafi.sector.serviceCategories;
-    if (_hasProfessionalRole) {
-      nameController.text = widget.herafi.name;
-      phoneController.text = widget.herafi.phoneNumber;
-      locationController.text = widget.herafi.location ?? '';
-      selectedJob1 = widget.herafi.jobTitle!.isNotEmpty
-          ? widget.herafi.jobTitle!.first
-          : null;
+    _nameController.text = herafi.name;
+    _phoneController.text = herafi.phoneNumber;
 
-      selectedJob2 = widget.herafi.jobTitle!.length > 1
-          ? widget.herafi.jobTitle!.last
-          : null;
-      selectedLatitude = widget.herafi.latitude;
-      selectedLongitude = widget.herafi.longitude;
+    if (_isProvider) {
+      _jobCategories = herafi.sector.serviceCategories;
+      _locationController.text = herafi.location ?? '';
+      _latitude = herafi.latitude;
+      _longitude = herafi.longitude;
+
+      final jobs = herafi.jobTitle ?? const <String>[];
+      _job1 = _validJobOrNull(jobs.isNotEmpty ? jobs[0] : null);
+      _job2 = _validJobOrNull(jobs.length > 1 ? jobs[1] : null);
     } else {
-      nameController.text = widget.herafi.name;
-      phoneController.text = widget.herafi.phoneNumber;
+      _jobCategories = const [];
     }
-  }
-
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController locationController = TextEditingController();
-  String? selectedJob1;
-  String? selectedJob2;
-  double? selectedLatitude;
-  double? selectedLongitude;
-  bool editMode = true; // حالة التعديل، افتراضيًا true
-  bool get _hasValidSelectedLocation {
-    final latitude = selectedLatitude;
-    final longitude = selectedLongitude;
-    return latitude != null &&
-        longitude != null &&
-        latitude.isFinite &&
-        longitude.isFinite &&
-        latitude >= -90 &&
-        latitude <= 90 &&
-        longitude >= -180 &&
-        longitude <= 180;
-  }
-
-  Future<void> _selectLocation() async {
-    final selectedLocation = await Navigator.of(context).push<LatLng>(
-      MaterialPageRoute(
-        builder: (_) => LocationPickerScreen(
-          initialLatitude: selectedLatitude,
-          initialLongitude: selectedLongitude,
-        ),
-      ),
-    );
-
-    if (!mounted || selectedLocation == null) {
-      return;
-    }
-
-    setState(() {
-      selectedLatitude = selectedLocation.latitude;
-      selectedLongitude = selectedLocation.longitude;
-    });
   }
 
   @override
   void dispose() {
-    nameController.dispose();
-    phoneController.dispose();
-    locationController.dispose();
+    _nameController.dispose();
+    _phoneController.dispose();
+    _locationController.dispose();
     super.dispose();
   }
 
+  /// Dropdown throws an assertion if the value isn't in its items,
+  /// so drop saved jobs that don't exist in the current category list.
+  String? _validJobOrNull(String? job) {
+    if (job == null) return null;
+    return _jobCategories.any((c) => c.name == job) ? job : null;
+  }
+
+  // ───────────────────────────── Actions ─────────────────────────────
+
+  Future<void> _selectLocation() async {
+    final location = await Navigator.of(context).push<LatLng>(
+      MaterialPageRoute(
+        builder: (_) => LocationPickerScreen(
+          initialLatitude: _latitude,
+          initialLongitude: _longitude,
+        ),
+      ),
+    );
+    if (!mounted || location == null) return;
+
+    setState(() {
+      _latitude = location.latitude;
+      _longitude = location.longitude;
+    });
+  }
+
+  void _showError(String message) {
+    CustomSnackBarWidget.show(
+      context,
+      message: message,
+      type: SnackBarType.error,
+    );
+  }
+
+  bool _validateJobs() {
+    if (_job1 == null || _job1!.trim().isEmpty) {
+      _showError('الرجاء اختيار الحرفة الأولى');
+      return false;
+    }
+    if (_job2 != null && _job2 == _job1) {
+      _showError('يجب أن تكون الحرفتان مختلفتين');
+      return false;
+    }
+    return true;
+  }
+
+  ServiceProviderModel _buildUpdatedModel() {
+    final base = widget.herafi.copyWith(
+      name: _nameController.text.trim(),
+      phoneNumber: _phoneController.text.trim(),
+    );
+    if (!_isProvider) return base;
+
+    return base.copyWith(
+      location: _locationController.text.trim(),
+      latitude: _latitude,
+      longitude: _longitude,
+      jobTitle: [_job1!, if (_job2 != null && _job2!.trim().isNotEmpty) _job2!],
+    );
+  }
+
+  UserModel _buildUpdatedUser(ServiceProviderModel updated) {
+    return UserModel(
+      id: updated.id,
+      name: updated.name,
+      phone: updated.phoneNumber,
+      imageUrl: updated.imageUrl,
+      role: updated.role,
+      createdAt: updated.createdAt,
+    );
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.always);
+      return;
+    }
+    if (_isProvider && !_validateJobs()) return;
+
+    final cubit = context.read<ProfileCubit>();
+    final updated = _buildUpdatedModel();
+
+    if (_isProvider) {
+      await cubit.updateProviderProfile(
+        provider: updated,
+        selectedImage: widget.selectedImage,
+      );
+    } else {
+      await cubit.updateClientProfile(
+        user: _buildUpdatedUser(updated),
+        selectedImage: widget.selectedImage,
+      );
+    }
+  }
+
+  // ───────────────────────────── UI ─────────────────────────────
+
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 16),
-          CustomTextForm(
-            enabled: editMode,
-            text: 'تعديل الاسم',
-            kType: TextInputType.name,
-            pIcon: Icons.person,
-            textController: nameController,
-            validator: AppValidate.name,
-          ),
-          const SizedBox(height: 16),
-          CustomTextForm(
-            enabled: editMode,
-            text: 'رقم الهاتف',
-            kType: TextInputType.phone,
-            pIcon: Icons.phone,
-            textController: phoneController,
-            validator: (value) {
-              if (_hasProfessionalRole || (value?.trim().isNotEmpty ?? false)) {
-                return AppValidate.phone(value);
-              }
-              return null;
-            },
-          ),
+    return BlocConsumer<ProfileCubit, ProfileState>(
+      listenWhen: (prev, curr) =>
+          curr is ProfileError ||
+          (curr is ProfileLoaded && prev is GetProfileDataLoading) ||
+          (curr is ClientProfileLoaded && prev is GetProfileDataLoading),
+      listener: (context, state) {
+        if (state is ProfileError) {
+          _showError(state.failure.message.toString());
+        } else if (state is ProfileLoaded || state is ClientProfileLoaded) {
+          context.pop(true);
+        }
+      },
+      builder: (context, state) {
+        final isLoading =
+            state is UpdateProfileDataLoading || state is GetProfileDataLoading;
 
-          // Job Title Dropdowns
-          _hasProfessionalRole
-              ? Column(
-                  children: [
-                    CustomJobWidget(
-                      categories: _jobCategories,
-                      enabled: editMode,
-                      selectedJob1: selectedJob1,
-                      selectedJob2: selectedJob2,
-                      onJob1Changed: (value) {
-                        setState(() {
-                          selectedJob1 = value;
-                        });
-                      },
-                      onJob2Changed: (value) {
-                        setState(() {
-                          selectedJob2 = value;
-                        });
-                      },
-                    ),
-
-                    CustomTextForm(
-                      enabled: editMode,
-                      text: 'تعديل الموقع',
-                      kType: TextInputType.streetAddress,
-                      pIcon: Icons.location_on,
-                      textController: locationController,
-                      validator: (value) => _hasValidSelectedLocation
-                          ? null
-                          : AppValidate.location(value),
-                      sIcon: IconButton(
-                        onPressed: editMode ? _selectLocation : null,
-                        icon: const Icon(Icons.map_outlined),
-                        tooltip: 'اختيار الموقع من الخريطة',
-                      ),
-                    ),
-                    if (_hasValidSelectedLocation)
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(top: 6, start: 12),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text('تم تحديد الموقع على الخريطة'),
-                        ),
-                      ),
-                    const SizedBox(height: 16),
-                  ],
-                )
-              : SizedBox(height: 16),
-          BlocConsumer<ProfileCubit, ProfileState>(
-            listener: (context, state) {
-              if (state is ProfileError) {
-                setState(() {
-                  editMode = true;
-                });
-                CustomSnackBarWidget.show(
-                  context,
-                  message: state.failure.message.toString(),
-                  type: SnackBarType.error,
-                );
-              } else if (state is UpdateProfileDataLoading) {
-                setState(() {
-                  editMode = false;
-                });
-                customSnackbarloadingwidget(
-                  context: context,
-                  message: 'جارٍ حفظ التعديلات...',
-                );
-              } else if (state is ProfileLoaded) {
-                context.pop(true); // إغلاق الشاشة والعودة إلى الشاشة السابقة
-              }
-            },
-            builder: (context, state) {
-              final isLoading = state is UpdateProfileDataLoading;
-              return CustomButton(
+        return Form(
+          key: _formKey,
+          autovalidateMode: _autovalidate,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 16),
+              _buildBasicFields(enabled: !isLoading),
+              if (_isProvider) _buildProviderFields(enabled: !isLoading),
+              const SizedBox(height: 16),
+              CustomButton(
                 icon: Icons.done,
-                onPressed: isLoading
-                    ? null
-                    : _hasProfessionalRole
-                    ? () async {
-                        if (!_formKey.currentState!.validate()) {
-                          return;
-                        }
-                        if (selectedJob1 == null ||
-                            selectedJob1!.trim().isEmpty) {
-                          CustomSnackBarWidget.show(
-                            context,
-                            message: 'الرجاء اختيار الحرفة الأولى',
-                            type: SnackBarType.error,
-                          );
-                          return;
-                        }
-                        if (selectedJob2 != null &&
-                            selectedJob2 == selectedJob1) {
-                          CustomSnackBarWidget.show(
-                            context,
-                            message: 'يجب أن تكون الحرفتان مختلفتين',
-                            type: SnackBarType.error,
-                          );
-                          return;
-                        }
-
-                        final updatedHerafi = widget.herafi.copyWith(
-                          id: widget.herafi.id,
-                          name: nameController.text.trim(),
-                          phoneNumber: phoneController.text.trim(),
-                          location: locationController.text.trim(),
-                          latitude: selectedLatitude,
-                          longitude: selectedLongitude,
-                          jobTitle: [
-                            selectedJob1!,
-                            if (selectedJob2 != null &&
-                                selectedJob2!.trim().isNotEmpty)
-                              selectedJob2!,
-                          ],
-                          imageUrl: widget.herafi.imageUrl,
-                        );
-                        await context.read<ProfileCubit>().updateProfileData(
-                          herafi: updatedHerafi,
-                          selectedImage: widget.selectedImage,
-                        );
-                      }
-                    : () async {
-                        if (!_formKey.currentState!.validate()) {
-                          return;
-                        }
-                        final updateUser = widget.herafi.copyWith(
-                          name: nameController.text.trim(),
-                          phoneNumber: phoneController.text.trim(),
-                        );
-                        await context.read<ProfileCubit>().updateProfileData(
-                          herafi: updateUser,
-                          selectedImage: widget.selectedImage,
-                        );
-                      },
+                isLoading: isLoading,
+                onPressed: _submit,
                 text: isLoading ? 'جارٍ الحفظ...' : 'حفظ التعديلات',
                 color: AppColors.goldColor,
                 textStyle: HerafiStyles.text20White,
-              );
-            },
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
-          SizedBox(height: 20),
-        ],
-      ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBasicFields({required bool enabled}) {
+    return Column(
+      children: [
+        CustomTextForm(
+          enabled: enabled,
+          text: 'تعديل الاسم',
+          kType: TextInputType.name,
+          pIcon: Icons.person,
+          textController: _nameController,
+          validator: AppValidate.name,
+        ),
+        const SizedBox(height: 16),
+        CustomTextForm(
+          enabled: enabled,
+          text: 'رقم الهاتف',
+          kType: TextInputType.phone,
+          pIcon: Icons.phone,
+          textController: _phoneController,
+          validator: (value) {
+            final hasValue = value?.trim().isNotEmpty ?? false;
+            return (_isProvider || hasValue) ? AppValidate.phone(value) : null;
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProviderFields({required bool enabled}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CustomJobWidget(
+          categories: _jobCategories,
+          enabled: enabled,
+          selectedJob1: _job1,
+          selectedJob2: _job2,
+          onJob1Changed: (value) => setState(() => _job1 = value),
+          onJob2Changed: (value) => setState(() => _job2 = value),
+        ),
+        CustomTextForm(
+          enabled: enabled,
+          text: 'تعديل الموقع',
+          kType: TextInputType.streetAddress,
+          pIcon: Icons.location_on,
+          textController: _locationController,
+          validator: (value) =>
+              _hasValidLocation ? null : AppValidate.location(value),
+          sIcon: IconButton(
+            onPressed: enabled ? _selectLocation : null,
+            icon: const Icon(Icons.map_outlined),
+            tooltip: 'اختيار الموقع من الخريطة',
+          ),
+        ),
+        if (_hasValidLocation)
+          const Padding(
+            padding: EdgeInsetsDirectional.only(top: 6, start: 12),
+            child: Text('تم تحديد الموقع على الخريطة'),
+          ),
+      ],
     );
   }
 }

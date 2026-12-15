@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/herafi_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart'
     show ServiceProviderModel;
+import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
@@ -31,21 +32,42 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
-  @override
-  Future<Either<Failure, ServiceProviderModel>> getHerafiData() async {
-    try {
-      final herafiModel = await userService.getHerafiData();
-      if (herafiModel != null) {
-        return Right(herafiModel);
-      } else {
-        return const Left(Failure(message: 'معرفناش نجيب بيانات حساب جوجل'));
-      }
-    } on FirebaseAuthException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } catch (e) {
-      return Left(Failure(message: e.toString()));
+@override
+Future<Either<Failure, UserModel>> getClientData() async {
+  try {
+    final userModel = await userService.getClientData();
+
+    if (userModel != null) {
+      return Right(userModel);
     }
+
+    return const Left(
+      Failure(message: 'معرفناش نجيب بيانات حساب العميل'),
+    );
+  } on FirebaseAuthException catch (e) {
+    return Left(Failure.fromCode(e.code));
+  } catch (e) {
+    return Left(Failure(message: e.toString()));
   }
+}
+@override
+Future<Either<Failure, ServiceProviderModel>> getProviderData() async {
+  try {
+    final providerModel = await userService.getProviderData();
+
+    if (providerModel != null) {
+      return Right(providerModel);
+    }
+
+    return const Left(
+      Failure(message: 'معرفناش نجيب بيانات مقدم الخدمة'),
+    );
+  } on FirebaseAuthException catch (e) {
+    return Left(Failure(message: e.toString()));
+  } catch (e) {
+    return Left(Failure(message: e.toString()));
+  }
+}
 
   @override
   Future<Either<Failure, ServiceProviderModel>> getHerafiById({
@@ -119,33 +141,55 @@ class ProfileRepoImpl implements ProfileRepo {
       return Left(Failure(message: e.toString()));
     }
   }
-
-  @override
-  Future<Either<Failure, void>> updateProfileData({
-    required Uint8List? selectedImage,
-    required ServiceProviderModel herafi,
-  }) async {
-    if (!await _hasInternetConnection()) {
-      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
-    }
-
-    try {
-      await userService.updateProfileData(
-        herafi: herafi,
-        selectedImage: selectedImage,
-      );
-
-      return const Right(null);
-    } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
-    } on SocketException {
-      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
-    } on TimeoutException {
-      return const Left(Failure(message: 'اتأكد من الاتصال بالإنترنت'));
-    } catch (e) {
-      return Left(Failure(message: e.toString()));
-    }
+@override
+  Future<Either<Failure, void>> updateClientProfile({
+  required UserModel user,
+  Uint8List? selectedImage,
+}) async {
+  if (!await _hasInternetConnection()) {
+    return const Left(
+      Failure(message: 'اتأكد من الاتصال بالإنترنت'),
+    );
   }
+
+  try {
+    await userService.updateClientProfile(
+      user: user,
+      selectedImage: selectedImage,
+    );
+
+    return const Right(null);
+  } on FirebaseException catch (e) {
+    return Left(Failure.fromCode(e.code));
+  } catch (e) {
+    return Left(Failure(message: e.toString()));
+  }
+}
+
+@override
+  Future<Either<Failure, void>> updateProviderProfile({
+  required ServiceProviderModel provider,
+  Uint8List? selectedImage,
+}) async {
+  if (!await _hasInternetConnection()) {
+    return const Left(
+      Failure(message: 'اتأكد من الاتصال بالإنترنت'),
+    );
+  }
+
+  try {
+    await userService.updateProviderProfile(
+      provider: provider,
+      selectedImage: selectedImage,
+    );
+
+    return const Right(null);
+  } on FirebaseException catch (e) {
+    return Left(Failure.fromCode(e.code));
+  } catch (e) {
+    return Left(Failure(message: e.toString()));
+  }
+}
 
   @override
   Future<Either<Failure, void>> deleteAccount() async {

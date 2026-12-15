@@ -148,6 +148,7 @@ class AuthService {
               id: firebaseUser.uid,
               role: AccountType.provider,
               createdAt: DateTime.now(),
+              imageUrl: firebaseUser.photoURL ?? '',
             )
             .toMap(),
       );
