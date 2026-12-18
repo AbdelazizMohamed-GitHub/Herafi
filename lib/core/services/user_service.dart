@@ -201,17 +201,18 @@ Future<void> updateProviderProfile({
 
   // Provider data only
   final profile = {
-    'id': provider.id,
-    'name': provider.name,
-    'role': AccountType.provider.name,
-    'sector': provider.sector.name,
-    'jobTitle': provider.jobTitle ?? [],
-    'location': provider.location,
-    'latitude': provider.latitude,
-    'longitude': provider.longitude,
-    'phoneNumber': provider.phoneNumber,
-    'imageUrl': imageUrl,
-  };
+  'id': provider.id,
+  'name': provider.name,
+  'role': AccountType.provider.name,
+  'sector': provider.sector.name,
+  'jobTitle': provider.jobTitle ?? [],
+  'location': provider.location,
+  'latitude': provider.latitude,
+  'longitude': provider.longitude,
+  'phoneNumber': provider.phoneNumber,
+  'whatsappNumber': provider.whatsappNumber, // ✅ أضف السطر ده
+  'imageUrl': imageUrl,
+};
 
   // Update Firestore
   await userRef.update(profile);
