@@ -1,7 +1,6 @@
 class AppImage {
    ///////// Basi Image
-  static const String logoDark = 'assets/images/logo_dark.png';
-  static const String logoLight = 'assets/images/logo_light.png';
+  static const String logo = 'assets/images/app_logo.png';
   static const String facebook = 'assets/images/facebook.png';
   static const String google = 'assets/images/google.png';
   static const String emptyUserPicture = 'assets/images/empty_user_picture.png';
