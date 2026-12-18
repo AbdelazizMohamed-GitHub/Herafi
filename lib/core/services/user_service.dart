@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:typed_data';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
@@ -15,7 +14,7 @@ class UserService {
 
   UserService(this._firestore, this._auth);
 
-  late String?  userId = _auth.currentUser?.uid;
+  late String? userId = _auth.currentUser?.uid;
 
   Future<List<ReviewModel>> getReviews({required String herafiId}) async {
     final snapshot = await _firestore
@@ -90,38 +89,33 @@ class UserService {
     });
   }
 
-Future<ServiceProviderModel?> getProviderData() async {
-  final currentUserId = _auth.currentUser?.uid;
+  Future<ServiceProviderModel?> getProviderData() async {
+    final currentUserId = _auth.currentUser?.uid;
 
-  if (currentUserId == null) return null;
+    if (currentUserId == null) return null;
 
-  final doc = await _firestore
-      .collection('users')
-      .doc(currentUserId)
-      .get();
+    final doc = await _firestore.collection('users').doc(currentUserId).get();
 
-  final data = doc.data();
+    final data = doc.data();
 
-  if (data == null) return null;
+    if (data == null) return null;
 
-  return ServiceProviderModel.fromMap(data);
-}
-Future<UserModel?> getClientData() async {
-  final currentUserId = _auth.currentUser?.uid;
+    return ServiceProviderModel.fromMap(data);
+  }
 
-  if (currentUserId == null) return null;
+  Future<UserModel?> getClientData() async {
+    final currentUserId = _auth.currentUser?.uid;
 
-  final doc = await _firestore
-      .collection('users')
-      .doc(currentUserId)
-      .get();
+    if (currentUserId == null) return null;
 
-  final data = doc.data();
+    final doc = await _firestore.collection('users').doc(currentUserId).get();
 
-  if (data == null) return null;
+    final data = doc.data();
 
-  return UserModel.fromMap(data);
-}
+    if (data == null) return null;
+
+    return UserModel.fromMap(data);
+  }
 
   Future<ServiceProviderModel?> getHerafiById({
     required String herafiId,
@@ -132,131 +126,112 @@ Future<UserModel?> getClientData() async {
     return data == null ? null : ServiceProviderModel.fromMap(data);
   }
 
- 
-/// Update Client Profile
-Future<void> updateClientProfile({
-  required UserModel user,
-  Uint8List? selectedImage,
-}) async {
-  if (userId == null) {
-    throw Exception('not_authenticated');
+  /// Update Client Profile
+  Future<void> updateClientProfile({
+    required UserModel user,
+    Uint8List? selectedImage,
+  }) async {
+    if (userId == null) {
+      throw Exception('not_authenticated');
+    }
+
+    final userRef = _firestore.collection('users').doc(userId);
+
+    // Get old image
+    final snapshot = await userRef.get();
+    final oldImageUrl = snapshot.data()?['imageUrl'] as String?;
+
+    // Upload new image
+    final newImageUrl = await _uploadNewImage(selectedImage: selectedImage);
+
+    final imageUrl = newImageUrl ?? user.imageUrl;
+
+    // Client data only
+    final profile = {
+      'id': user.id,
+      'name': user.name,
+      'role': AccountType.client.name,
+      'phone': user.phone,
+      'phoneNumber': user.phone,
+      'imageUrl': imageUrl,
+    };
+
+    // Update Firestore
+    await userRef.update(profile);
+
+    // Delete old image after successful update
+    await _deleteOldImage(oldImageUrl: oldImageUrl, newImageUrl: newImageUrl);
   }
 
-  final userRef = _firestore.collection('users').doc(userId);
+  /// Update Service Provider Profile
+  Future<void> updateProviderProfile({
+    required ServiceProviderModel provider,
+    Uint8List? selectedImage,
+  }) async {
+    if (userId == null) {
+      throw Exception('not_authenticated');
+    }
 
-  // Get old image
-  final snapshot = await userRef.get();
-  final oldImageUrl =
-      snapshot.data()?['imageUrl'] as String?;
+    final userRef = _firestore.collection('users').doc(userId);
 
-  // Upload new image
-  final newImageUrl = await _uploadNewImage(
-    selectedImage: selectedImage,
-  );
+    // Get old image
+    final snapshot = await userRef.get();
+    final oldImageUrl = snapshot.data()?['imageUrl'] as String?;
 
-  final imageUrl = newImageUrl ?? user.imageUrl;
+    // Upload new image
+    final newImageUrl = await _uploadNewImage(selectedImage: selectedImage);
 
-  // Client data only
-  final profile = {
-    'id': user.id,
-    'name': user.name,
-    'role': AccountType.client.name,
-    'phone': user.phone,
-    'phoneNumber': user.phone,
-    'imageUrl': imageUrl,
-  };
+    final imageUrl = newImageUrl ?? provider.imageUrl;
 
-  // Update Firestore
-  await userRef.update(profile);
+    // Provider data only
+    final profile = provider.copyWith(
+      name: provider.name,
+      phoneNumber: provider.phoneNumber,
+      whatsappNumber: provider.whatsappNumber,
+      imageUrl: imageUrl,
+      latitude: provider.latitude,
+      longitude: provider.longitude,
+      jobTitle: provider.jobTitle,
+      location: provider.location,
+    );
 
-  // Delete old image after successful update
-  await _deleteOldImage(
-    oldImageUrl: oldImageUrl,
-    newImageUrl: newImageUrl,
-  );
-}
+    // Update Firestore
+    await userRef.update(profile.toMap());
 
-/// Update Service Provider Profile
-Future<void> updateProviderProfile({
-  required ServiceProviderModel provider,
-  Uint8List? selectedImage,
-}) async {
-  if (userId == null) {
-    throw Exception('not_authenticated');
+    // Delete old image after successful update
+    await _deleteOldImage(oldImageUrl: oldImageUrl, newImageUrl: newImageUrl);
   }
 
-  final userRef = _firestore.collection('users').doc(userId);
+  /// Upload new image
+  Future<String?> _uploadNewImage({required Uint8List? selectedImage}) async {
+    if (selectedImage == null) return null;
 
-  // Get old image
-  final snapshot = await userRef.get();
-  final oldImageUrl =
-      snapshot.data()?['imageUrl'] as String?;
+    final imageUrl = await SupabaseService().uploadImage(
+      fileBytes: selectedImage,
+      fileExtension: 'jpg',
+    );
 
-  // Upload new image
-  final newImageUrl = await _uploadNewImage(
-    selectedImage: selectedImage,
-  );
+    if (imageUrl == null || imageUrl.isEmpty) {
+      throw Exception('Image upload failed');
+    }
 
-  final imageUrl = newImageUrl ?? provider.imageUrl;
-
-  // Provider data only
-  final profile = {
-  'id': provider.id,
-  'name': provider.name,
-  'role': AccountType.provider.name,
-  'sector': provider.sector.name,
-  'jobTitle': provider.jobTitle ?? [],
-  'location': provider.location,
-  'latitude': provider.latitude,
-  'longitude': provider.longitude,
-  'phoneNumber': provider.phoneNumber,
-  'whatsappNumber': provider.whatsappNumber, // ✅ أضف السطر ده
-  'imageUrl': imageUrl,
-};
-
-  // Update Firestore
-  await userRef.update(profile);
-
-  // Delete old image after successful update
-  await _deleteOldImage(
-    oldImageUrl: oldImageUrl,
-    newImageUrl: newImageUrl,
-  );
-}
-
-/// Upload new image
-Future<String?> _uploadNewImage({
-  required Uint8List? selectedImage,
-}) async {
-  if (selectedImage == null) return null;
-
-  final imageUrl = await SupabaseService().uploadImage(
-    fileBytes: selectedImage,
-    fileExtension: 'jpg',
-  );
-
-  if (imageUrl == null || imageUrl.isEmpty) {
-    throw Exception('Image upload failed');
+    return imageUrl;
   }
 
-  return imageUrl;
-}
+  /// Delete old image
+  Future<void> _deleteOldImage({
+    required String? oldImageUrl,
+    required String? newImageUrl,
+  }) async {
+    if (newImageUrl == null ||
+        oldImageUrl == null ||
+        oldImageUrl.isEmpty ||
+        oldImageUrl == newImageUrl) {
+      return;
+    }
 
-/// Delete old image
-Future<void> _deleteOldImage({
-  required String? oldImageUrl,
-  required String? newImageUrl,
-}) async {
-  if (newImageUrl == null ||
-      oldImageUrl == null ||
-      oldImageUrl.isEmpty ||
-      oldImageUrl == newImageUrl) {
-    return;
+    await SupabaseService().deleteImageByUrl(oldImageUrl);
   }
-
-  await SupabaseService().deleteImageByUrl(oldImageUrl);
-}
-
 
   Future<void> deleteUserData() async {
     await FirebaseAuth.instance.authStateChanges().first;
@@ -350,6 +325,4 @@ Future<void> _deleteOldImage({
       rethrow;
     }
   }
-
-  
 }
