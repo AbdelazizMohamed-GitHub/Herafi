@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
@@ -12,16 +11,24 @@ import 'package:herafi_app/features/home/presention/screen/search_result_screen.
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/screen/edit_profile_screen.dart';
+import 'package:herafi_app/features/profile/presention/screen/full_screen_image_viewer.dart';
 import 'package:herafi_app/features/profile/presention/screen/profile_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
 import 'package:herafi_app/features/settings/presention/screen/settings_screen.dart';
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
+class ImageViewerArgs {
+  final String imageUrl;
+  final Object heroTag;
+
+  const ImageViewerArgs({required this.imageUrl, required this.heroTag});
+}
+
 final appRouter = GoRouter(
   initialLocation:
-  //  FirebaseAuth.instance.currentUser == null
-  //     ? AppRoutes.welcome
-  //     : 
+      //  FirebaseAuth.instance.currentUser == null
+      //     ? AppRoutes.welcome
+      //     :
       AppRoutes.home,
 
   routes: [
@@ -77,6 +84,17 @@ final appRouter = GoRouter(
           builder: (context, state) {
             final herafi = state.extra as ServiceProviderModel?;
             return ProfileScreen(herafi: herafi);
+          },
+        ),
+        GoRoute(
+          path: AppRoutes.imageViewer,
+          builder: (context, state) {
+            final args = state.extra as ImageViewerArgs;
+
+            return ImageViewerScreen(
+              imageUrl: args.imageUrl,
+              heroTag: args.heroTag,
+            );
           },
         ),
         GoRoute(

@@ -11,6 +11,8 @@ class AppRoutes {
   static const String searchResult = '/searchResult';
 
   static const String profile = '/profile';
+  static const String imageViewer = '/imageViewer';
+
   static const String editProfile = '/editProfile';
   static const String privacy = '/privacy';
   static const String settings = '/settings';
