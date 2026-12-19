@@ -38,11 +38,15 @@ class CustomEditProfileBodyWidget extends StatefulWidget {
 
 class _CustomEditProfileBodyWidgetState
     extends State<CustomEditProfileBodyWidget> {
+  /// أقصى عدد حروف للنبذة
+  static const _bioMaxLength = 300;
+
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _whatsappController = TextEditingController();
   final _locationController = TextEditingController();
+  final _descriptionController = TextEditingController();
 
   /// هل الواتساب نفس رقم الهاتف؟
   bool _sameWhatsAppAsPhone = true;
@@ -81,6 +85,9 @@ class _CustomEditProfileBodyWidgetState
       _latitude = herafi.latitude;
       _longitude = herafi.longitude;
 
+      // لو description في الموديل مش nullable شيل `?? ''`
+      _descriptionController.text = herafi.description ?? '';
+
       final jobs = herafi.jobTitle ?? const <String>[];
       _job1 = AppFuncation.validJobOrNull(
         jobs.isNotEmpty ? jobs[0] : null,
@@ -101,6 +108,8 @@ class _CustomEditProfileBodyWidgetState
     _phoneController.dispose();
     _whatsappController.dispose();
     _locationController.dispose();
+    _descriptionController.dispose();
+
     super.dispose();
   }
 
@@ -158,6 +167,7 @@ class _CustomEditProfileBodyWidgetState
       location: _locationController.text.trim(),
       latitude: _latitude,
       longitude: _longitude,
+      description: _descriptionController.text.trim(),
       jobTitle: [_job1!, if (_job2 != null && _job2!.trim().isNotEmpty) _job2!],
     );
   }
@@ -347,6 +357,46 @@ class _CustomEditProfileBodyWidgetState
             padding: EdgeInsetsDirectional.only(top: 6, start: 12),
             child: Text('تم تحديد الموقع على الخريطة'),
           ),
+
+        const SizedBox(height: 12),
+
+        // نبذة عن الصنايعي (اختيارية)
+        CustomTextForm(
+          enabled: enabled,
+          text: 'اكتب نبذة عنك',
+          kType: TextInputType.multiline,
+          lines: 3,
+          pIcon: Icons.info_outline,
+          textController: _descriptionController,
+          validator: (value) {
+            if ((value?.trim().length ?? 0) > _bioMaxLength) {
+              return 'النبذة لازم تكون أقل من $_bioMaxLength حرف';
+            }
+            return null;
+          },
+        ),
+
+        // عداد الحروف
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _descriptionController,
+          builder: (context, value, _) {
+            final length = value.text.trim().length;
+            final over = length > _bioMaxLength;
+            return Padding(
+              padding: const EdgeInsetsDirectional.only(top: 6, end: 12),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  '$length/$_bioMaxLength',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: over ? Theme.of(context).colorScheme.error : null,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ],
     );
   }

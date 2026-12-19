@@ -8,7 +8,6 @@ import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/router/app_router.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
