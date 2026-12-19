@@ -7,8 +7,8 @@ import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
 
-class CustomHerafiList extends StatelessWidget {
-  const CustomHerafiList({super.key});
+class CustomHomeList extends StatelessWidget {
+  const CustomHomeList({super.key});
 
   @override
   Widget build(BuildContext context) {

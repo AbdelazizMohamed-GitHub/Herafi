@@ -1,4 +1,4 @@
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 
 class HomeState {}
@@ -18,6 +18,6 @@ class HomeLoaded extends HomeState {
 }
 
 class HomeError extends HomeState {
-  final Failure failure;
+  final AppFailure failure;
   HomeError({required this.failure});
 }

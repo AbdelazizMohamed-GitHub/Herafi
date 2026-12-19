@@ -1,29 +1,29 @@
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
 
 abstract class ProfileRepo {
-  Future<Either<Failure, void>> deleteAccount();
+  Future<Either<AppFailure, void>> deleteAccount();
 
-Future<Either<Failure, UserModel>> getClientData();
+  Future<Either<AppFailure, UserModel>> getClientData();
 
-Future<Either<Failure, ServiceProviderModel>> getProviderData();
+  Future<Either<AppFailure, ServiceProviderModel>> getProviderData();
 
-  Future<Either<Failure, ServiceProviderModel>> getHerafiById({
+  Future<Either<AppFailure, ServiceProviderModel>> getHerafiById({
     required String herafiId,
   });
 
-  Future<Either<Failure, List<ReviewModel>>> getReviews({
+  Future<Either<AppFailure, List<ReviewModel>>> getReviews({
     required String herafiId,
   });
 
-  Future<Either<Failure, bool>> hasUserReviewed({required String herafiId});
+  Future<Either<AppFailure, bool>> hasUserReviewed({required String herafiId});
 
-  Future<Either<Failure, bool>> addReview({
+  Future<Either<AppFailure, bool>> addReview({
     required String herafiId,
     required String userId,
     required String userName,
@@ -31,12 +31,12 @@ Future<Either<Failure, ServiceProviderModel>> getProviderData();
     required String comment,
   });
 
- Future<Either<Failure, void>> updateClientProfile({
+  Future<Either<AppFailure, void>> updateClientProfile({
     required UserModel user,
     Uint8List? selectedImage,
   });
 
-  Future<Either<Failure, void>> updateProviderProfile({
+  Future<Either<AppFailure, void>> updateProviderProfile({
     required ServiceProviderModel provider,
     Uint8List? selectedImage,
   });

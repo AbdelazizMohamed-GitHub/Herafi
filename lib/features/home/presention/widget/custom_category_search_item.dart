@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 
 class CustomCategorySearchItem extends StatelessWidget {
@@ -30,8 +30,8 @@ class CustomCategorySearchItem extends StatelessWidget {
         child: Text(
           category.name,
           style: currentIndex == index
-              ? HerafiStyles.text16BoldWhite.copyWith(color: scheme.onPrimary)
-              : HerafiStyles.text16Bold,
+              ? AppStyles.text16BoldWhite.copyWith(color: scheme.onPrimary)
+              : AppStyles.text16Bold,
         ),
       ),
     );

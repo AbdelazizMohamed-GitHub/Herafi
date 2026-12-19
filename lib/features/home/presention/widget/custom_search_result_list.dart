@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
@@ -38,7 +38,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
   void _openHerafi(ServiceProviderModel herafi) {
     FocusScope.of(context).unfocus();
     widget.onHerafiSelected(herafi);
-    context.push(HerafiRoutes.profile, extra: herafi);
+    context.push(AppRoutes.profile, extra: herafi);
   }
 
   Future<void> _selectSortOption(SearchSortOption option) async {
@@ -91,12 +91,9 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                 isDistanceLoading
                     ? 'جاري تحديد موقعك...'
                     : switch (option) {
-                        SearchSortOption.newest =>
-                          'الأحدث',
-                        SearchSortOption.rating =>
-                          'الأعلى تقييماً',
-                        SearchSortOption.distance =>
-                          'الأقرب',
+                        SearchSortOption.newest => 'الأحدث',
+                        SearchSortOption.rating => 'الأعلى تقييماً',
+                        SearchSortOption.distance => 'الأقرب',
                       },
               ),
               selected: _sortOption == option,
@@ -132,9 +129,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(
-                  herafi.jobTitle!.join(' و '),
-                ),
+                subtitle: Text(herafi.jobTitle!.join(' و ')),
               );
             },
           ),
@@ -153,13 +148,13 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
               Expanded(
                 child: Text(
                   'آخر الحرفيين اللي زرتهم',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              TextButton(
-                onPressed: widget.onClearHistory,
-                child: Text('مسح'),
-              ),
+              TextButton(onPressed: widget.onClearHistory, child: Text('مسح')),
             ],
           ),
         ),
@@ -180,9 +175,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
                   ),
                 ),
                 title: Text(herafi.name),
-                subtitle: Text(
-                  herafi.jobTitle!.join(' و '),
-                ),
+                subtitle: Text(herafi.jobTitle!.join(' و ')),
               );
             },
           ),
@@ -202,10 +195,7 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
     if (widget.recentHerafis.isEmpty) {
       return Center(
-        child: Text(
-          'ابدأ البحث',
-          style: const TextStyle(fontSize: 16),
-        ),
+        child: Text('ابدأ البحث', style: const TextStyle(fontSize: 16)),
       );
     }
 

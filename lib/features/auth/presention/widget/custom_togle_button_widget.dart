@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 
 class CustomTogleButtonWidget extends StatefulWidget {
@@ -33,7 +33,7 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
               }),
               label: Text(
                 "جوجل",
-                style: HerafiStyles.text14Bold.copyWith(
+                style: AppStyles.text14Bold.copyWith(
                   color: isGoogle ? Colors.white : Colors.black,
                 ),
               ),
@@ -58,7 +58,7 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
               }),
               label: Text(
                 "البريد و كلمة المرور",
-                style: HerafiStyles.text14Bold.copyWith(
+                style: AppStyles.text14Bold.copyWith(
                   color: isGoogle ? Colors.black : Colors.white,
                 ),
               ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/widget/custom_drop_down_form_field_widget.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_service_List.dart';
+import 'package:herafi_app/features/auth/presention/widget/custom_service_list.dart';
 
 class CustomServiceProviderBody extends StatelessWidget {
   const CustomServiceProviderBody({

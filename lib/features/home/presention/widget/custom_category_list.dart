@@ -33,13 +33,13 @@ class CustomCategoryList extends StatelessWidget {
               onTap: () => cubit.selectCategory(category.name),
               behavior: HitTestBehavior.opaque,
               child: SizedBox(
-                width: 64,
+                width: 62,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
+                    AnimatedContainer(
                       width: 60,
-                      height: 60,
+                      height: 50,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected ? scheme.primary : category.color,
@@ -51,6 +51,7 @@ class CustomCategoryList extends StatelessWidget {
                               : scheme.outline,
                         ),
                       ),
+                      duration: Duration(microseconds: 1600),
                       child: SvgPicture.asset(
                         category.imagePath,
                         width: 30,

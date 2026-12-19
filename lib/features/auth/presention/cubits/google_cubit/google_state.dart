@@ -1,8 +1,5 @@
-
-
-
 import 'package:equatable/equatable.dart';
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 
 sealed class GoogleState extends Equatable {
   const GoogleState();
@@ -37,7 +34,7 @@ class GoogleLoginSuccess extends GoogleState {
 class GoogleFailure extends GoogleState {
   const GoogleFailure(this.failure);
 
-  final Failure failure;
+  final AppFailure failure;
 
   @override
   List<Object?> get props => [failure];

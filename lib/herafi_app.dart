@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/router/herafi_router.dart';
+import 'package:herafi_app/core/router/app_router.dart';
 import 'package:herafi_app/core/app/theme/app_theme.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/settings_state.dart';

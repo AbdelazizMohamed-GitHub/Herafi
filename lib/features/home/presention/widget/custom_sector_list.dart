@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
@@ -23,7 +23,7 @@ class CustomSectorList extends StatelessWidget {
             scrollDirection: Axis.horizontal,
 
             itemCount: Sector.values.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, i) {
               final sector = Sector.values[i];
               final selected = sector == cubit.selectedSector;
@@ -58,8 +58,8 @@ class CustomSectorList extends StatelessWidget {
                       Text(
                         info.name,
                         style: selected
-                            ? HerafiStyles.text12BoldWhite
-                            : HerafiStyles.text12Bold.copyWith(
+                            ? AppStyles.text12BoldWhite
+                            : AppStyles.text12Bold.copyWith(
                                 color: Colors.black,
                               ),
                       ),

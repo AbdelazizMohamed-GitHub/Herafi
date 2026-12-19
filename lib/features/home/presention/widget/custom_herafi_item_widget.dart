@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
 import 'package:intl/intl.dart';
@@ -29,7 +29,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        context.push(HerafiRoutes.profile, extra: herafi);
+        context.push(AppRoutes.profile, extra: herafi);
       },
       child: AspectRatio(
         aspectRatio: 10 / 3,
@@ -67,7 +67,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             herafi.name,
-                            style: HerafiStyles.text16Bold,
+                            style: AppStyles.text16Bold,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
@@ -76,7 +76,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${NumberFormat.decimalPattern(Localizations.localeOf(context).toString()).format(herafi.rating)} $reviewCountLabel',
-                            style: HerafiStyles.text14Bold,
+                            style: AppStyles.text14Bold,
                           ),
                         ],
                       ),
@@ -99,7 +99,7 @@ class CustomHerafiItemWidget extends StatelessWidget {
                                             herafi.longitude != null
                                       ? 'موقع على الخريطة'
                                       : 'لا يوجد عنوان',
-                                  style: HerafiStyles.text12Bold,
+                                  style: AppStyles.text12Bold,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),

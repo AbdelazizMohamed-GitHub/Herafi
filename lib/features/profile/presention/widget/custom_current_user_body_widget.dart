@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/core/widget/custom_loading_widget.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
@@ -10,7 +10,6 @@ import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
-import 'package:herafi_app/features/settings/presention/widget/custom_profile_settings_section.dart';
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});
@@ -25,10 +24,9 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           state is ProfileLoaded,
       listener: (context, state) {
         if (state is AccountDeleted) {
-          context.go(HerafiRoutes.welcome);
+          context.go(AppRoutes.welcome);
         }
         if (state is ProfileError) {
-          print("Error ${state.failure.hashCode } ${state.failure.message.toString()}");
           CustomSnackBarWidget.showToast(
             message: state.failure.message.toString(),
             type: SnackBarType.error,
@@ -60,13 +58,13 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                     children: [
                       CustomButton(
                         onPressed: () => context.push(
-                          HerafiRoutes.editProfile,
+                          AppRoutes.editProfile,
                           extra: state.herafi,
                         ),
                         icon: Icons.edit,
                         text: 'تعديل الملف الشخصي',
                         color: Theme.of(context).colorScheme.primary,
-                        textStyle: HerafiStyles.text20White,
+                        textStyle: AppStyles.text20White,
                         iconColor: Colors.white,
                       ),
                     ],

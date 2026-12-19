@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
@@ -30,25 +30,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
           BlocListener<EmailAndPasswordCubit, EmailAndPasswordState>(
             listener: (context, state) {
               if (state is EmailAndPasswordSignUpSuccess) {
-                context.go(HerafiRoutes.home);
+                context.go(AppRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
                 CustomSnackBarWidget.showToast(
                   message: state.failure.message.toString(),
                 );
               }
-              
             },
           ),
           BlocListener<GoogleCubit, GoogleState>(
             listener: (context, state) {
               if (state is GoogleSignUpSuccess) {
-                context.go(HerafiRoutes.home);
+                context.go(AppRoutes.home);
               } else if (state is GoogleFailure) {
                 CustomSnackBarWidget.showToast(
                   type: SnackBarType.error,
                   message: state.failure.message.toString(),
                 );
-              } 
+              }
             },
           ),
         ],

@@ -2,9 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
@@ -34,7 +34,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-      context.go(HerafiRoutes.signIn);
+      context.go(AppRoutes.signIn);
       return;
     }
 
@@ -83,7 +83,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('أضف تقييمك', style: HerafiStyles.text20Bold),
+                Text('أضف تقييمك', style: AppStyles.text20Bold),
 
                 const SizedBox(height: 16),
 

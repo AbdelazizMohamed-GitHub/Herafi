@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
@@ -65,7 +65,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                     const SizedBox(height: 8),
                     Text(
                       'اختر طريقة تسجيل الدخول',
-                      style: HerafiStyles.text16Bold,
+                      style: AppStyles.text16Bold,
                     ),
                     const SizedBox(height: 8),
                     CustomTextForm(
@@ -113,16 +113,14 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                           ? 'جاري تسجيل الدخول'
                           : 'تسجيل الدخول',
                       color: AppColors.goldColor,
-                      textStyle: HerafiStyles.text16BoldWhite,
+                      textStyle: AppStyles.text16BoldWhite,
                     ),
 
                     // ...
-                   
-
                     Row(
                       children: [
                         Expanded(child: Divider(height: 60)),
-                        Text("أو", style: HerafiStyles.text18Bold),
+                        Text("أو", style: AppStyles.text18Bold),
                         Expanded(child: Divider()),
                       ],
                     ),
@@ -133,7 +131,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                           : () => context.read<GoogleCubit>().login(),
                       text: 'المتابعة بجوجل',
                       color: AppColors.darkBlueColor,
-                      textStyle: HerafiStyles.text16BoldWhite,
+                      textStyle: AppStyles.text16BoldWhite,
                       buttonIcon: Image.asset(AppImage.google, height: 24),
                     ),
 
@@ -141,17 +139,14 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          'هل ليس لديك حساب؟',
-                          style: HerafiStyles.text20Bold,
-                        ),
+                        Text('هل ليس لديك حساب؟', style: AppStyles.text20Bold),
                         TextButton(
                           onPressed: () {
-                            context.push(HerafiRoutes.signUp);
+                            context.push(AppRoutes.signUp);
                           },
                           child: Text(
                             ' ءانشاء حساب',
-                            style: HerafiStyles.text20Bold,
+                            style: AppStyles.text20Bold,
                           ),
                         ),
                       ],

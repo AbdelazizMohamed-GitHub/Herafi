@@ -1,5 +1,4 @@
-
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 
@@ -18,9 +17,7 @@ class UpdateProfileDataLoading extends ProfileState {}
 class ClientProfileLoaded extends ProfileState {
   final UserModel user;
 
-  ClientProfileLoaded({
-    required this.user,
-  });
+  ClientProfileLoaded({required this.user});
 }
 
 // ==================== Provider Profile ====================
@@ -28,9 +25,7 @@ class ClientProfileLoaded extends ProfileState {
 class ProfileLoaded extends ProfileState {
   final ServiceProviderModel herafi;
 
-  ProfileLoaded({
-    required this.herafi,
-  });
+  ProfileLoaded({required this.herafi});
 }
 
 // ==================== Reviews ====================
@@ -38,19 +33,14 @@ class ProfileLoaded extends ProfileState {
 class CheckUserReviewedLoading extends ProfileState {
   final String herafiId;
 
-  CheckUserReviewedLoading({
-    required this.herafiId,
-  });
+  CheckUserReviewedLoading({required this.herafiId});
 }
 
 class CheckUserReviewedLoaded extends ProfileState {
   final bool isReviewed;
   final ServiceProviderModel? herafi;
 
-  CheckUserReviewedLoaded({
-    required this.isReviewed,
-    this.herafi,
-  });
+  CheckUserReviewedLoaded({required this.isReviewed, this.herafi});
 }
 
 class AddReviewLoading extends ProfileState {}
@@ -64,11 +54,9 @@ class AccountDeletLoading extends ProfileState {}
 class AccountDeleted extends ProfileState {}
 
 class DeleteAccountError extends ProfileState {
-  final Failure failure;
+  final AppFailure failure;
 
-  DeleteAccountError({
-    required this.failure,
-  });
+  DeleteAccountError({required this.failure});
 }
 
 class ProfileLoggedOut extends ProfileState {}
@@ -76,9 +64,7 @@ class ProfileLoggedOut extends ProfileState {}
 // ==================== Error ====================
 
 class ProfileError extends ProfileState {
-  final Failure failure;
+  final AppFailure failure;
 
-  ProfileError({
-    required this.failure,
-  });
+  ProfileError({required this.failure});
 }

@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
@@ -183,7 +183,7 @@ class AuthService {
   Future<void> deleteAccount({AuthCredential? reauthCredential}) async {
     final user = auth.currentUser;
     if (user == null) {
-      throw Failure(message: 'الحساب غير موجود');
+      throw AppFailure(message: 'الحساب غير موجود');
     }
 
     if (reauthCredential != null) {

@@ -21,27 +21,32 @@ import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/sea
 import 'package:herafi_app/features/profile/data/repo_impl/pofile_repo_impl.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 final getIt = GetIt.instance;
 
 void setupServiceLocator() {
   getIt.registerLazySingleton<GoogleSignIn>(() => GoogleSignIn.instance);
   getIt.registerLazySingleton<AuthService>(
-    () => AuthService(googleSignIn: getIt<GoogleSignIn>(), auth: FirebaseAuth.instance, firestore: FirebaseFirestore.instance),
+    () => AuthService(
+      googleSignIn: getIt<GoogleSignIn>(),
+      auth: FirebaseAuth.instance,
+      firestore: FirebaseFirestore.instance,
+    ),
   );
-  getIt.registerLazySingleton<UserService>(() => UserService(FirebaseFirestore.instance,FirebaseAuth.instance));
-  getIt.registerLazySingleton<HerfaService>(() => HerfaService());
+  getIt.registerLazySingleton<UserService>(
+    () => UserService(firestore: FirebaseFirestore.instance,auth: FirebaseAuth.instance,supabase: Supabase.instance.client),
+  );
+  getIt.registerLazySingleton<HomeService>(() => HomeService(firestore:FirebaseFirestore.instance ));
   getIt.registerLazySingleton<LocationService>(() => LocationService());
   getIt.registerLazySingleton<RecentHerafiService>(() => RecentHerafiService());
 
   getIt.registerLazySingleton<AuthRepo>(
-    () => AuthRepoImpl(
-      authService: getIt<AuthService>(),
-    ),
+    () => AuthRepoImpl(authService: getIt<AuthService>()),
   );
- 
+
   getIt.registerLazySingleton<HomeRepo>(
-    () => HomeRepoImpl(herfaService: getIt<HerfaService>()),
+    () => HomeRepoImpl(herfaService: getIt<HomeService>()),
   );
   getIt.registerLazySingleton<SearchRepo>(() => SearchRepoImpl());
   getIt.registerLazySingleton<ProfileRepo>(
@@ -51,17 +56,9 @@ void setupServiceLocator() {
     ),
   );
 
-  getIt.registerFactory<GoogleCubit>(
-    () => GoogleCubit(
-     getIt<AuthRepo>(),
-     
-    ),
-  );
-   getIt.registerFactory<EmailAndPasswordCubit>(
-    () => EmailAndPasswordCubit(
-     getIt<AuthRepo>(),
-     
-    ),
+  getIt.registerFactory<GoogleCubit>(() => GoogleCubit(getIt<AuthRepo>()));
+  getIt.registerFactory<EmailAndPasswordCubit>(
+    () => EmailAndPasswordCubit(getIt<AuthRepo>()),
   );
   getIt.registerFactory<HomeCubit>(
     () => HomeCubit(homeRepo: getIt<HomeRepo>()),

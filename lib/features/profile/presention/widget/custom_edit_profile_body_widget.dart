@@ -7,11 +7,11 @@ import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 
 import 'package:herafi_app/core/app/utils/app_validate.dart';
-import 'package:herafi_app/core/app/utils/appfucation.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -58,7 +58,7 @@ class _CustomEditProfileBodyWidgetState
   bool get _isProvider => widget.herafi.role != AccountType.client;
 
   bool get _hasValidLocation =>
-      AppFunction.isValidLocation(_latitude, _longitude);
+      AppFuncation.isValidLocation(_latitude, _longitude);
 
   // ───────────────────────────── Lifecycle ─────────────────────────────
 
@@ -82,11 +82,11 @@ class _CustomEditProfileBodyWidgetState
       _longitude = herafi.longitude;
 
       final jobs = herafi.jobTitle ?? const <String>[];
-      _job1 = AppFunction.validJobOrNull(
+      _job1 = AppFuncation.validJobOrNull(
         jobs.isNotEmpty ? jobs[0] : null,
         _jobCategories,
       );
-      _job2 = AppFunction.validJobOrNull(
+      _job2 = AppFuncation.validJobOrNull(
         jobs.length > 1 ? jobs[1] : null,
         _jobCategories,
       );
@@ -132,7 +132,7 @@ class _CustomEditProfileBodyWidgetState
   }
 
   bool _validateJobs() {
-    final error = AppFunction.validateJobs(job1: _job1, job2: _job2);
+    final error = AppFuncation.validateJobs(job1: _job1, job2: _job2);
     if (error != null) {
       _showError(error);
       return false;
@@ -158,10 +158,7 @@ class _CustomEditProfileBodyWidgetState
       location: _locationController.text.trim(),
       latitude: _latitude,
       longitude: _longitude,
-      jobTitle: [
-        _job1!,
-        if (_job2 != null && _job2!.trim().isNotEmpty) _job2!,
-      ],
+      jobTitle: [_job1!, if (_job2 != null && _job2!.trim().isNotEmpty) _job2!],
     );
   }
 
@@ -216,8 +213,8 @@ class _CustomEditProfileBodyWidgetState
         }
       },
       builder: (context, state) {
-        final isLoading = state is UpdateProfileDataLoading ||
-            state is GetProfileDataLoading;
+        final isLoading =
+            state is UpdateProfileDataLoading || state is GetProfileDataLoading;
 
         return Form(
           key: _formKey,
@@ -235,7 +232,7 @@ class _CustomEditProfileBodyWidgetState
                 onPressed: _submit,
                 text: isLoading ? 'جارٍ الحفظ...' : 'حفظ التعديلات',
                 color: AppColors.goldColor,
-                textStyle: HerafiStyles.text20White,
+                textStyle: AppStyles.text20White,
               ),
               const SizedBox(height: 20),
             ],

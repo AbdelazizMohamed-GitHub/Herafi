@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/failure/herafi_failure.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
@@ -14,7 +14,7 @@ class AuthRepoImpl implements AuthRepo {
 
   // ---------- Sign up ----------
   @override
-  Future<Either<Failure, void>> createUserAccountWithEmailAndPassword({
+  Future<Either<AppFailure, void>> createUserAccountWithEmailAndPassword({
     required UserModel user,
     required String email,
     required String password,
@@ -27,14 +27,14 @@ class AuthRepoImpl implements AuthRepo {
       );
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   @override
-  Future<Either<Failure, void>>
+  Future<Either<AppFailure, void>>
   createServiceProviderAccountWithEmailAndPassword({
     required ServiceProviderModel provider,
     required String email,
@@ -48,28 +48,28 @@ class AuthRepoImpl implements AuthRepo {
       );
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   @override
-  Future<Either<Failure, void>> createUserAccountWithGoogle({
+  Future<Either<AppFailure, void>> createUserAccountWithGoogle({
     UserModel? user,
   }) async {
     try {
       await authService.createUserAccountWithGoogle(user: user);
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   @override
-  Future<Either<Failure, void>> createServiceProviderAccountWithGoogle({
+  Future<Either<AppFailure, void>> createServiceProviderAccountWithGoogle({
     required ServiceProviderModel provider,
   }) async {
     try {
@@ -78,15 +78,15 @@ class AuthRepoImpl implements AuthRepo {
       );
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   // ---------- Login ----------
   @override
-  Future<Either<Failure, String>> loginWithEmailAndPassword({
+  Future<Either<AppFailure, String>> loginWithEmailAndPassword({
     required String email,
     required String password,
   }) async {
@@ -98,63 +98,63 @@ class AuthRepoImpl implements AuthRepo {
 
       if (!await authService.userDocExists(user.uid)) {
         await authService.signOut();
-        return const Left(Failure(message: 'بيانات الحساب غير موجودة'));
+        return const Left(AppFailure(message: 'بيانات الحساب غير موجودة'));
       }
 
       return Right(user.uid);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   @override
-  Future<Either<Failure, void>> loginWithGoogle() async {
+  Future<Either<AppFailure, void>> loginWithGoogle() async {
     try {
       final credential = await authService.loginWithGoogle();
       final user = credential.user;
       if (user == null) {
-        return const Left(Failure(message: 'معرفناش نجيب بيانات حساب جوجل'));
+        return const Left(AppFailure(message: 'معرفناش نجيب بيانات حساب جوجل'));
       }
 
       if (!await authService.userDocExists(user.uid)) {
         await authService.signOut();
-        return const Left(Failure(message: 'بيانات الحساب غير موجودة'));
+        return const Left(AppFailure(message: 'بيانات الحساب غير موجودة'));
       }
 
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   // ---------- Account ----------
   @override
-  Future<Either<Failure, void>> deleteAccount({
+  Future<Either<AppFailure, void>> deleteAccount({
     AuthCredential? reauthCredential,
   }) async {
     try {
       await authService.deleteAccount(reauthCredential: reauthCredential);
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 
   @override
-  Future<Either<Failure, void>> signOut() async {
+  Future<Either<AppFailure, void>> signOut() async {
     try {
       await authService.signOut();
       return const Right(null);
     } on FirebaseException catch (e) {
-      return Left(Failure.fromCode(e.code));
+      return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(Failure(message: _unexpected(e)));
+      return Left(AppFailure(message: _unexpected(e)));
     }
   }
 

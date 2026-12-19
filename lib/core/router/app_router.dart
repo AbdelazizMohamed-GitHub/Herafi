@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
-import 'package:herafi_app/core/app/theme/animation.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
+import 'package:herafi_app/core/app/theme/app_animation.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
 import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
@@ -18,32 +18,33 @@ import 'package:herafi_app/features/settings/presention/screen/settings_screen.d
 import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 final appRouter = GoRouter(
-  initialLocation: FirebaseAuth.instance.currentUser == null
-      ? HerafiRoutes.welcome
-      : HerafiRoutes.home,
+  initialLocation:
+  //  FirebaseAuth.instance.currentUser == null
+  //     ? AppRoutes.welcome
+  //     : 
+      AppRoutes.home,
 
   routes: [
     GoRoute(
-      path: HerafiRoutes.welcome,
+      path: AppRoutes.welcome,
       builder: (context, state) => const WelcomeScreen(),
     ),
     GoRoute(
-      path: HerafiRoutes.signIn,
+      path: AppRoutes.signIn,
       builder: (context, state) => const SignInScreen(),
     ),
     GoRoute(
-      path: HerafiRoutes.signUp,
+      path: AppRoutes.signUp,
       builder: (context, state) {
-
         return SignUpScreen();
       },
     ),
     GoRoute(
-      path: HerafiRoutes.home,
+      path: AppRoutes.home,
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
-      path: HerafiRoutes.search,
+      path: AppRoutes.search,
       builder: (context, state) {
         final args = state.extra as SearchScreenArgs?;
         return SearchScreen(
@@ -53,7 +54,7 @@ final appRouter = GoRouter(
       },
     ),
     GoRoute(
-      path: HerafiRoutes.searchResult,
+      path: AppRoutes.searchResult,
       builder: (context, state) {
         final herafiList = state.extra as List<ServiceProviderModel>?;
 
@@ -62,7 +63,7 @@ final appRouter = GoRouter(
     ),
     ShellRoute(
       pageBuilder: (context, state, child) {
-        return HearfiAnimation.buildFadeSlidePage(
+        return AppAnimation.buildFadeSlidePage(
           state: state,
           child: BlocProvider(
             create: (context) => getIt<ProfileCubit>(),
@@ -72,19 +73,19 @@ final appRouter = GoRouter(
       },
       routes: [
         GoRoute(
-          path: HerafiRoutes.profile,
+          path: AppRoutes.profile,
           builder: (context, state) {
             final herafi = state.extra as ServiceProviderModel?;
             return ProfileScreen(herafi: herafi);
           },
         ),
         GoRoute(
-          path: HerafiRoutes.editProfile,
+          path: AppRoutes.editProfile,
           builder: (context, state) =>
               EditProfileScreen(herafi: state.extra as ServiceProviderModel),
         ),
         GoRoute(
-          path: HerafiRoutes.settings,
+          path: AppRoutes.settings,
           builder: (context, state) =>
               SettingsScreen(isCustomer: state.extra as bool? ?? true),
         ),

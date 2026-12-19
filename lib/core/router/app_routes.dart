@@ -1,4 +1,4 @@
-class HerafiRoutes {
+class AppRoutes {
   static const String welcome = '/welcome';
 
   static const String checkAuth = '/checkAuth';

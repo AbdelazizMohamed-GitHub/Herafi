@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 
 class CustomProfileDetailTileWidget extends StatelessWidget {
   const CustomProfileDetailTileWidget({
@@ -32,7 +32,7 @@ class CustomProfileDetailTileWidget extends StatelessWidget {
           child: IconButton(onPressed: ontap, icon: Icon(icon, size: 30)),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        title: Text(label, style: HerafiStyles.text14BoldGold),
+        title: Text(label, style: AppStyles.text14BoldGold),
         subtitle: Text(
           overflow: TextOverflow.ellipsis,
           value,

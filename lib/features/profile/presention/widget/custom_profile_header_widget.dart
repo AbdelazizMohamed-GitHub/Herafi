@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/core/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
@@ -49,7 +49,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(serviceProvider.name, style: HerafiStyles.text20White),
+              Text(serviceProvider.name, style: AppStyles.text20White),
               const SizedBox(width: 4),
               if (serviceProvider.reviewsCount > 10 &&
                   serviceProvider.rating >= 4)
@@ -92,7 +92,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                                     serviceProvider.reviewsCount % 100 <= 99
                               ? '${serviceProvider.reviewsCount} تقييمًا'
                               : '${serviceProvider.reviewsCount} تقييم',
-                          style: HerafiStyles.text16BoldWhite,
+                          style: AppStyles.text16BoldWhite,
                         ),
                       ],
                     ),
@@ -102,7 +102,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                       children: [
                         CustomProfileButton(
                           buttonText: 'اتصال',
-                          buttonTextStyle: HerafiStyles.text20Bold,
+                          buttonTextStyle: AppStyles.text20Bold,
                           buttonColor: scheme.surface,
                           buttonIcon: const Icon(Icons.phone),
                           onTap: () {
@@ -115,12 +115,19 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                         const SizedBox(width: 12),
                         CustomProfileButton(
                           buttonText: 'واتساب',
-                          buttonTextStyle: HerafiStyles.text20White,
+                          buttonTextStyle: AppStyles.text20White,
                           buttonColor: AppColors.goldColor,
                           buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                          onTap: () =>serviceProvider.whatsappNumber != null || serviceProvider.whatsappNumber?.isNotEmpty == true
-                              ? HerafiFunctions.openWhatsApp(serviceProvider.whatsappNumber!)
-                              : HerafiFunctions.openWhatsApp(serviceProvider.phoneNumber),
+                          onTap: () =>
+                              serviceProvider.whatsappNumber != null ||
+                                  serviceProvider.whatsappNumber?.isNotEmpty ==
+                                      true
+                              ? AppFuncation.openWhatsApp(
+                                  serviceProvider.whatsappNumber!,
+                                )
+                              : AppFuncation.openWhatsApp(
+                                  serviceProvider.phoneNumber,
+                                ),
                         ),
                       ],
                     ),

@@ -1,10 +1,11 @@
 import 'dart:typed_data';
 
-import 'package:herafi_app/core/app/funcation/funcation.dart';
+import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
-  final SupabaseClient supabase = Supabase.instance.client;
+  SupabaseService({required this.supabase});
+  final SupabaseClient supabase;
 
   Future<String?> uploadImage({
     required Uint8List fileBytes,
@@ -33,10 +34,10 @@ class SupabaseService {
   }
 
   Future<void> deleteImageByUrl(String url) async {
-     if (!url.contains('/storage/v1/object/')) return;
+    if (!url.contains('/storage/v1/object/')) return;
     const bucket = 'users';
 
-    final path = HerafiFunctions.extractStoragePath(url, bucket: bucket);
+    final path = AppFuncation.extractStoragePath(url, bucket: bucket);
     if (path == null) {
       throw ArgumentError.value(url, 'url', 'Invalid Supabase image URL');
     }

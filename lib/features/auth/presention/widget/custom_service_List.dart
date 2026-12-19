@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 
 class CustomServiceList extends StatelessWidget {
   const CustomServiceList({
@@ -35,7 +35,7 @@ class CustomServiceList extends StatelessWidget {
             ),
             child: Text(
               service.name,
-              style: HerafiStyles.text14Bold.copyWith(
+              style: AppStyles.text14Bold.copyWith(
                 color: isSelected ? Colors.white : Colors.black,
               ),
             ),

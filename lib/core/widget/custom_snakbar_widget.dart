@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 
 enum SnackBarType { success, error, warning }
 
@@ -54,7 +54,7 @@ class CustomSnackBarWidget {
               ),
               TextButton(
                 onPressed: onTap,
-                child: Text(textButton, style: HerafiStyles.text14BoldGold),
+                child: Text(textButton, style: AppStyles.text14BoldGold),
               ),
             ],
           ),

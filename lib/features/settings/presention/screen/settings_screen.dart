@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/features/settings/presention/widget/custom_setting_body_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.isCustomer});
-final bool isCustomer;
+  final bool isCustomer;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: IconButton(
-            onPressed: () => context.pop(),
-            icon: const Icon(Icons.arrow_back_ios),
-          ) ,
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () => context.pop(),
+          icon: const Icon(Icons.arrow_back_ios),
+        ),
         centerTitle: true,
-        title: Text('الإعدادات', style: HerafiStyles.text20White),
+        title: Text('الإعدادات', style: AppStyles.text20White),
       ),
-      body:  SafeArea(child: CustomSettingsBodyWidget(isCustomer: isCustomer)),
+      body: SafeArea(child: CustomSettingsBodyWidget(isCustomer: isCustomer)),
     );
   }
 }

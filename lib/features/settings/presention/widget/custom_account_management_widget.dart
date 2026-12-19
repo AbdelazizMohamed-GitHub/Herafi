@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/hearfi_routes.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
@@ -50,7 +50,7 @@ class _CustomAccountManagementWidgetState
   Future<void> _logout() async {
     await context.read<ProfileCubit>().userLogout();
     if (!mounted) return;
-    context.go(HerafiRoutes.welcome);
+    context.go(AppRoutes.welcome);
   }
 
   @override
@@ -62,7 +62,7 @@ class _CustomAccountManagementWidgetState
           curr is DeleteAccountError,
       listener: (context, state) {
         if (state is AccountDeleted) {
-          context.go(HerafiRoutes.welcome);
+          context.go(AppRoutes.welcome);
         } else if (state is ProfileError) {
           CustomSnackBarWidget.showToast(message: state.failure.message);
         } else if (state is DeleteAccountError) {
@@ -81,14 +81,14 @@ class _CustomAccountManagementWidgetState
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('إدارة الحساب', style: HerafiStyles.text20Bold),
+            Text('إدارة الحساب', style: AppStyles.text20Bold),
             const SizedBox(height: 16),
             CustomButton(
               icon: Icons.logout,
               onPressed: isDeleting ? null : _logout,
               text: 'تسجيل الخروج',
               color: AppColors.goldColor,
-              textStyle: HerafiStyles.text20Bold.copyWith(color: Colors.black),
+              textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
             ),
             const SizedBox(height: 20),
             CustomButton(
@@ -96,7 +96,7 @@ class _CustomAccountManagementWidgetState
               isLoading: isDeleting,
               text: isDeleting ? 'جارٍ الحذف...' : 'حذف الحساب',
               color: AppColors.darkError,
-              textStyle: HerafiStyles.text16BoldWhite,
+              textStyle: AppStyles.text16BoldWhite,
               icon: Icons.delete,
             ),
           ],

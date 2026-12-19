@@ -2,19 +2,16 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 
-
-
-
-
-class HerfaService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+class HomeService {
+  HomeService({required this.firestore});
+  final FirebaseFirestore firestore;
 
   Future<List<ServiceProviderModel>> getCategoryList({
     required AccountType role,
     required Sector sector,
     required String category,
   }) async {
-    Query<Map<String, dynamic>> query = _firestore
+    Query<Map<String, dynamic>> query = firestore
         .collection('users')
         .where('role', isEqualTo: role.name)
         .where('sector', isEqualTo: sector.name); // ✅ الفلتر الجديد
@@ -36,4 +33,3 @@ class HerfaService {
     }).toList();
   }
 }
-

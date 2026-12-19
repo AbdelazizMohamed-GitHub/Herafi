@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/herafi_style.dart';
+import 'package:herafi_app/core/app/theme/app_style.dart';
 
 class CustomHerafiJobtitleWidget extends StatelessWidget {
   const CustomHerafiJobtitleWidget({super.key, required this.jobTitle});
@@ -12,7 +12,7 @@ class CustomHerafiJobtitleWidget extends StatelessWidget {
       children: [
         Text(
           jobTitle.map((title) => title.toString()).join(' و '),
-          style: HerafiStyles.text14BoldGold,
+          style: AppStyles.text14BoldGold,
         ),
       ],
     );
