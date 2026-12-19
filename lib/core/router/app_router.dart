@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
@@ -26,9 +27,9 @@ class ImageViewerArgs {
 
 final appRouter = GoRouter(
   initialLocation:
-      //  FirebaseAuth.instance.currentUser == null
-      //     ? AppRoutes.welcome
-      //     :
+       FirebaseAuth.instance.currentUser == null
+          ? AppRoutes.welcome
+          :
       AppRoutes.home,
 
   routes: [

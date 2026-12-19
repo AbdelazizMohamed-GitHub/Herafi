@@ -4,6 +4,7 @@ import 'package:herafi_app/core/app/constant/data/app_list.dart';
 class ServiceProviderModel {
   final String id;
   final String name;
+  final String? description;
   final AccountType role;
   final Sector sector;
   final List<String>? jobTitle;
@@ -32,6 +33,7 @@ class ServiceProviderModel {
     this.rating = 0,
     this.reviewsCount = 0,
     this.createdAt,
+    this.description,
   });
 
   /// للترتيب: لو مفيش تاريخ يتعامل كأنه الأقدم
@@ -53,6 +55,7 @@ class ServiceProviderModel {
     double? rating,
     int? reviewsCount,
     DateTime? createdAt,
+    String? description,
   }) {
     return ServiceProviderModel(
       id: id ?? this.id,
@@ -69,26 +72,28 @@ class ServiceProviderModel {
       rating: rating ?? this.rating,
       reviewsCount: reviewsCount ?? this.reviewsCount,
       createdAt: createdAt ?? this.createdAt,
+      description: description ?? this.description,
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
       ...toProfileMap(),
+      'id': id,
       'createdAt': createdAt != null
           ? Timestamp.fromDate(createdAt!)
           : FieldValue.serverTimestamp(),
       'role': role.name,
       'rating': rating,
       'reviewsCount': reviewsCount,
+      'sector': sector.name,
     };
   }
 
   Map<String, dynamic> toProfileMap() {
     return {
-      'id': id,
       'name': name,
-      'sector': sector.name,
+
       'jobTitle': jobTitle,
       'location': location,
       'latitude': latitude,
@@ -96,6 +101,7 @@ class ServiceProviderModel {
       'phoneNumber': phoneNumber,
       'whatsappNumber': whatsappNumber,
       'imageUrl': imageUrl,
+      'description': description,
     };
   }
 
@@ -121,6 +127,7 @@ class ServiceProviderModel {
       rating: (map['rating'] as num?)?.toDouble() ?? 0,
       reviewsCount: (map['reviewsCount'] as num?)?.toInt() ?? 0,
       createdAt: _parseDate(map['createdAt']),
+      description: map['description'] ?? '',
     );
   }
 

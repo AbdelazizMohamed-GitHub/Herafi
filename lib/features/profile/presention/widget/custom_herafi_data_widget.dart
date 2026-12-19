@@ -18,12 +18,18 @@ class CustomHerafiDataWidget extends StatelessWidget {
       children: [
         CustomProfileHeaderWidget(serviceProvider: serviceProvider),
         const SizedBox(height: 16),
-      CustomProfileDetailTileWidget(
-  icon: Icons.copy,
-  label: 'رقم الهاتف',
-  value: serviceProvider.phoneNumber,
-  ontap:() => AppFuncation.copyText(serviceProvider.phoneNumber),
-),
+        CustomProfileDetailTileWidget(
+          icon: Icons.person_2_outlined,
+          label: 'نبذة عنك',
+          value: serviceProvider.description ?? "لا يوجد نبذة",
+          ontap: null,
+        ),
+        CustomProfileDetailTileWidget(
+          icon: Icons.copy,
+          label: 'رقم الهاتف',
+          value: serviceProvider.phoneNumber,
+          ontap: () => AppFuncation.copyText(serviceProvider.phoneNumber),
+        ),
         serviceProvider.role != AccountType.client
             ? CustomProfileDetailTileWidget(
                 icon:

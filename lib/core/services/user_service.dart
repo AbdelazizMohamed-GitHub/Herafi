@@ -196,10 +196,11 @@ class UserService {
       longitude: provider.longitude,
       jobTitle: provider.jobTitle,
       location: provider.location,
+      description: provider.description
     );
 
     // Update Firestore
-    await userRef.update(profile.toMap());
+    await userRef.update(profile.toProfileMap());
 
     // Delete old image after successful update
     await _deleteOldImage(oldImageUrl: oldImageUrl, newImageUrl: newImageUrl);
