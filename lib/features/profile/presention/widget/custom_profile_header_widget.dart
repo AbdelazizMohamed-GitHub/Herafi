@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
@@ -8,6 +9,8 @@ import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
+import 'package:herafi_app/core/router/app_router.dart';
+import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_button.dart';
 
@@ -30,20 +33,38 @@ class CustomProfileHeaderWidget extends StatelessWidget {
           bottomLeft: Radius.circular(16),
         ),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 100,
-            backgroundColor: scheme.surface,
-            child: ClipOval(
-              child: CustomImageLoading(
-                imageUrl: serviceProvider.imageUrl,
-                width: 195,
-                height: 195,
-              ),
+    child: Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    GestureDetector(
+      onTap: () {
+        final imageUrl = serviceProvider.imageUrl;
+
+        if (imageUrl != null && imageUrl.trim().isNotEmpty) {
+          context.push(
+            AppRoutes.imageViewer,
+            extra: ImageViewerArgs(
+              imageUrl: imageUrl,
+              heroTag: 'profile-image-${serviceProvider.id}',
             ),
-          ),
+          );
+        }
+      },
+      child: Hero(
+        tag: 'profile-image-${serviceProvider.id}',
+        child: CircleAvatar(
+          radius: 80,
+          backgroundImage: serviceProvider.imageUrl != null
+              ? NetworkImage(serviceProvider.imageUrl!)
+              : null,
+          child: serviceProvider.imageUrl == null
+              ? const Icon(Icons.person, size: 50)
+              : null,
+        ),
+      ),
+    ),
+  
+
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -134,8 +155,8 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                     SizedBox(height: 24),
                   ],
                 )
-              : SizedBox(height: 24),
-        ],
+        : SizedBox(height: 24),
+  ]
       ),
     );
   }

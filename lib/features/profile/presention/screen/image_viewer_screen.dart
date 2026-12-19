@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -65,7 +64,7 @@ class ImageViewerScreen extends StatelessWidget {
             // زر الإغلاق
             SafeArea(
               child: Align(
-                alignment: AlignmentDirectional.topEnd,
+                alignment: AlignmentDirectional.topStart,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Material(

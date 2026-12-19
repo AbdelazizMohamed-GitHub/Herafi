@@ -11,7 +11,7 @@ import 'package:herafi_app/features/home/presention/screen/search_result_screen.
 import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/screen/edit_profile_screen.dart';
-import 'package:herafi_app/features/profile/presention/screen/full_screen_image_viewer.dart';
+import 'package:herafi_app/features/profile/presention/screen/image_viewer_screen.dart';
 import 'package:herafi_app/features/profile/presention/screen/profile_screen.dart';
 import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
 import 'package:herafi_app/features/settings/presention/screen/settings_screen.dart';
