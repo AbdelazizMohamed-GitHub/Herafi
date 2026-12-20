@@ -1,9 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
@@ -32,17 +29,22 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   /// جلب بيانات مقدم الخدمة
-  Future<void> getProviderData() async {
-    emit(GetProfileDataLoading());
+Future<void> getProviderData() async {
+  emit(GetProfileDataLoading());
 
-    final result = await profileRepo.getProviderData();
+  final result = await profileRepo.getProviderData();
 
-    result.fold(
-      (failure) => emit(ProfileError(failure: failure)),
-      (provider) => emit(ProfileLoaded(herafi: provider)),
-    );
-  }
+  if (isClosed) return;
 
+  result.fold(
+    (failure) {
+      emit(ProfileError(failure: failure));
+    },
+    (provider) {
+      emit(ProfileLoaded( herafi: provider,));
+    },
+  );
+}
   // ==================== Reviews ====================
 
   /// التحقق من أن المستخدم قيّم الحرفي

@@ -21,6 +21,7 @@ import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/sea
 import 'package:herafi_app/features/profile/data/repo_impl/pofile_repo_impl.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:herafi_app/features/settings/presention/cubit/accoun_setting_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final getIt = GetIt.instance;
@@ -68,6 +69,12 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<ProfileCubit>(
     () => ProfileCubit(
+      profileRepo: getIt<ProfileRepo>(),
+      authRepo: getIt<AuthRepo>(),
+    ),
+  );
+  getIt.registerFactory<AccountSettingCubit>(
+    () => AccountSettingCubit(
       profileRepo: getIt<ProfileRepo>(),
       authRepo: getIt<AuthRepo>(),
     ),
