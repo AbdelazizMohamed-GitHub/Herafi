@@ -10,9 +10,9 @@ import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart'
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
 class AddReviewBottomSheet extends StatefulWidget {
-  const AddReviewBottomSheet({super.key, required this.herafiId});
+  const AddReviewBottomSheet({super.key, required this.providerId});
 
-  final String herafiId;
+  final String providerId;
 
   @override
   State<AddReviewBottomSheet> createState() => _AddReviewBottomSheetState();
@@ -39,7 +39,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
     }
 
     await context.read<ProfileCubit>().addReview(
-      herafiId: widget.herafiId,
+      providerId: widget.providerId,
       userId: user.uid,
       userName: user.displayName?.trim().isNotEmpty == true
           ? user.displayName!.trim()

@@ -68,10 +68,10 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, ServiceProviderModel>> getHerafiById({
-    required String herafiId,
+    required String providerId,
   }) async {
     try {
-      final herafi = await userService.getHerafiById(herafiId: herafiId);
+      final herafi = await userService.getHerafiById(providerId: providerId);
       if (herafi != null) {
         return Right(herafi);
       }
@@ -85,10 +85,10 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, List<ReviewModel>>> getReviews({
-    required String herafiId,
+    required String providerId,
   }) async {
     try {
-      final reviews = await userService.getReviews(herafiId: herafiId);
+      final reviews = await userService.getReviews(providerId: providerId);
       return Right(reviews);
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
@@ -99,10 +99,12 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, bool>> hasUserReviewed({
-    required String herafiId,
+    required String providerId,
   }) async {
     try {
-      final hasReviewed = await userService.hasUserReviewed(herafiId: herafiId);
+      final hasReviewed = await userService.hasUserReviewed(
+        providerId: providerId,
+      );
       return Right(hasReviewed);
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
@@ -113,25 +115,26 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, bool>> addReview({
-    required String herafiId,
+    required String providerId,
     required String userId,
     required String userName,
     required int rating,
     required String comment,
   }) async {
-    if (herafiId.isEmpty || userId.isEmpty) {
+    if (providerId.isEmpty || userId.isEmpty) {
       return const Left(AppFailure(message: ' فشل التحقق من بيانات التقييم'));
     }
 
     try {
       await userService.addReview(
-        herafiId: herafiId,
+        providerId: providerId,
         userId: userId,
         userName: userName,
         rating: rating,
         comment: comment,
       );
       return const Right(true);
+      
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
@@ -187,36 +190,23 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, void>> deleteAccount() async {
-    if (!await _hasInternetConnection()) {
+     if (!await _hasInternetConnection()) {
       return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
-    try {
-      await userService.deleteUserData();
-
-      return const Right(null);
-    } on FirebaseAuthException catch (e, stackTrace) {
-      developer.log(
-        'Account deletion authentication failure (${e.code})',
-        error: e,
-        stackTrace: stackTrace,
-      );
-      return Left(AppFailure.fromCode(e.code));
-    } on FirebaseException catch (e, stackTrace) {
-      developer.log(
-        'Account deletion Firebase failure (${e.code})',
-        error: e,
-        stackTrace: stackTrace,
-      );
-      return Left(AppFailure.fromCode(e.code));
-    } on StateError catch (e) {
-      return Left(AppFailure(message: e.message));
-    } catch (error, stackTrace) {
-      developer.log(
-        'Account deletion failed',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return Left(AppFailure(message: 'حدث خطأ'));
+  try {
+    await userService.deleteUserData();
+    return const Right(null);
+  } on StateError catch (e) {
+    if (e.message == 'requires_recent_login') {
+      return Left(AppFailure(message: 'يلزم تأكيد الهوية أولًا'));
     }
+    return Left(AppFailure(message: e.message));
+  } on FirebaseAuthException catch (e) {
+    return Left(AppFailure(message: e.message ?? 'حدث خطأ'));
+  } catch (e) {
+    return Left(AppFailure(message: e.toString()));
   }
+}
+ 
+  
 }

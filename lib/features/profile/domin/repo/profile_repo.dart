@@ -14,17 +14,19 @@ abstract class ProfileRepo {
   Future<Either<AppFailure, ServiceProviderModel>> getProviderData();
 
   Future<Either<AppFailure, ServiceProviderModel>> getHerafiById({
-    required String herafiId,
+    required String providerId,
   });
 
   Future<Either<AppFailure, List<ReviewModel>>> getReviews({
-    required String herafiId,
+    required String providerId,
   });
 
-  Future<Either<AppFailure, bool>> hasUserReviewed({required String herafiId});
+  Future<Either<AppFailure, bool>> hasUserReviewed({
+    required String providerId,
+  });
 
   Future<Either<AppFailure, bool>> addReview({
-    required String herafiId,
+    required String providerId,
     required String userId,
     required String userName,
     required int rating,

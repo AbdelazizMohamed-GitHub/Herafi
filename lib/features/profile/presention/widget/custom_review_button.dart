@@ -32,7 +32,7 @@ class CustomReviewButton extends StatelessWidget {
       return CustomButton(
         onPressed: () {
           context.read<ProfileCubit>().checkHerafiReview(
-            herafiId: serviceProvider.id,
+            providerId: serviceProvider.id,
           );
         },
         text: 'إعادة المحاولة',

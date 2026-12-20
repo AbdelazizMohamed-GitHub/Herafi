@@ -31,9 +31,9 @@ class ProfileLoaded extends ProfileState {
 // ==================== Reviews ====================
 
 class CheckUserReviewedLoading extends ProfileState {
-  final String herafiId;
+  final String providerId;
 
-  CheckUserReviewedLoading({required this.herafiId});
+  CheckUserReviewedLoading({required this.providerId});
 }
 
 class CheckUserReviewedLoaded extends ProfileState {
@@ -51,13 +51,12 @@ class AddReviewSuccess extends ProfileState {}
 
 class AccountDeletLoading extends ProfileState {}
 
-class AccountDeleted extends ProfileState {}
-
-class DeleteAccountError extends ProfileState {
-  final AppFailure failure;
-
-  DeleteAccountError({required this.failure});
+class AccountDeleteRequiresReauth extends ProfileState {
+  final bool isGoogle;
+  AccountDeleteRequiresReauth({required this.isGoogle});
 }
+
+class AccountDeleted extends ProfileState {}
 
 class ProfileLoggedOut extends ProfileState {}
 

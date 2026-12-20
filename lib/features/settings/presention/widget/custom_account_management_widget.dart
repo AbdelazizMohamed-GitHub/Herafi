@@ -8,6 +8,7 @@ import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:herafi_app/features/settings/presention/cubit/accoun_setting_cubit.dart';
 
 class CustomAccountManagementWidget extends StatefulWidget {
   const CustomAccountManagementWidget({super.key});
@@ -36,7 +37,7 @@ class _CustomAccountManagementWidgetState
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
               'حذف',
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              style: TextStyle(color: Theme.of(dialogContext).colorScheme.error),
             ),
           ),
         ],
@@ -44,11 +45,76 @@ class _CustomAccountManagementWidgetState
     );
 
     if (confirmed != true || !mounted) return;
-    context.read<ProfileCubit>().deleteAccount();
+    context.read<AccountSettingCubit>().deleteAccount();
+  }
+
+  Future<void> _askPassword() async {
+    final cubit = context.read<AccountSettingCubit>();
+    final controller = TextEditingController();
+
+    final password = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('تأكيد الهوية'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('لحذف الحساب أدخل كلمة المرور الحالية.'),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              obscureText: true,
+              autofocus: true,
+              decoration: const InputDecoration(hintText: 'كلمة المرور'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: const Text('تأكيد'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+
+    if (password != null && password.isNotEmpty) {
+      cubit.reauthWithPasswordAndDelete(password);
+    }
+  }
+
+  Future<void> _confirmGoogleReauth() async {
+    final cubit = context.read<AccountSettingCubit>();
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('تأكيد الهوية'),
+        content: const Text('لحذف الحساب نحتاج تسجيل الدخول بجوجل مرة أخرى.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('متابعة'),
+          ),
+        ],
+      ),
+    );
+
+    if (ok == true) cubit.reauthWithGoogleAndDelete();
   }
 
   Future<void> _logout() async {
-    await context.read<ProfileCubit>().userLogout();
+    await context.read<AccountSettingCubit>().userLogout();
     if (!mounted) return;
     context.go(AppRoutes.welcome);
   }
@@ -59,22 +125,21 @@ class _CustomAccountManagementWidgetState
       listenWhen: (prev, curr) =>
           curr is AccountDeleted ||
           curr is ProfileError ||
-          curr is DeleteAccountError,
+          curr is AccountDeleteRequiresReauth,
       listener: (context, state) {
         if (state is AccountDeleted) {
           context.go(AppRoutes.welcome);
         } else if (state is ProfileError) {
           CustomSnackBarWidget.showToast(message: state.failure.message);
-        } else if (state is DeleteAccountError) {
-          CustomSnackBarWidget.showToast(message: state.failure.message);
+        } else if (state is AccountDeleteRequiresReauth) {
+          state.isGoogle ? _confirmGoogleReauth() : _askPassword();
         }
       },
       buildWhen: (prev, curr) =>
           curr is AccountDeletLoading ||
-          prev is AccountDeletLoading ||
           curr is AccountDeleted ||
-          curr is DeleteAccountError ||
-          curr is ProfileError,
+          curr is ProfileError ||
+          curr is AccountDeleteRequiresReauth,
       builder: (context, state) {
         final isDeleting = state is AccountDeletLoading;
 
@@ -92,7 +157,7 @@ class _CustomAccountManagementWidgetState
             ),
             const SizedBox(height: 20),
             CustomButton(
-              onPressed: _confirmDeleteAccount,
+              onPressed: isDeleting ? null : _confirmDeleteAccount,
               isLoading: isDeleting,
               text: isDeleting ? 'جارٍ الحذف...' : 'حذف الحساب',
               color: AppColors.darkError,

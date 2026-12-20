@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -91,7 +90,7 @@ class AppFuncation {
     return await croppedImage.readAsBytes();
   }
 
-  static void openReviewSheet(BuildContext context, String herafiId) {
+  static void openReviewSheet(BuildContext context, String providerId) {
     final currentUser = FirebaseAuth.instance.currentUser;
 
     if (currentUser == null) {
@@ -105,7 +104,7 @@ class AppFuncation {
       return;
     }
 
-    if (currentUser.uid == herafiId) {
+    if (currentUser.uid == providerId) {
       CustomSnackBarWidget.show(
         context,
         message: 'لا يمكنك تقييم ملفك الشخصي',
@@ -117,7 +116,7 @@ class AppFuncation {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => AddReviewBottomSheet(herafiId: herafiId),
+      builder: (_) => AddReviewBottomSheet(providerId: providerId),
     );
   }
 

@@ -7,7 +7,6 @@ import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart'
 import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_review_button.dart';
 
-
 class CustomAnotherUserBodyWidget extends StatelessWidget {
   const CustomAnotherUserBodyWidget({super.key, required this.serviceProvider});
 
@@ -25,11 +24,10 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
         }
       },
 
-      buildWhen: (previous, current) {
-        return (current is CheckUserReviewedLoading) ||
-            (current is CheckUserReviewedLoaded) ||
-            (current is ProfileError);
-      },
+      buildWhen: (previous, current) =>
+          current is CheckUserReviewedLoading ||
+          current is CheckUserReviewedLoaded ||
+          current is ProfileError,
 
       builder: (context, state) {
         final displayedServiceProvider = state is CheckUserReviewedLoaded
@@ -39,9 +37,7 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
         return SingleChildScrollView(
           child: Column(
             children: [
-              CustomHerafiDataWidget(
-                serviceProvider: displayedServiceProvider,
-              ),
+              CustomHerafiDataWidget(serviceProvider: displayedServiceProvider),
 
               Padding(
                 padding: const EdgeInsets.symmetric(

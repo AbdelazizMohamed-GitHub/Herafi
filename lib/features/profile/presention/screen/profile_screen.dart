@@ -25,9 +25,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
       final cubit = context.read<ProfileCubit>();
       if (isCurrentUser) {
-        cubit.getHerafiData();
+        cubit.getProviderData();
       } else {
-        cubit.checkHerafiReview(herafiId: widget.herafi!.id);
+        cubit.checkHerafiReview(providerId: widget.herafi!.id);
       }
     });
   }

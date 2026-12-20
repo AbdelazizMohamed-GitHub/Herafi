@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
@@ -12,17 +13,20 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 class UserService {
   final FirebaseFirestore firestore;
   final FirebaseAuth auth;
-    final SupabaseClient supabase;
+  final SupabaseClient supabase;
 
-
-  UserService({required this.firestore,required this.auth,required this.supabase});
+  UserService({
+    required this.firestore,
+    required this.auth,
+    required this.supabase,
+  });
 
   late String? userId = auth.currentUser?.uid;
 
-  Future<List<ReviewModel>> getReviews({required String herafiId}) async {
+  Future<List<ReviewModel>> getReviews({required String providerId}) async {
     final snapshot = await firestore
         .collection('users')
-        .doc(herafiId)
+        .doc(providerId)
         .collection('reviews')
         .orderBy('createdAt', descending: true)
         .get();
@@ -30,13 +34,13 @@ class UserService {
     return snapshot.docs.map((doc) => ReviewModel.fromMap(doc.data())).toList();
   }
 
-  Future<bool> hasUserReviewed({required String herafiId}) async {
+  Future<bool> hasUserReviewed({required String providerId}) async {
     final currentUserId = FirebaseAuth.instance.currentUser?.uid;
     if (currentUserId == null) return false;
 
     final review = await firestore
         .collection('users')
-        .doc(herafiId)
+        .doc(providerId)
         .collection('reviews')
         .doc(currentUserId)
         .get();
@@ -45,20 +49,20 @@ class UserService {
   }
 
   Future<void> addReview({
-    required String herafiId,
+    required String providerId,
     required String userId,
     required String userName,
     required int rating,
     required String comment,
   }) async {
-    if (herafiId.isEmpty || userId.isEmpty) {
+    if (providerId.isEmpty || userId.isEmpty) {
       throw ArgumentError('Craftsman and user IDs are required.');
     }
     if (rating < 1 || rating > 5) {
       throw ArgumentError.value(rating, 'rating', 'Must be between 1 and 5.');
     }
 
-    final craftsmanRef = firestore.collection('users').doc(herafiId);
+    final craftsmanRef = firestore.collection('users').doc(providerId);
     final reviewRef = craftsmanRef.collection('reviews').doc(userId);
 
     await firestore.runTransaction<void>((transaction) async {
@@ -121,9 +125,9 @@ class UserService {
   }
 
   Future<ServiceProviderModel?> getHerafiById({
-    required String herafiId,
+    required String providerId,
   }) async {
-    final doc = await firestore.collection('users').doc(herafiId).get();
+    final doc = await firestore.collection('users').doc(providerId).get();
     final data = doc.data();
 
     return data == null ? null : ServiceProviderModel.fromMap(data);
@@ -196,7 +200,7 @@ class UserService {
       longitude: provider.longitude,
       jobTitle: provider.jobTitle,
       location: provider.location,
-      description: provider.description
+      description: provider.description,
     );
 
     // Update Firestore
@@ -210,10 +214,9 @@ class UserService {
   Future<String?> _uploadNewImage({required Uint8List? selectedImage}) async {
     if (selectedImage == null) return null;
 
-    final imageUrl = await SupabaseService(supabase: Supabase.instance.client).uploadImage(
-      fileBytes: selectedImage,
-      fileExtension: 'jpg',
-    );
+    final imageUrl = await SupabaseService(
+      supabase: Supabase.instance.client,
+    ).uploadImage(fileBytes: selectedImage, fileExtension: 'jpg');
 
     if (imageUrl == null || imageUrl.isEmpty) {
       throw Exception('Image upload failed');
@@ -245,6 +248,9 @@ class UserService {
       throw StateError('not_authenticated');
     }
 
+    // ← أهم سطر: قبل ما نمسح أي حاجة
+    await _ensureRecentLogin(currentUser);
+
     final uid = currentUser.uid;
     final userRef = firestore.collection('users').doc(uid);
 
@@ -259,7 +265,7 @@ class UserService {
     // 2) اجمع المراجع المطلوب حذفها
     final refsToDelete = <String, DocumentReference>{};
 
-    // 2a) المراجعات المكتوبة في أي مكان (collection group)
+    // 2a) المراجعات المكتوبة في أي مكان (محتاج collection group index على userId)
     final submittedReviews = await firestore
         .collectionGroup('reviews')
         .where('userId', isEqualTo: uid)
@@ -268,13 +274,11 @@ class UserService {
       refsToDelete[d.reference.path] = d.reference;
     }
 
-    // 2b) المراجعات الموجودة تحت users/{uid}/reviews
+    // 2b) المراجعات تحت users/{uid}/reviews
     final ownReviews = await userRef.collection('reviews').get();
     for (final d in ownReviews.docs) {
       refsToDelete[d.reference.path] = d.reference;
 
-      // لو فيه nested subcollections داخل كل مراجعة، احذفها أيضًا
-      // (اختياري – عدّل الأسماء حسب مشروعك)
       for (final nestedName in ['comments', 'attachments']) {
         final nested = await d.reference.collection(nestedName).get();
         for (final nd in nested.docs) {
@@ -283,16 +287,7 @@ class UserService {
       }
     }
 
-    // 2c) أي subcollections أخرى معروفة مسبقًا – أضفها هنا صراحةً
-    // مثال: إذا كان لديك "favorites" و"notifications" تحت users/{uid}
-    // for (final name in ['favorites', 'notifications']) {
-    //   final col = await userRef.collection(name).get();
-    //   for (final d in col.docs) {
-    //     refsToDelete[d.reference.path] = d.reference;
-    //   }
-    // }
-
-    // 3) الحذف على دفعات (batch limit = 500)
+    // 3) الحذف على دفعات
     const chunkSize = 400;
     final refs = refsToDelete.values.toList();
     for (var i = 0; i < refs.length; i += chunkSize) {
@@ -303,7 +298,7 @@ class UserService {
       await batch.commit();
     }
 
-    // 4) حذف وثيقة المستخدم نفسها
+    // 4) حذف وثيقة المستخدم
     await userRef.delete();
 
     // 5) Best effort: حذف الصورة من Supabase
@@ -315,7 +310,7 @@ class UserService {
       }
     }
 
-    // 6) حذف حساب Firebase Auth
+    // 6) حذف حساب Firebase Auth (آخر خطوة)
     await _deleteAuthAccount(currentUser);
   }
 
@@ -327,6 +322,17 @@ class UserService {
         throw StateError('requires_recent_login');
       }
       rethrow;
+    }
+  }
+
+  Future<void> _ensureRecentLogin(User user) async {
+    // true = يجبر تحديث التوكن عشان authTime يتحدث بعد الـ reauth
+    final token = await user.getIdTokenResult(true);
+    final authTime = token.authTime;
+
+    if (authTime == null ||
+        DateTime.now().difference(authTime) > const Duration(minutes: 4)) {
+      throw StateError('requires_recent_login');
     }
   }
 }

@@ -41,7 +41,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
         if (state is ProfileError) {
           return CustomErrorWidget(
             errorMessage: state.failure.message.toString(),
-            onRetry: () => context.read<ProfileCubit>().getHerafiData(),
+            onRetry: () => context.read<ProfileCubit>().getProviderData(),
           );
         }
 

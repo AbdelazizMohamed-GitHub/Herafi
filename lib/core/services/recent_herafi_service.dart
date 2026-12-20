@@ -26,9 +26,9 @@ class RecentHerafiService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> record(String herafiId) async {
-    if (herafiId.trim().isEmpty) {
-      throw ArgumentError.value(herafiId, 'herafiId', 'Cannot be empty.');
+  Future<void> record(String providerId) async {
+    if (providerId.trim().isEmpty) {
+      throw ArgumentError.value(providerId, 'providerId', 'Cannot be empty.');
     }
 
     final storageKey = _storageKey;
@@ -37,8 +37,8 @@ class RecentHerafiService extends ChangeNotifier {
         ? List<String>.of(_recentHerafiIds)
         : preferences.getStringList(storageKey) ?? <String>[];
 
-    recentIds.remove(herafiId);
-    recentIds.insert(0, herafiId);
+    recentIds.remove(providerId);
+    recentIds.insert(0, providerId);
     if (recentIds.length > maxRecentHerafis) {
       recentIds.removeRange(maxRecentHerafis, recentIds.length);
     }

@@ -1,6 +1,9 @@
 import 'dart:typed_data';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
@@ -8,10 +11,8 @@ import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit({
-    required this.profileRepo,
-    required this.authRepo,
-  }) : super(ProfileInitial());
+  ProfileCubit({required this.profileRepo, required this.authRepo})
+    : super(ProfileInitial());
 
   final ProfileRepo profileRepo;
   final AuthRepo authRepo;
@@ -42,39 +43,24 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  /// للتوافق مع الشاشات القديمة
-  @Deprecated('Use getProviderData() instead.')
-  Future<void> getHerafiData() async {
-    await getProviderData();
-  }
-
   // ==================== Reviews ====================
 
   /// التحقق من أن المستخدم قيّم الحرفي
-  Future<void> checkHerafiReview({
-    required String herafiId,
-  }) async {
-    emit(CheckUserReviewedLoading(herafiId: herafiId));
+  Future<void> checkHerafiReview({required String providerId}) async {
+    emit(CheckUserReviewedLoading(providerId: providerId));
 
-    final result = await profileRepo.hasUserReviewed(
-      herafiId: herafiId,
-    );
+    final result = await profileRepo.hasUserReviewed(providerId: providerId);
 
-    result.fold(
-      (failure) => emit(ProfileError(failure: failure)),
-      (hasReviewed) {
-        emit(CheckUserReviewedLoaded(isReviewed: hasReviewed));
-      },
-    );
+    result.fold((failure) => emit(ProfileError(failure: failure)), (
+      hasReviewed,
+    ) {
+      emit(CheckUserReviewedLoaded(isReviewed: hasReviewed));
+    });
   }
 
   /// جلب بيانات حرفي عن طريق ID
-  Future<void> getHerafiById({
-    required String herafiId,
-  }) async {
-    final result = await profileRepo.getHerafiById(
-      herafiId: herafiId,
-    );
+  Future<void> getProviderById({required String providerId}) async {
+    final result = await profileRepo.getHerafiById(providerId: providerId);
 
     result.fold(
       (failure) => emit(ProfileError(failure: failure)),
@@ -84,7 +70,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   /// إضافة تقييم لحرفي
   Future<void> addReview({
-    required String herafiId,
+    required String providerId,
     required String userId,
     required String userName,
     required int rating,
@@ -93,7 +79,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(AddReviewLoading());
 
     final result = await profileRepo.addReview(
-      herafiId: herafiId,
+      providerId: providerId,
       userId: userId,
       userName: userName,
       rating: rating,
@@ -106,27 +92,18 @@ class ProfileCubit extends Cubit<ProfileState> {
       },
       (_) async {
         emit(AddReviewSuccess());
-
-        // تحديث بيانات الحرفي بعد إضافة التقييم
-        final herafiResult = await profileRepo.getHerafiById(
-          herafiId: herafiId,
+        final providerResult = await profileRepo.getHerafiById(
+          providerId: providerId,
         );
 
-        herafiResult.fold(
+        providerResult.fold(
           (failure) => emit(ProfileError(failure: failure)),
-          (updatedHerafi) {
-            emit(
-              CheckUserReviewedLoaded(
-                herafi: updatedHerafi,
-                isReviewed: true,
-              ),
-            );
-          },
+          (herafi) =>
+              emit(CheckUserReviewedLoaded(isReviewed: true, herafi: herafi)),
         );
       },
     );
   }
-
   // ==================== Update Profile ====================
 
   /// تحديث بيانات العميل
@@ -176,28 +153,5 @@ class ProfileCubit extends Cubit<ProfileState> {
   // ==================== Account ====================
 
   /// تسجيل الخروج
-  Future<void> userLogout() async {
-    final result = await authRepo.signOut();
-
-    result.fold(
-      (failure) => emit(ProfileError(failure: failure)),
-      (_) => emit(ProfileLoggedOut()),
-    );
-  }
-
-  /// حذف الحساب
-  Future<void> deleteAccount() async {
-    emit(AccountDeletLoading());
-
-    final result = await profileRepo.deleteAccount();
-
-    result.fold(
-      (failure) {
-        emit(ProfileError(failure: failure));
-      },
-      (_) {
-        emit(AccountDeleted());
-      },
-    );
-  }
+  
 }
