@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:herafi_app/core/services/service_locator.dart';
 import 'package:herafi_app/core/services/location_service.dart';
 import 'package:herafi_app/core/app/failure/location_failure.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -87,10 +88,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('حدد موقع الحرفي'),
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back_ios),
-        ),
+        leading: CustomBackButton(),
       ),
       body: Column(
         children: [

@@ -138,15 +138,11 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                           buttonColor: AppColors.goldColor,
                           buttonIcon: SvgPicture.asset(AppImage.whatsapp),
                           onTap: () =>
-                              serviceProvider.whatsappNumber != null ||
+                              serviceProvider.whatsappNumber != null &&
                                   serviceProvider.whatsappNumber?.isNotEmpty ==
                                       true
-                              ? AppFuncation.openWhatsApp(
-                                  serviceProvider.whatsappNumber!,
-                                )
-                              : AppFuncation.openWhatsApp(
-                                  serviceProvider.phoneNumber,
-                                ),
+                              ? AppFuncation.openUrlFromExternalApplication(context: context, url: serviceProvider.whatsappNumber.toString(), type: ExternalApplicationUrlType.whats)
+                              :  AppFuncation.openUrlFromExternalApplication(context: context, url: serviceProvider.phoneNumber.toString(), type: ExternalApplicationUrlType.whats),
                         ),
                       ],
                     ),

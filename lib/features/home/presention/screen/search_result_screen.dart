@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_provider_item_widget.dart';
 
 class SearchResultScreen extends StatelessWidget {
   const SearchResultScreen({super.key, required this.herafiResultList});
@@ -20,7 +20,7 @@ class SearchResultScreen extends StatelessWidget {
       ),
       body: ListView.separated(
         itemBuilder: (context, index) {
-          return CustomHerafiItemWidget(herafi: herafiResultList[index]);
+          return CustomProviderItemWidget(provider: herafiResultList[index]);
         },
         separatorBuilder: (context, index) {
           return SizedBox(height: 8);

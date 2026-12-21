@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_provider_item_widget.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomHomeLoadingWidget extends StatelessWidget {
@@ -22,7 +22,7 @@ class CustomHomeLoadingWidget extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemCount: 8,
           itemBuilder: (context, index) =>
-              CustomHerafiItemWidget(herafi: ServiceProviderModel.fake()),
+              CustomProviderItemWidget(provider: ServiceProviderModel.fake()),
         ),
       ),
     );

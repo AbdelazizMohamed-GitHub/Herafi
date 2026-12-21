@@ -24,7 +24,13 @@ class CustomReviewButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // 1. Loading
     if (state is CheckUserReviewedLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return CustomButton(
+        onPressed: () {},
+        text: "جاري التحقق من التقييم",
+        color: AppColors.darkBlueColor,
+        textStyle: AppStyles.text16BoldWhite,
+        isLoading: true,
+      );
     }
 
     // 2. Error

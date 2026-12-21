@@ -12,8 +12,45 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-
+enum ExternalApplicationUrlType{
+  phone,whats,gmail
+}
 class AppFuncation {
+static Future<void> openUrlFromExternalApplication({
+  required BuildContext context,
+  required String url,
+  required ExternalApplicationUrlType type,
+}) async {
+  try {
+    final value = url.trim();
+
+    final uri = switch (type) {
+      ExternalApplicationUrlType.phone => Uri(scheme: 'tel', path: value),
+      ExternalApplicationUrlType.whats => Uri.parse(
+        'https://wa.me/${formatEgyptPhone(value)}',
+      ),
+      ExternalApplicationUrlType.gmail => Uri(scheme: 'mailto', path: value),
+    };
+
+    final launched = await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
+
+    if (!launched && context.mounted) {
+      CustomSnackBarWidget.showToast(
+        message: 'تعذر فتح الرابط',
+        type: SnackBarType.warning,
+      );
+    }
+  } catch (e) {
+    CustomSnackBarWidget.showToast(
+      message: 'تعذر فتح الرابط',
+      type: SnackBarType.error,
+    );
+  }
+}
+
   static const _playLink =
       'https://play.google.com/store/apps/details?id=com.yourcompany.herafi';
   static const _isPublished = false;
@@ -66,19 +103,7 @@ class AppFuncation {
     return segments.sublist(bucketIndex + 1).join('/');
   }
 
-  static Future<void> openWhatsApp(String phoneNumber) async {
-    final formattedNumber = formatEgyptPhone(phoneNumber);
-    final Uri url = Uri.parse('https://wa.me/$formattedNumber');
 
-    final bool launched = await launchUrl(
-      url,
-      mode: LaunchMode.externalApplication,
-    );
-
-    if (!launched) {
-      throw Exception('Could not launch WhatsApp');
-    }
-  }
 
   static Future<Uint8List?> pickImageFromGallery(BuildContext context) async {
     final cropTitle = 'قص الصورة';

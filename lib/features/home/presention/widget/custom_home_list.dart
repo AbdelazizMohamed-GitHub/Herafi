@@ -5,7 +5,7 @@ import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_herafi_item_widget.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_provider_item_widget.dart';
 
 class CustomHomeList extends StatelessWidget {
   const CustomHomeList({super.key});
@@ -49,7 +49,7 @@ class CustomHomeList extends StatelessWidget {
             itemCount: state.herafiList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
-              return CustomHerafiItemWidget(herafi: state.herafiList[index]);
+              return CustomProviderItemWidget(provider: state.herafiList[index]);
             },
           );
         }

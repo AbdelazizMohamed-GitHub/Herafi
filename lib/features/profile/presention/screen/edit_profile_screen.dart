@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_header_widget.dart';
 
@@ -20,12 +21,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: 25),
-        ),
+        leading:CustomBackButton(),
         title: Text('تعديل الملف الشخصي'),
       ),
       body: SingleChildScrollView(

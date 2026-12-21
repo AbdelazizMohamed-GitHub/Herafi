@@ -10,6 +10,7 @@ import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
 import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
 
 class CustomSignInBody extends StatefulWidget {
   const CustomSignInBody({
@@ -46,7 +47,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.darkOnSurface,
-      appBar: AppBar(title: const Text('تسجيل الدخول')),
+      appBar: AppBar(title: const Text('تسجيل الدخول'),  leading: CustomBackButton(),),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

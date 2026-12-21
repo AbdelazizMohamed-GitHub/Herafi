@@ -1,4 +1,3 @@
-
 name: Herafi CI
 
 on:
@@ -41,6 +40,13 @@ jobs:
 
       - name: Flutter Version
         run: flutter --version
+
+      - name: Create app_keys.dart
+        env:
+          APP_KEYS_BASE64: ${{ secrets.APP_KEYS_BASE64 }}
+        run: |
+          mkdir -p lib/core/app/utils
+          echo "$APP_KEYS_BASE64" | base64 --decode > lib/core/app/utils/app_keys.dart
 
       - name: Install Dependencies
         run: flutter pub get

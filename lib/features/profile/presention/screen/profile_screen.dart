@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
+import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
@@ -41,10 +42,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         appBar: AppBar(
           centerTitle: true,
           title: Text('الملف الشخصي'),
-          leading: IconButton(
-            onPressed: () => context.pop(),
-            icon: const Icon(Icons.arrow_back_ios),
-          ),
+          leading:CustomBackButton(),
           actions: [
             isCurrentUser
                 ? IconButton(
