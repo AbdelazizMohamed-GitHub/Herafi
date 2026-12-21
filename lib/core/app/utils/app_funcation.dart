@@ -14,8 +14,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppFuncation {
-static   const _playLink =
-    'https://play.google.com/store/apps/details?id=com.yourcompany.herafi';
+  static const _playLink =
+      'https://play.google.com/store/apps/details?id=com.yourcompany.herafi';
   static const _isPublished = false;
 
   static Future<void> shareProvider({

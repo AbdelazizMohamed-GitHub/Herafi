@@ -29,22 +29,22 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   /// جلب بيانات مقدم الخدمة
-Future<void> getProviderData() async {
-  emit(GetProfileDataLoading());
+  Future<void> getProviderData() async {
+    emit(GetProfileDataLoading());
 
-  final result = await profileRepo.getProviderData();
+    final result = await profileRepo.getProviderData();
 
-  if (isClosed) return;
+    if (isClosed) return;
 
-  result.fold(
-    (failure) {
-      emit(ProfileError(failure: failure));
-    },
-    (provider) {
-      emit(ProfileLoaded( herafi: provider,));
-    },
-  );
-}
+    result.fold(
+      (failure) {
+        emit(ProfileError(failure: failure));
+      },
+      (provider) {
+        emit(ProfileLoaded(herafi: provider));
+      },
+    );
+  }
   // ==================== Reviews ====================
 
   /// التحقق من أن المستخدم قيّم الحرفي
@@ -155,5 +155,4 @@ Future<void> getProviderData() async {
   // ==================== Account ====================
 
   /// تسجيل الخروج
-  
 }

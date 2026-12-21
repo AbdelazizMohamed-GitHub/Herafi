@@ -26,11 +26,9 @@ class ImageViewerArgs {
 }
 
 final appRouter = GoRouter(
-  initialLocation:
-       FirebaseAuth.instance.currentUser == null
-          ? AppRoutes.welcome
-          :
-      AppRoutes.home,
+  initialLocation: FirebaseAuth.instance.currentUser == null
+      ? AppRoutes.welcome
+      : AppRoutes.home,
 
   routes: [
     GoRoute(

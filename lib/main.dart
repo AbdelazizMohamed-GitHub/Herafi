@@ -13,8 +13,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
- await GoogleSignIn.instance.initialize(
-    serverClientId: '317521341923-ctnuf4tetb8n4tovchtn5qk5tg2gpd8c.apps.googleusercontent.com',
+  await GoogleSignIn.instance.initialize(
+    serverClientId:
+        '317521341923-ctnuf4tetb8n4tovchtn5qk5tg2gpd8c.apps.googleusercontent.com',
   );
   Bloc.observer = AppBlocObserver();
   await Supabase.initialize(
@@ -23,6 +24,5 @@ void main() async {
   );
   setupServiceLocator();
 
-
-  runApp( const HerafiApp());
+  runApp(const HerafiApp());
 }

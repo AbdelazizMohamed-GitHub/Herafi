@@ -5,10 +5,9 @@ import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
 
-
 class EmailAndPasswordCubit extends Cubit<EmailAndPasswordState> {
   EmailAndPasswordCubit(this._authRepo)
-      : super(const EmailAndPasswordInitial());
+    : super(const EmailAndPasswordInitial());
 
   final AuthRepo _authRepo;
 
@@ -41,12 +40,12 @@ class EmailAndPasswordCubit extends Cubit<EmailAndPasswordState> {
     if (state is EmailAndPasswordLoading) return;
     emit(const EmailAndPasswordLoading());
 
-    final result =
-        await _authRepo.createServiceProviderAccountWithEmailAndPassword(
-      provider: provider,
-      email: email,
-      password: password,
-    );
+    final result = await _authRepo
+        .createServiceProviderAccountWithEmailAndPassword(
+          provider: provider,
+          email: email,
+          password: password,
+        );
     if (isClosed) return;
 
     result.fold(
@@ -55,10 +54,7 @@ class EmailAndPasswordCubit extends Cubit<EmailAndPasswordState> {
     );
   }
 
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     if (state is EmailAndPasswordLoading) return;
     emit(const EmailAndPasswordLoading());
 

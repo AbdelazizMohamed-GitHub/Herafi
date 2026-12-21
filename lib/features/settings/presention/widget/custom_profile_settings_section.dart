@@ -9,23 +9,20 @@ class CustomProfileSettingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
-        return Column(
-          children: [
-            
-            CustomProfileDetailTileWidget(
-              icon: Icons.privacy_tip_outlined,
-              label: 'الخصوصية',
-              value: 'سياسة الخصوصية وإعدادات الحساب',
-              ontap: () async {
-                await launchUrl(
-                  Uri.parse('https://your-site.com/privacy'),
-                  mode: LaunchMode.externalApplication,
-                );
-              },
-            ),
-          ],
-        );
- 
+    return Column(
+      children: [
+        CustomProfileDetailTileWidget(
+          icon: Icons.privacy_tip_outlined,
+          label: 'الخصوصية',
+          value: 'سياسة الخصوصية وإعدادات الحساب',
+          ontap: () async {
+            await launchUrl(
+              Uri.parse('https://your-site.com/privacy'),
+              mode: LaunchMode.externalApplication,
+            );
+          },
+        ),
+      ],
+    );
   }
 }

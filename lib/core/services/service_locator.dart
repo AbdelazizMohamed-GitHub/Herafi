@@ -36,9 +36,15 @@ void setupServiceLocator() {
     ),
   );
   getIt.registerLazySingleton<UserService>(
-    () => UserService(firestore: FirebaseFirestore.instance,auth: FirebaseAuth.instance,supabase: Supabase.instance.client),
+    () => UserService(
+      firestore: FirebaseFirestore.instance,
+      auth: FirebaseAuth.instance,
+      supabase: Supabase.instance.client,
+    ),
   );
-  getIt.registerLazySingleton<HomeService>(() => HomeService(firestore:FirebaseFirestore.instance ));
+  getIt.registerLazySingleton<HomeService>(
+    () => HomeService(firestore: FirebaseFirestore.instance),
+  );
   getIt.registerLazySingleton<LocationService>(() => LocationService());
   getIt.registerLazySingleton<RecentHerafiService>(() => RecentHerafiService());
 

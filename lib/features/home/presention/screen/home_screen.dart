@@ -79,7 +79,10 @@ class HomeScreen extends StatelessWidget {
                           ),
                           child: Text('التصنيفات', style: AppStyles.text20Bold),
                         ),
-                        const SizedBox(height: 100, child: CustomCategoryList()),
+                        const SizedBox(
+                          height: 100,
+                          child: CustomCategoryList(),
+                        ),
                         const Divider(thickness: 1),
                       ],
                     ),
@@ -91,7 +94,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             );
-          }
+          },
         ),
       ),
     );

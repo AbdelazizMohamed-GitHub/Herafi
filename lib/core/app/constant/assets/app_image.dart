@@ -1,5 +1,5 @@
 class AppImage {
-   ///////// Basi Image
+  ///////// Basi Image
   static const String appLogo = 'assets/images/app_logo.png';
   static const String splashLogo = 'assets/images/splash_logo.png';
   static const String facebook = 'assets/images/facebook.png';
@@ -8,30 +8,30 @@ class AppImage {
   static const String user = 'assets/images/user.jpg';
   static const String whatsapp = 'assets/images/whatsapp.svg';
 
-////////////////////////  Doctor Image
-   static const String allDoctor = 'assets/category/doctor/all.svg';
+  ////////////////////////  Doctor Image
+  static const String allDoctor = 'assets/category/doctor/all.svg';
   static const String general = 'assets/category/doctor/general.svg';
   static const String internal = 'assets/category/doctor/internal.svg';
   static const String dentistry = 'assets/category/doctor/dentistry.svg';
   static const String pediatrics = 'assets/category/doctor/pediatrics.svg';
   static const String orthopedics = 'assets/category/doctor/orthopedics.svg';
-  static const String ophthalmology = 'assets/category/doctor/ophthalmology.svg';
+  static const String ophthalmology =
+      'assets/category/doctor/ophthalmology.svg';
   static const String cardiology = 'assets/category/doctor/cardiology.svg';
   static const String ent = 'assets/category/doctor/ent.svg';
   static const String dermatology = 'assets/category/doctor/dermatology.svg';
   static const String gynecology = 'assets/category/doctor/gynecology.svg';
   static const String neurology = 'assets/category/doctor/neurology.svg';
   static const String laboratory = 'assets/category/doctor/laboratory.svg';
-  static const String physicalTherapy = 'assets/category/doctor/physical_therapy.svg';
+  static const String physicalTherapy =
+      'assets/category/doctor/physical_therapy.svg';
   static const String nutrition = 'assets/category/doctor/nutrition.svg';
   static const String radiology = 'assets/category/doctor/radiology.svg';
   static const String vaccines = 'assets/category/doctor/vaccines.svg';
 
+  //////////// Herafi Image
 
-
-//////////// Herafi Image
-
-static const String allHerafi = 'assets/category/herafi/all.svg';
+  static const String allHerafi = 'assets/category/herafi/all.svg';
   static const String almontal = 'assets/category/herafi/almontal.svg';
   static const String borcolen = 'assets/category/herafi/borcolen.svg';
   static const String dehan = 'assets/category/herafi/dehan.svg';

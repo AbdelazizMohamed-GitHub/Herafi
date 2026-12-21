@@ -37,7 +37,9 @@ class _CustomAccountManagementWidgetState
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
               'حذف',
-              style: TextStyle(color: Theme.of(dialogContext).colorScheme.error),
+              style: TextStyle(
+                color: Theme.of(dialogContext).colorScheme.error,
+              ),
             ),
           ),
         ],

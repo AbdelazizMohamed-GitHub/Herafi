@@ -32,37 +32,36 @@ class CustomProfileHeaderWidget extends StatelessWidget {
           bottomLeft: Radius.circular(16),
         ),
       ),
-    child: Column(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    GestureDetector(
-      onTap: () {
-        final imageUrl = serviceProvider.imageUrl;
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () {
+              final imageUrl = serviceProvider.imageUrl;
 
-        if (imageUrl != null && imageUrl.trim().isNotEmpty) {
-          context.push(
-            AppRoutes.imageViewer,
-            extra: ImageViewerArgs(
-              imageUrl: imageUrl,
-              heroTag: 'profile-image-${serviceProvider.id}',
+              if (imageUrl != null && imageUrl.trim().isNotEmpty) {
+                context.push(
+                  AppRoutes.imageViewer,
+                  extra: ImageViewerArgs(
+                    imageUrl: imageUrl,
+                    heroTag: 'profile-image-${serviceProvider.id}',
+                  ),
+                );
+              }
+            },
+            child: Hero(
+              tag: 'profile-image-${serviceProvider.id}',
+              child: CircleAvatar(
+                radius: 80,
+                backgroundImage: serviceProvider.imageUrl != null
+                    ? NetworkImage(serviceProvider.imageUrl!)
+                    : null,
+                child: serviceProvider.imageUrl == null
+                    ? const Icon(Icons.person, size: 50)
+                    : null,
+              ),
             ),
-          );
-        }
-      },
-      child: Hero(
-        tag: 'profile-image-${serviceProvider.id}',
-        child: CircleAvatar(
-          radius: 80,
-          backgroundImage: serviceProvider.imageUrl != null
-              ? NetworkImage(serviceProvider.imageUrl!)
-              : null,
-          child: serviceProvider.imageUrl == null
-              ? const Icon(Icons.person, size: 50)
-              : null,
-        ),
-      ),
-    ),
-  
+          ),
 
           const SizedBox(height: 12),
           Row(
@@ -154,8 +153,8 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                     SizedBox(height: 24),
                   ],
                 )
-        : SizedBox(height: 24),
-  ]
+              : SizedBox(height: 24),
+        ],
       ),
     );
   }

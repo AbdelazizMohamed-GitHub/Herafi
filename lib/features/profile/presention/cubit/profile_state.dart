@@ -25,7 +25,7 @@ class ClientProfileLoaded extends ProfileState {
 class ProfileLoaded extends ProfileState {
   final ServiceProviderModel herafi;
 
-  ProfileLoaded( {required this.herafi});
+  ProfileLoaded({required this.herafi});
 }
 
 // ==================== Reviews ====================

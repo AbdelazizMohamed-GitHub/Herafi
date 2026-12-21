@@ -1,21 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
+
 enum AccountType { client, provider }
 
-enum Sector { herafi, doctor, trasport,  }
+enum Sector { herafi, doctor, trasport }
 
 extension SectorX on Sector {
-  List<ServiceCategoryModel> get serviceCategories  => switch (this) {
+  List<ServiceCategoryModel> get serviceCategories => switch (this) {
     Sector.herafi => AppList.herafiList,
     Sector.doctor => AppList.doctorList,
     Sector.trasport => AppList.trasportList,
-  
   };
-   
 }
-
-
 
 class AppList {
   static List<ServiceCategoryModel> serviceList = [
@@ -29,7 +26,7 @@ class AppList {
       color: Color(0xFFE8F3F5),
       imagePath: AppImage.allDoctor,
     ),
-   
+
     ServiceCategoryModel(
       name: 'توصيل ونقل',
       color: Color(0xFFE5EEF9),
@@ -110,7 +107,7 @@ class AppList {
       imagePath: AppImage.internal,
       color: Color(0xffD5D8DD),
     ),
-     ServiceCategoryModel(
+    ServiceCategoryModel(
       name: 'صيدلية',
       imagePath: AppImage.pharmacy,
       color: Color(0xffF0FDF4),
@@ -197,25 +194,22 @@ class AppList {
     ),
   ];
 
-
-
   // صيدليات وطوارئ
   static final List<ServiceCategoryModel> trasportList = [
-      ServiceCategoryModel(
+    ServiceCategoryModel(
       name: 'الكل',
       imagePath: AppImage.allHerafi,
       color: Color(0xffFFF1EC),
     ),
-     ServiceCategoryModel(
+    ServiceCategoryModel(
       name: 'دليفري',
       imagePath: AppImage.delivery,
       color: Color(0xffFFF1EC),
     ),
-     ServiceCategoryModel(
+    ServiceCategoryModel(
       name: 'مشاوير',
       imagePath: AppImage.mashaweer,
       color: Color(0xffECFDF5),
     ),
-    
   ];
 }

@@ -14,10 +14,7 @@ import 'package:herafi_app/features/home/presention/widget/custom_search_result_
 import 'package:herafi_app/features/home/presention/widget/custom_search_field.dart';
 
 class SearchScreenArgs {
-  const SearchScreenArgs({
-    required this.herafiList,
-    required this.sector,
-  });
+  const SearchScreenArgs({required this.herafiList, required this.sector});
 
   final List<ServiceProviderModel> herafiList;
   final Sector sector;
@@ -79,9 +76,7 @@ class _SearchScreenState extends State<SearchScreen> {
       await _recentHerafiService.clear();
     } on Exception {
       if (mounted) {
-        CustomSnackBarWidget.showToast(
-          message: 'تعذر مسح سجل البحث',
-        );
+        CustomSnackBarWidget.showToast(message: 'تعذر مسح سجل البحث');
       }
     }
   }
@@ -116,9 +111,8 @@ class _SearchScreenState extends State<SearchScreen> {
               body: Column(
                 children: [
                   CustomSearchField(
-                    searchCategory: AppList
-                        .serviceList[widget.sector.index]
-                        .name,
+                    searchCategory:
+                        AppList.serviceList[widget.sector.index].name,
                     onQueryChanged: (value) {
                       setState(() => _query = value);
                       _search(searchCubit, value, _selectedCategory);

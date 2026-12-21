@@ -5,7 +5,6 @@ import 'package:herafi_app/core/app/model/user_model.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_state.dart';
 
-
 class GoogleCubit extends Cubit<GoogleState> {
   GoogleCubit(this._authRepo) : super(const GoogleInitial());
 
@@ -48,12 +47,10 @@ class GoogleCubit extends Cubit<GoogleState> {
     final result = await _authRepo.loginWithGoogle();
     if (isClosed) return;
 
-    await result.fold(
-      (failure) async => emit(GoogleFailure(failure)),
-      (data) async {
-       
-        emit(GoogleLoginSuccess(uid: ''));
-      },
-    );
+    await result.fold((failure) async => emit(GoogleFailure(failure)), (
+      data,
+    ) async {
+      emit(GoogleLoginSuccess(uid: ''));
+    });
   }
 }

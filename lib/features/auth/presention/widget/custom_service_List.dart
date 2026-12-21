@@ -24,7 +24,8 @@ class CustomServiceList extends StatelessWidget {
 
         return GestureDetector(
           onTap: () => onChanged(sector),
-          child: Container(alignment: Alignment.center,
+          child: Container(
+            alignment: Alignment.center,
             margin: EdgeInsets.all(6),
             padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(

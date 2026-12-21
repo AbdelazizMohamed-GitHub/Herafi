@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class CustomErrorWidget extends StatelessWidget {
   const CustomErrorWidget({
     super.key,
@@ -23,10 +24,7 @@ class CustomErrorWidget extends StatelessWidget {
             style: TextStyle(fontSize: 18, color: errorColor),
           ),
           SizedBox(height: 20),
-          TextButton(
-            onPressed: onRetry,
-            child: Text('إعادة المحاولة'),
-          ),
+          TextButton(onPressed: onRetry, child: Text('إعادة المحاولة')),
         ],
       ),
     );

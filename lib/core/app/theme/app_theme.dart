@@ -138,10 +138,7 @@ class AppTheme {
         border: inputBorder,
         enabledBorder: inputBorder,
         focusedBorder: inputBorder.copyWith(
-          borderSide: const BorderSide(
-            color: AppColors.goldColor,
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: AppColors.goldColor, width: 1.5),
         ),
         errorBorder: inputBorder.copyWith(
           borderSide: BorderSide(color: scheme.error),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 
@@ -25,7 +24,7 @@ class _CustomProfileDetailTileWidgetState
     extends State<CustomProfileDetailTileWidget> {
   bool _isExpanded = false;
 
-  static const int _maxLines =3 ;
+  static const int _maxLines = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +34,7 @@ class _CustomProfileDetailTileWidgetState
     return Card(
       color: scheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: Container(
           decoration: BoxDecoration(
@@ -49,22 +46,13 @@ class _CustomProfileDetailTileWidgetState
             icon: Icon(widget.icon, size: 30),
           ),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 8,
-          vertical: 6,
-        ),
-        title: Text(
-          widget.label,
-          style: AppStyles.text14BoldGold,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        title: Text(widget.label, style: AppStyles.text14BoldGold),
         subtitle: LayoutBuilder(
           builder: (context, constraints) {
             // معرفة هل النص يتجاوز 4 أسطر
             final textPainter = TextPainter(
-              text: TextSpan(
-                text: widget.value,
-                style: subtitleStyle,
-              ),
+              text: TextSpan(text: widget.value, style: subtitleStyle),
               textDirection: Directionality.of(context),
               textScaler: MediaQuery.textScalerOf(context),
               maxLines: _maxLines,

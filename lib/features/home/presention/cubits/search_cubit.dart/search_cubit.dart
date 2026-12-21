@@ -9,7 +9,8 @@ import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/sea
         SearchSucess,
         SearchFailure,
         SearchSortOption;
-        DateTime _dateOf(ServiceProviderModel model) =>
+
+DateTime _dateOf(ServiceProviderModel model) =>
     model.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
 class SearchCubit extends Cubit<SearchState> {
@@ -66,10 +67,9 @@ class SearchCubit extends Cubit<SearchState> {
     final indexedResults = results.asMap().entries.toList();
     indexedResults.sort((first, second) {
       final comparison = switch (_sortOption) {
-       SearchSortOption.newest => _dateOf(second.value).compareTo(
-  _dateOf(first.value),
-  
-),
+        SearchSortOption.newest => _dateOf(
+          second.value,
+        ).compareTo(_dateOf(first.value)),
         SearchSortOption.rating => second.value.rating.compareTo(
           first.value.rating,
         ),
