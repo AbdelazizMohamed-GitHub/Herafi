@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -34,7 +35,7 @@ class CustomSectorList extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: selected ? scheme.primary : info.color,
+                    color: selected ? AppColors.primaryColor : info.color,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
                       color: selected ? Colors.transparent : scheme.outline,

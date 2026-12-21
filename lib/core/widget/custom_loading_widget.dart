@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 
 class CustomLoadingWidget extends StatelessWidget {
   const CustomLoadingWidget({super.key});
@@ -7,7 +8,7 @@ class CustomLoadingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: CircularProgressIndicator(
-        color: Theme.of(context).colorScheme.primary,
+        color:AppColors.primaryColor,
       ),
     );
   }

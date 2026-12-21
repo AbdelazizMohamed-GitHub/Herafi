@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
@@ -23,7 +24,6 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           state is ProfileError ||
           state is ProfileLoaded,
       listener: (context, state) {
-      
         if (state is ProfileError) {
           CustomSnackBarWidget.showToast(
             message: state.failure.message.toString(),
@@ -61,8 +61,8 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                         ),
                         icon: Icons.edit,
                         text: 'تعديل الملف الشخصي',
-                        color: Theme.of(context).colorScheme.primary,
-                        textStyle: AppStyles.text20White,
+                        color: AppColors.primaryColor,
+                        textStyle: AppStyles.text20RegularWhite,
                         iconColor: Colors.white,
                       ),
                     ],

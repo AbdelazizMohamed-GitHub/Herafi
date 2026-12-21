@@ -25,53 +25,52 @@ class AppStyles {
   static const TextStyle text26BoldGold = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
-    color: AppColors.goldColor,
+    color: AppColors.secondaryColor,
   );
+  static const TextStyle text20BoldGold = TextStyle(
+    fontSize: 20,
+    color: AppColors.secondaryColor,
+    fontWeight: FontWeight.bold,
+  );
+  static const TextStyle text20RegularGold = TextStyle(
+    fontSize: 20,
+    color: AppColors.secondaryColor,
+  );
+  static const TextStyle text16GoldBold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: AppColors.secondaryColor,
+  );
+  static const TextStyle text14BoldGold = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+    color: AppColors.secondaryColor,
+  );
+  static const TextStyle text12BoldGold = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.bold,
+    color: AppColors.secondaryColor,
+  );
+
   static const TextStyle text26BoldWhite = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
-  static const TextStyle text26BoldDarkBlue = TextStyle(
-    fontSize: 26,
-    fontWeight: FontWeight.bold,
-    color: AppColors.darkBlueColor,
-  );
-
   static const TextStyle text20BoldWhite = TextStyle(
     fontSize: 20,
     color: Colors.white,
     fontWeight: FontWeight.bold,
   );
-  static const TextStyle text20BoldGold = TextStyle(
-    fontSize: 20,
-    color: AppColors.goldColor,
-    fontWeight: FontWeight.bold,
-  );
 
-  static const TextStyle text20White = TextStyle(
+  static const TextStyle text20RegularWhite = TextStyle(
     fontSize: 20,
     color: Colors.white,
   );
-  static const TextStyle text20Gold = TextStyle(
-    fontSize: 20,
-    color: AppColors.goldColor,
-  );
-  static const TextStyle text16GoldBold = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.bold,
-    color: AppColors.goldColor,
-  );
-
   static const TextStyle text16BoldWhite = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.white,
-  );
-  static const TextStyle text14BoldGold = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-    color: AppColors.goldColor,
   );
 
   static const TextStyle text14BoldWhite = TextStyle(
@@ -79,15 +78,20 @@ class AppStyles {
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
-  static const TextStyle text12BoldGold = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.bold,
-    color: AppColors.goldColor,
-  );
-
   static const TextStyle text12BoldWhite = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,
     color: Colors.white,
+  );
+  static const TextStyle text26BoldDarkBlue = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryColor,
+  );
+
+  static const TextStyle text12Black = TextStyle(
+    fontSize: 12,
+
+    color: Colors.black,
   );
 }

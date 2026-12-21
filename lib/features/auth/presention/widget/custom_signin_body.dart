@@ -47,7 +47,10 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.darkOnSurface,
-      appBar: AppBar(title: const Text('تسجيل الدخول'),  leading: CustomBackButton(),),
+      appBar: AppBar(
+        title: const Text('تسجيل الدخول'),
+        leading: CustomBackButton(),
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -113,7 +116,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                       text: widget.isEmailLoading
                           ? 'جاري تسجيل الدخول'
                           : 'تسجيل الدخول',
-                      color: AppColors.goldColor,
+                      color: AppColors.secondaryColor,
                       textStyle: AppStyles.text16BoldWhite,
                     ),
 
@@ -131,7 +134,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                           ? null
                           : () => context.read<GoogleCubit>().login(),
                       text: 'المتابعة بجوجل',
-                      color: AppColors.darkBlueColor,
+                      color: AppColors.primaryColor,
                       textStyle: AppStyles.text16BoldWhite,
                       buttonIcon: Image.asset(AppImage.google, height: 24),
                     ),

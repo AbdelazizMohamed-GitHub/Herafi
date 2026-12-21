@@ -30,8 +30,8 @@ class CustomServiceList extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.darkBlueColor
-                  : AppColors.lightPrimaryContainer,
+                  ? AppColors.primaryColor
+                  : AppColors.containerColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(

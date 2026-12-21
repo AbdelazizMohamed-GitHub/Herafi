@@ -132,7 +132,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
             },
             isLoading: widget.isLoading,
             text: 'المتابعة بجوجل',
-            color: AppColors.goldColor,
+            color: AppColors.secondaryColor,
             buttonIcon: Image.asset(AppImage.google),
             textStyle: AppStyles.text16BoldWhite,
           ),

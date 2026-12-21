@@ -14,7 +14,7 @@ class CustomSnackBarWidget {
       msg: message,
       toastLength: Toast.LENGTH_LONG,
       gravity: ToastGravity.BOTTOM,
-      backgroundColor: _backgroundColor(type),
+      backgroundColor: _backgroundColorColor(type),
       textColor: Colors.white,
     );
   }
@@ -72,7 +72,7 @@ class CustomSnackBarWidget {
       case SnackBarType.error:
         return Theme.of(context).colorScheme.error;
       case SnackBarType.warning:
-        return Theme.of(context).snackBarTheme.backgroundColor!;
+        return AppColors.primaryColor;
     }
   }
 
@@ -86,18 +86,18 @@ class CustomSnackBarWidget {
       case SnackBarType.warning:
         return scheme.brightness == Brightness.light
             ? Colors.white
-            : AppColors.darkBlueColor;
+            : AppColors.primaryColor;
     }
   }
 
-  static Color _backgroundColor(SnackBarType type) {
+  static Color _backgroundColorColor(SnackBarType type) {
     switch (type) {
       case SnackBarType.success:
         return Colors.green;
       case SnackBarType.error:
         return Colors.red;
       case SnackBarType.warning:
-        return AppColors.darkBlueColor;
+        return AppColors.primaryColor;
     }
   }
 
@@ -126,7 +126,7 @@ void customSnackbarloadingwidget({
       backgroundColor: Theme.of(context).snackBarTheme.backgroundColor,
       content: Row(
         children: [
-          const CircularProgressIndicator(color: AppColors.goldColor),
+          const CircularProgressIndicator(color: AppColors.secondaryColor),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

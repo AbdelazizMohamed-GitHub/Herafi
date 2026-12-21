@@ -83,7 +83,7 @@ class _CustomJobWidgetState extends State<CustomJobWidget> {
               },
               icon: const Icon(
                 Icons.add_circle_outline,
-                color: AppColors.goldColor,
+                color: AppColors.secondaryColor,
                 size: 30,
               ),
             ),

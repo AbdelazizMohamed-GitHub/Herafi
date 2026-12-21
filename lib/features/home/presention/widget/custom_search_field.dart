@@ -16,7 +16,7 @@ class CustomSearchField extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(left: 16, right: 8, top: 16, bottom: 16),
       decoration: const BoxDecoration(
-        color: AppColors.darkBlueColor,
+        color: AppColors.primaryColor,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(16),
           bottomRight: Radius.circular(16),

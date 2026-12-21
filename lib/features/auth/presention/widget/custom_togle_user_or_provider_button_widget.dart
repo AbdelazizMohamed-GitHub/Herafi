@@ -26,11 +26,11 @@ class CustomTogleUserOrProviderButtonWidget extends StatelessWidget {
                   ? const Color(0xFFEFF5FF)
                   : const Color(0xFFF3F4F6),
               foregroundColor: isServiceProvider
-                  ? AppColors.darkBlueColor
+                  ? AppColors.primaryColor
                   : const Color(0xFF6B7280),
               side: BorderSide(
                 color: isServiceProvider
-                    ? AppColors.darkBlueColor
+                    ? AppColors.primaryColor
                     : const Color(0xFFE5E7EB),
               ),
               shape: RoundedRectangleBorder(
@@ -49,11 +49,11 @@ class CustomTogleUserOrProviderButtonWidget extends StatelessWidget {
                   ? const Color(0xFFEFF5FF)
                   : const Color(0xFFF3F4F6),
               foregroundColor: isCustomer
-                  ? AppColors.darkBlueColor
+                  ? AppColors.primaryColor
                   : const Color(0xFF6B7280),
               side: BorderSide(
                 color: isCustomer
-                    ? AppColors.darkBlueColor
+                    ? AppColors.primaryColor
                     : const Color(0xFFE5E7EB),
               ),
               shape: RoundedRectangleBorder(

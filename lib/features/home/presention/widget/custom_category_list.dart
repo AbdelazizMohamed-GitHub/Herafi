@@ -42,12 +42,12 @@ class CustomCategoryList extends StatelessWidget {
                       height: 50,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: selected ? scheme.primary : category.color,
+                        color: selected ? AppColors.primaryColor : category.color,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           width: selected ? 1.5 : 0.5,
                           color: selected
-                              ? AppColors.goldColor
+                              ? AppColors.secondaryColor
                               : scheme.outline,
                         ),
                       ),
@@ -59,7 +59,7 @@ class CustomCategoryList extends StatelessWidget {
                         fit: BoxFit.contain,
                         colorFilter: selected
                             ? const ColorFilter.mode(
-                                AppColors.goldColor,
+                                AppColors.secondaryColor,
                                 BlendMode.srcIn,
                               )
                             : null,

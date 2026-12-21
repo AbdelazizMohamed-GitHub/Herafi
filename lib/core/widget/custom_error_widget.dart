@@ -8,7 +8,7 @@ class CustomErrorWidget extends StatelessWidget {
     super.key,
     required this.errorMessage,
     required this.onRetry,
-    this.isHome = false
+    this.isHome = false,
   });
   final String errorMessage;
   final VoidCallback onRetry;
@@ -21,7 +21,7 @@ class CustomErrorWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-        isHome?SizedBox():  Icon(Icons.error, size: 50, color: errorColor),
+          isHome ? SizedBox() : Icon(Icons.error, size: 50, color: errorColor),
           SizedBox(height: 10),
           Text(
             errorMessage,
@@ -36,7 +36,7 @@ class CustomErrorWidget extends StatelessWidget {
               icon: Icons.refresh,
               iconColor: Colors.white,
               text: "إعادة المحاولة",
-              color: AppColors.darkBlueColor,
+              color: AppColors.primaryColor,
               textStyle: AppStyles.text16BoldWhite,
             ),
           ),

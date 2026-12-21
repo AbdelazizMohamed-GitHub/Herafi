@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:herafi_app/core/app/constant/data/app_constantat.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 
 class CustomProfileDetailTileWidget extends StatefulWidget {
@@ -28,23 +30,19 @@ class _CustomProfileDetailTileWidgetState
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final subtitleStyle = Theme.of(context).textTheme.bodyMedium;
-
     return Card(
-      color: scheme.surface,
+      color: Colors.white,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
+        onTap: () => widget.ontap,
         leading: Container(
+          padding: EdgeInsets.all(5),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: scheme.primaryContainer,
+            color: AppColors.containerColor,
           ),
-          child: IconButton(
-            onPressed: widget.ontap,
-            icon: Icon(widget.icon, size: 30),
-          ),
+          child: Icon(widget.icon, size: 30),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         title: Text(widget.label, style: AppStyles.text14BoldGold),
@@ -52,7 +50,7 @@ class _CustomProfileDetailTileWidgetState
           builder: (context, constraints) {
             // معرفة هل النص يتجاوز 4 أسطر
             final textPainter = TextPainter(
-              text: TextSpan(text: widget.value, style: subtitleStyle),
+              text: TextSpan(text: widget.value, style: AppStyles.text12Bold),
               textDirection: Directionality.of(context),
               textScaler: MediaQuery.textScalerOf(context),
               maxLines: _maxLines,
@@ -73,7 +71,7 @@ class _CustomProfileDetailTileWidgetState
                     overflow: _isExpanded
                         ? TextOverflow.visible
                         : TextOverflow.ellipsis,
-                    style: subtitleStyle,
+                    style: AppStyles.text12Black,
                   ),
                 ),
 
@@ -98,7 +96,7 @@ class _CustomProfileDetailTileWidgetState
                             _isExpanded
                                 ? Icons.keyboard_arrow_up_rounded
                                 : Icons.keyboard_arrow_down_rounded,
-                            color: scheme.primary,
+                            color: AppColors.secondaryColor,
                             size: 20,
                           ),
                         ],

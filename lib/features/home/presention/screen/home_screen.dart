@@ -52,7 +52,9 @@ class HomeScreen extends StatelessWidget {
                       onTap: () => context.push(AppRoutes.profile),
                       child: const CircleAvatar(
                         radius: 17,
-                        backgroundImage: AssetImage(AppImage.emptyUserPicture),
+                        backgroundImage: AssetImage(
+                          AppImage.emptyUserPicture,
+                        ),
                       ),
                     ),
                   ),

@@ -12,7 +12,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.darkBlueColor,
+        backgroundColor: AppColors.primaryColor,
         title: Text.rich(
           TextSpan(text: 'حرفي', style: AppStyles.text26BoldGold),
         ),
@@ -74,7 +74,7 @@ class WelcomeScreen extends StatelessWidget {
                             trailing: Icon(
                               Icons.person_outlined,
                               size: 30,
-                              color: AppColors.goldColor,
+                              color: AppColors.secondaryColor,
                             ),
                           ),
                           Text(
@@ -88,7 +88,7 @@ class WelcomeScreen extends StatelessWidget {
                               context.push(AppRoutes.home);
                             },
                             text: 'اختر كعميل',
-                            color: Theme.of(context).colorScheme.primary,
+                            color: AppColors.primaryColor,
                             iconColor: Colors.white,
                             textStyle: AppStyles.text16BoldWhite,
                           ),
@@ -115,7 +115,7 @@ class WelcomeScreen extends StatelessWidget {
                             trailing: Icon(
                               Icons.handyman_outlined,
                               size: 30,
-                              color: AppColors.goldColor,
+                              color: AppColors.secondaryColor,
                             ),
                           ),
                           Text(
@@ -130,7 +130,7 @@ class WelcomeScreen extends StatelessWidget {
                               context.push(AppRoutes.signUp);
                             },
                             text: 'اختر كحرفي',
-                            color: AppColors.goldColor,
+                            color: AppColors.secondaryColor,
                             textStyle: AppStyles.text16BoldWhite,
                           ),
                           SizedBox(height: 12),

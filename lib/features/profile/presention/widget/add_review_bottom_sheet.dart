@@ -105,7 +105,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
                             : () => setState(() => _rating = value),
                         icon: Icon(
                           value <= _rating ? Icons.star : Icons.star_border,
-                          color: AppColors.goldColor,
+                          color: AppColors.secondaryColor,
                           size: 36,
                         ),
                       );
@@ -120,7 +120,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
                   child: CustomButton(
                     onPressed: isLoading ? null : _submitReview,
                     text: 'إرسال التقييم',
-                    color: AppColors.goldColor,
+                    color: AppColors.secondaryColor,
                     textStyle: AppStyles.text16BoldWhite,
                     isLoading: isLoading,
                   ),

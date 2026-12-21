@@ -27,7 +27,7 @@ class CustomReviewButton extends StatelessWidget {
       return CustomButton(
         onPressed: () {},
         text: "جاري التحقق من التقييم",
-        color: AppColors.darkBlueColor,
+        color: AppColors.primaryColor,
         textStyle: AppStyles.text16BoldWhite,
         isLoading: true,
       );
@@ -42,7 +42,7 @@ class CustomReviewButton extends StatelessWidget {
           );
         },
         text: 'إعادة المحاولة',
-        color: AppColors.goldColor,
+        color: AppColors.secondaryColor,
         textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
         icon: Icons.refresh,
       );
@@ -58,7 +58,7 @@ class CustomReviewButton extends StatelessWidget {
           onPressed: null,
           text: 'تم التقييم',
           iconColor: Colors.white,
-          color: Theme.of(context).colorScheme.primary,
+          color: AppColors.primaryColor,
           textStyle: AppStyles.text16BoldWhite,
           icon: Icons.check_circle_outline,
         );
@@ -68,7 +68,7 @@ class CustomReviewButton extends StatelessWidget {
         onPressed: () =>
             AppFuncation.openReviewSheet(context, serviceProvider.id),
         text: 'أضف تقييم',
-        color: AppColors.goldColor,
+        color: AppColors.secondaryColor,
         textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
         icon: Icons.edit_outlined,
       );

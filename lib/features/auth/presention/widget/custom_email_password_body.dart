@@ -175,7 +175,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
             },
             isLoading: widget.isLoading,
             text: widget.isLoading ? 'جاري انشاء الحساب' : 'ْانشاء الحساب',
-            color: AppColors.goldColor,
+            color: AppColors.secondaryColor,
             textStyle: AppStyles.text16BoldWhite,
           ),
           SizedBox(height: 24),

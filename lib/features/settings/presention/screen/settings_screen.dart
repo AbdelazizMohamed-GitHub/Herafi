@@ -20,7 +20,7 @@ class SettingsScreen extends StatelessWidget {
             icon: const Icon(Icons.arrow_back_ios),
           ),
           centerTitle: true,
-          title: Text('الإعدادات', style: AppStyles.text20White),
+          title: Text('الإعدادات', style: AppStyles.text20RegularWhite),
         ),
         body: SafeArea(child: CustomSettingsBodyWidget(isCustomer: isCustomer)),
       ),

@@ -150,7 +150,7 @@ class _CustomAccountManagementWidgetState
               icon: Icons.logout,
               onPressed: isDeleting ? null : _logout,
               text: 'تسجيل الخروج',
-              color: AppColors.goldColor,
+              color: AppColors.secondaryColor,
               textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
             ),
             const SizedBox(height: 20),

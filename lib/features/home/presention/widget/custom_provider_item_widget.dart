@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
@@ -110,7 +111,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                             height: 40,
 
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary,
+                              color: AppColors.primaryColor,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: IconButton(

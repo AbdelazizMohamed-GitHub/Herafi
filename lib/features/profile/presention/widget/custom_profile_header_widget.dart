@@ -26,7 +26,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: AppColors.darkBlueColor,
+        color: AppColors.primaryColor,
         borderRadius: BorderRadius.only(
           bottomRight: Radius.circular(16),
           bottomLeft: Radius.circular(16),
@@ -68,11 +68,11 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(serviceProvider.name, style: AppStyles.text20White),
+              Text(serviceProvider.name, style: AppStyles.text20RegularWhite),
               const SizedBox(width: 4),
               if (serviceProvider.reviewsCount > 10 &&
                   serviceProvider.rating >= 4)
-                Icon(Icons.verified, color: AppColors.goldColor, size: 20),
+                Icon(Icons.verified, color: AppColors.secondaryColor, size: 20),
             ],
           ),
 
@@ -134,15 +134,24 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                         const SizedBox(width: 12),
                         CustomProfileButton(
                           buttonText: 'واتساب',
-                          buttonTextStyle: AppStyles.text20White,
-                          buttonColor: AppColors.goldColor,
+                          buttonTextStyle: AppStyles.text20RegularWhite,
+                          buttonColor: AppColors.secondaryColor,
                           buttonIcon: SvgPicture.asset(AppImage.whatsapp),
                           onTap: () =>
                               serviceProvider.whatsappNumber != null &&
                                   serviceProvider.whatsappNumber?.isNotEmpty ==
                                       true
-                              ? AppFuncation.openUrlFromExternalApplication(context: context, url: serviceProvider.whatsappNumber.toString(), type: ExternalApplicationUrlType.whats)
-                              :  AppFuncation.openUrlFromExternalApplication(context: context, url: serviceProvider.phoneNumber.toString(), type: ExternalApplicationUrlType.whats),
+                              ? AppFuncation.openUrlFromExternalApplication(
+                                  context: context,
+                                  url: serviceProvider.whatsappNumber
+                                      .toString(),
+                                  type: ExternalApplicationUrlType.whats,
+                                )
+                              : AppFuncation.openUrlFromExternalApplication(
+                                  context: context,
+                                  url: serviceProvider.phoneNumber.toString(),
+                                  type: ExternalApplicationUrlType.whats,
+                                ),
                         ),
                       ],
                     ),

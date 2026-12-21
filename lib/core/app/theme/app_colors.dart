@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand
-  static const Color goldColor = Color(0xFFF5A623);
-  static const Color darkBlueColor = Color(0xFF1A1A2E);
+  static const Color secondaryColor = Color(0xFFF5A623);
+  static const Color primaryColor = Color(0xFF1A1A2E);
   static const Color background = Color(0xFFF2F2F2);
 
   // Light extras
-  static const Color lightPrimaryContainer = Color(0xFFE8E8F0);
+  static const Color containerColor = Color(0xFFE8E8F0);
   static const Color lightOnSurfaceVariant = Color(0xFF5C5C70);
   static const Color lightOutline = Color(0xFFD6D6E0);
 
