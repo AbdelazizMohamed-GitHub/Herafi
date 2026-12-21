@@ -31,7 +31,7 @@ class HomeRepoImpl implements HomeRepo {
     required String category,
   }) async {
     if (!await _hasInternetConnection()) {
-      return const Left(AppFailure(message: 'لا يوجد اتصال بالإنترنت'));
+      return const Left(AppFailure(message: 'لا يوجد اتصال بالإنترنت',isNoInternet: true));
     }
     try {
       final list = await herfaService.getCategoryList(

@@ -1,14 +1,17 @@
 class AppFailure {
   final String message;
+ final bool isNoInternet;
 
-  const AppFailure({required this.message});
+  const AppFailure({required this.message, this.isNoInternet = false});
 
   factory AppFailure.fromCode(String code) {
     switch (code) {
       case 'network-request-failed':
       case 'no-internet':
-        return const AppFailure(message: 'اتأكد من الاتصال بالإنترنت');
-
+        return const AppFailure(
+          message: 'اتأكد من الاتصال بالإنترنت',
+          isNoInternet: true,
+        );
       case 'invalid-email':
         return const AppFailure(message: 'صيغة الإيميل غلط');
 

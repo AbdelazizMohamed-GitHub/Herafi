@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
+import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -19,9 +21,20 @@ class CustomHomeList extends StatelessWidget {
         }
 
         if (state is HomeError) {
-          return CustomErrorWidget(
-            errorMessage: state.failure.message.toString(),
-            onRetry: () => context.read<HomeCubit>().getHomeData(),
+          return Column(
+            children: [
+              if (state.failure.isNoInternet)
+                Image.asset(
+                  AppImage.noInternet,
+                  width: 260,
+                  height: 300,
+                  fit: BoxFit.cover,
+                ),
+              CustomErrorWidget(
+                errorMessage: state.failure.message.toString(),
+                onRetry: () => context.read<HomeCubit>().getHomeData(),
+              ),
+            ],
           );
         }
 
@@ -32,14 +45,11 @@ class CustomHomeList extends StatelessWidget {
 
           if (state.herafiList.isEmpty) {
             return Center(
-              child: Padding(
-                padding: EdgeInsets.only(top: 20),
-                child: Text(
-                  sector.index == 2
-                      ? 'لا يوجد بيانات'
-                      : 'لا يوجد $sectorName في هذا التصنيف',
-                  style: const TextStyle(fontSize: 20),
-                ),
+              child: Text(
+                sector.index == 2
+                    ? 'لا يوجد بيانات'
+                    : 'لا يوجد $sectorName في هذا التصنيف',
+                style: const TextStyle(fontSize: 20),
               ),
             );
           }
@@ -49,7 +59,9 @@ class CustomHomeList extends StatelessWidget {
             itemCount: state.herafiList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
-              return CustomProviderItemWidget(provider: state.herafiList[index]);
+              return CustomProviderItemWidget(
+                provider: state.herafiList[index],
+              );
             },
           );
         }

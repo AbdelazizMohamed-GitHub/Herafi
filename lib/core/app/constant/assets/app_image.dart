@@ -7,6 +7,7 @@ class AppImage {
   static const String emptyUserPicture = 'assets/images/empty_user_picture.png';
   static const String user = 'assets/images/user.jpg';
   static const String whatsapp = 'assets/images/whatsapp.svg';
+  static const String noInternet = 'assets/images/no_internet.png';
 
   ////////////////////////  Doctor Image
   static const String allDoctor = 'assets/category/doctor/all.svg';
