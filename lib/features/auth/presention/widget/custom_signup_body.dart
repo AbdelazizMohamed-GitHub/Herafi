@@ -20,7 +20,10 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.darkOnSurface,
-      appBar: AppBar(title: const Text('إنشاء الحساب'),  leading: CustomBackButton(),),
+      appBar: AppBar(
+        title: const Text('إنشاء الحساب'),
+        leading: CustomBackButton(),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 16),

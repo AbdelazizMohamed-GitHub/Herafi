@@ -7,8 +7,8 @@ import 'package:herafi_app/features/profile/presention/widget/custom_profile_hea
 
 import 'package:url_launcher/url_launcher.dart';
 
-class CustomHerafiDataWidget extends StatelessWidget {
-  const CustomHerafiDataWidget({super.key, required this.serviceProvider});
+class CustomProviderDataWidget extends StatelessWidget {
+  const CustomProviderDataWidget({super.key, required this.serviceProvider});
 
   final ServiceProviderModel serviceProvider;
 
@@ -21,7 +21,9 @@ class CustomHerafiDataWidget extends StatelessWidget {
         CustomProfileDetailTileWidget(
           icon: Icons.person_2_outlined,
           label: 'نبذة عنك',
-          value: serviceProvider.description ?? "لا يوجد نبذة",
+          value: serviceProvider.description?.trim().isEmpty == true
+              ? "لا يوجد نبذة"
+              : "${serviceProvider.description}",
           ontap: null,
         ),
         CustomProfileDetailTileWidget(

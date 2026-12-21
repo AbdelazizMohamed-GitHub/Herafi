@@ -9,7 +9,7 @@ import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_herafi_data_widget.dart';
+import 'package:herafi_app/features/profile/presention/widget/custom_provider_data_widget.dart';
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});
@@ -49,7 +49,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           return SingleChildScrollView(
             child: Column(
               children: [
-                CustomHerafiDataWidget(serviceProvider: state.herafi),
+                CustomProviderDataWidget(serviceProvider: state.herafi),
 
                 const SizedBox(height: 24),
                 Padding(
