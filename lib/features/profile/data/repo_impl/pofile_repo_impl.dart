@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 import 'dart:async';
-import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
