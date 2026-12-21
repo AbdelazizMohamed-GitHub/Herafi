@@ -75,11 +75,11 @@ class HomeScreen extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 8,
+                            vertical: 4,
                           ),
                           child: Text('التصنيفات', style: AppStyles.text20Bold),
                         ),
-                        const SizedBox(height: 75, child: CustomCategoryList()),
+                        const SizedBox(height: 85, child: CustomCategoryList()),
                         const Divider(thickness: 1),
                       ],
                     ),

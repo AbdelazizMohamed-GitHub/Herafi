@@ -8,9 +8,11 @@ class CustomErrorWidget extends StatelessWidget {
     super.key,
     required this.errorMessage,
     required this.onRetry,
+    this.isHome = false
   });
   final String errorMessage;
   final VoidCallback onRetry;
+  final bool isHome;
   @override
   Widget build(BuildContext context) {
     final errorColor = Theme.of(context).colorScheme.error;
@@ -19,7 +21,8 @@ class CustomErrorWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-        
+        isHome?SizedBox():  Icon(Icons.error, size: 50, color: errorColor),
+          SizedBox(height: 10),
           Text(
             errorMessage,
             textAlign: TextAlign.center,

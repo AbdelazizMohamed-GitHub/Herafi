@@ -50,6 +50,9 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, ServiceProviderModel>> getProviderData() async {
+     if (!await _hasInternetConnection()) {
+      return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
+    }
     try {
       final providerModel = await userService.getProviderData();
 

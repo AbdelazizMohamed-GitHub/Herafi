@@ -30,7 +30,7 @@ class CustomHomeList extends StatelessWidget {
                   height: 300,
                   fit: BoxFit.cover,
                 ),
-              CustomErrorWidget(
+              CustomErrorWidget(isHome: true,
                 errorMessage: state.failure.message.toString(),
                 onRetry: () => context.read<HomeCubit>().getHomeData(),
               ),
