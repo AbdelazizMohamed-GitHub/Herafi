@@ -23,9 +23,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           state is ProfileError ||
           state is ProfileLoaded,
       listener: (context, state) {
-        if (state is AccountDeleted) {
-          context.go(AppRoutes.welcome);
-        }
+      
         if (state is ProfileError) {
           CustomSnackBarWidget.showToast(
             message: state.failure.message.toString(),

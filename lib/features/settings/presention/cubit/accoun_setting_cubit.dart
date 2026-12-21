@@ -4,12 +4,13 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
 import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
+import 'package:herafi_app/features/settings/domin/setting_repo.dart';
 import 'package:herafi_app/features/settings/presention/cubit/account_setting_state.dart';
 
 class AccountSettingCubit extends Cubit<AccountSettingState> {
-  AccountSettingCubit({required this.profileRepo, required this.authRepo})
+  AccountSettingCubit({required this.settingRepo, required this.authRepo})
     : super(AccountSettingInitail());
-  final ProfileRepo profileRepo;
+  final SettingRepo settingRepo ;
   final AuthRepo authRepo;
   Future<void> userLogout() async {
     final result = await authRepo.signOut();
@@ -24,7 +25,7 @@ class AccountSettingCubit extends Cubit<AccountSettingState> {
   Future<void> deleteAccount() async {
     emit(DeletedAccountLoading());
 
-    final result = await profileRepo.deleteAccount();
+    final result = await settingRepo.deleteAccount();
 
     result.fold((failure) {
       if (failure.message == 'يلزم تأكيد الهوية أولًا') {

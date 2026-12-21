@@ -47,18 +47,9 @@ class AddReviewLoading extends ProfileState {}
 
 class AddReviewSuccess extends ProfileState {}
 
-// ==================== Account ====================
 
-class AccountDeletLoading extends ProfileState {}
 
-class AccountDeleteRequiresReauth extends ProfileState {
-  final bool isGoogle;
-  AccountDeleteRequiresReauth({required this.isGoogle});
-}
 
-class AccountDeleted extends ProfileState {}
-
-class ProfileLoggedOut extends ProfileState {}
 
 // ==================== Error ====================
 

@@ -189,23 +189,5 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
-  @override
-  Future<Either<AppFailure, void>> deleteAccount() async {
-    if (!await _hasInternetConnection()) {
-      return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
-    }
-    try {
-      await userService.deleteUserData();
-      return const Right(null);
-    } on StateError catch (e) {
-      if (e.message == 'requires_recent_login') {
-        return Left(AppFailure(message: 'يلزم تأكيد الهوية أولًا'));
-      }
-      return Left(AppFailure(message: e.message));
-    } on FirebaseAuthException catch (e) {
-      return Left(AppFailure(message: e.message ?? 'حدث خطأ'));
-    } catch (e) {
-      return Left(AppFailure(message: e.toString()));
-    }
-  }
+ 
 }

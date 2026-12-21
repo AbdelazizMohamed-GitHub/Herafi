@@ -6,9 +6,9 @@ import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 import 'package:herafi_app/features/settings/presention/cubit/accoun_setting_cubit.dart';
+import 'package:herafi_app/features/settings/presention/cubit/account_setting_state.dart';
 
 class CustomAccountManagementWidget extends StatefulWidget {
   const CustomAccountManagementWidget({super.key});
@@ -123,27 +123,23 @@ class _CustomAccountManagementWidgetState
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ProfileCubit, ProfileState>(
+    return BlocConsumer<AccountSettingCubit, AccountSettingState>(
       listenWhen: (prev, curr) =>
           curr is AccountDeleted ||
-          curr is ProfileError ||
+          curr is AccountSettingFailure ||
           curr is AccountDeleteRequiresReauth,
       listener: (context, state) {
         if (state is AccountDeleted) {
           context.go(AppRoutes.welcome);
-        } else if (state is ProfileError) {
+        } else if (state is AccountSettingFailure) {
           CustomSnackBarWidget.showToast(message: state.failure.message);
         } else if (state is AccountDeleteRequiresReauth) {
           state.isGoogle ? _confirmGoogleReauth() : _askPassword();
         }
       },
-      buildWhen: (prev, curr) =>
-          curr is AccountDeletLoading ||
-          curr is AccountDeleted ||
-          curr is ProfileError ||
-          curr is AccountDeleteRequiresReauth,
+
       builder: (context, state) {
-        final isDeleting = state is AccountDeletLoading;
+        final isDeleting = state is DeletedAccountLoading;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
