@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
+import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';

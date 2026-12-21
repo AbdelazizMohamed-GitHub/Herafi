@@ -84,7 +84,7 @@ final appRouter = GoRouter(
           path: AppRoutes.profile,
           builder: (context, state) {
             final herafi = state.extra as ServiceProviderModel?;
-            return ProfileScreen(herafi: herafi);
+            return ProfileScreen(serviceProvider: herafi);
           },
         ),
         GoRoute(

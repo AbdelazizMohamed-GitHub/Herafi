@@ -6,6 +6,7 @@ import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
+import 'package:herafi_app/core/widget/cutom_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 
@@ -116,22 +117,12 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
 
                 SizedBox(
                   height: 48,
-                  child: ElevatedButton(
+                  child: CustomButton(
                     onPressed: isLoading ? null : _submitReview,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.goldColor,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: isLoading
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Text('إرسال التقييم'),
+                    text: 'إرسال التقييم',
+                    color: AppColors.goldColor,
+                    textStyle: AppStyles.text16BoldWhite,
+                    isLoading: isLoading,
                   ),
                 ),
               ],

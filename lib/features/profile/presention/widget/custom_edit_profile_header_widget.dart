@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/utils/fapp_uncation.dart';
+import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';

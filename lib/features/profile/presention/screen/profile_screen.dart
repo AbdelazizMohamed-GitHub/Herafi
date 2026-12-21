@@ -2,21 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, this.herafi});
-  final ServiceProviderModel? herafi;
+  const ProfileScreen({super.key, this.serviceProvider});
+  final ServiceProviderModel? serviceProvider;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool get isCurrentUser => widget.herafi == null;
+  bool get isCurrentUser => widget.serviceProvider == null;
 
   @override
   void initState() {
@@ -27,7 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (isCurrentUser) {
         cubit.getProviderData();
       } else {
-        cubit.checkHerafiReview(providerId: widget.herafi!.id);
+        cubit.checkHerafiReview(providerId: widget.serviceProvider!.id);
       }
     });
   }
@@ -57,12 +58,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     tooltip: 'الإعدادات',
                   )
-                : SizedBox(),
+                : Builder(
+                    builder: (context) => IconButton(
+                      icon: const Icon(Icons.share),
+                      onPressed: () => AppFuncation.shareProvider(
+                        provider: widget.serviceProvider!,
+                      ),
+                    ),
+                  ),
+            SizedBox(width: 6),
           ],
         ),
         body: isCurrentUser
             ? CustomCurrentUserBodyWidget()
-            : CustomAnotherUserBodyWidget(serviceProvider: widget.herafi!),
+            : CustomAnotherUserBodyWidget(
+                serviceProvider: widget.serviceProvider!,
+              ),
       ),
     );
   }

@@ -3,15 +3,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
+import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppFuncation {
+static   const _playLink =
+    'https://play.google.com/store/apps/details?id=com.yourcompany.herafi';
+  static const _isPublished = false;
+
+  static Future<void> shareProvider({
+    required ServiceProviderModel provider,
+  }) async {
+    final text = StringBuffer()
+      ..writeln('مقدم الخدمة: ${provider.name}')
+      ..writeln('رقم الهاتف: ${provider.phoneNumber}')
+      ..write('التخصص: ${provider.jobTitle?.toList().join(' - ') ?? ''}');
+
+    if (_isPublished) {
+      text
+        ..writeln('\n')
+        ..writeln('حمّل تطبيق حرفي من هنا:')
+        ..write(_playLink);
+    }
+
+    await SharePlus.instance.share(ShareParams(text: text.toString()));
+  }
+
   static final RegExp phoneRegex = RegExp(r'^01[0125][0-9]{8}$');
 
   static String formatEgyptPhone(String phone) {
