@@ -63,6 +63,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
       child: Column(
         children: [
           CustomTextForm(
+            pIcon: Icons.person_2_outlined,
             text: 'الاسم بالكامل',
             textController: nameController,
             kType: TextInputType.name,
@@ -73,6 +74,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
           ),
           const SizedBox(height: 10),
           CustomTextForm(
+            pIcon: Icons.phone_android,
             text: 'رقم الهاتف',
             textController: phoneController,
             kType: TextInputType.phone,
@@ -108,6 +110,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
           ],
           const SizedBox(height: 12),
           CustomTextForm(
+            pIcon: Icons.email_outlined,
             text: 'ادخل البريد الالكتروني',
             textController: emailController,
             kType: TextInputType.emailAddress,
@@ -118,6 +121,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
           ),
           const SizedBox(height: 12),
           CustomTextForm(
+          
             text: 'ادخل الباسورد',
             textController: passwordController,
             kType: TextInputType.text,
@@ -182,12 +186,12 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('هل لديك حساب؟', style: AppStyles.text20Bold),
+              Text('هل لديك حساب؟', style: AppStyles.text20Regular),
               TextButton(
                 onPressed: () {
                   context.push(AppRoutes.signIn);
                 },
-                child: Text('تسجيل الدخول', style: AppStyles.text20Bold),
+                child: Text('تسجيل الدخول', style: AppStyles.text20BoldGold),
               ),
             ],
           ),

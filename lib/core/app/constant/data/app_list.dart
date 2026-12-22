@@ -217,6 +217,12 @@ class AppList {
       name: 'مشاوير',
       imagePath: AppImage.mashaweer,
       color: Color(0xffECFDF5),
+
+    ),
+     ServiceCategoryModel(
+      name: 'مقل',
+      imagePath: AppImage.rob3Naql,
+      color: Color(0xffEFF6FF),
     ),
   ];
 

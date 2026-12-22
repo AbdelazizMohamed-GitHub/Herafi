@@ -21,7 +21,7 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
             decoration: BoxDecoration(
-              color: isGoogle ? AppColors.primaryColor : AppColors.lightOutline,
+              color: isGoogle ? AppColors.primaryColor : AppColors.containerColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: TextButton.icon(
@@ -44,7 +44,7 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
             decoration: BoxDecoration(
-              color: isGoogle ? AppColors.lightOutline : AppColors.primaryColor,
+              color: isGoogle ? AppColors.containerColor : AppColors.primaryColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: TextButton.icon(

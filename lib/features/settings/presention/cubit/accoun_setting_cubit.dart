@@ -16,7 +16,7 @@ class AccountSettingCubit extends Cubit<AccountSettingState> {
 
     result.fold(
       (failure) => emit(AccountSettingFailure(failure: failure)),
-      (_) => emit(ProfileLoggedOut()),
+      (_) => emit(AccountLoggedOut()),
     );
   }
 

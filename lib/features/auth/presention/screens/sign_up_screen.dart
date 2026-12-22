@@ -32,7 +32,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is EmailAndPasswordSignUpSuccess) {
                 context.go(AppRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
-                CustomSnackBarWidget.showToast(
+                CustomSnackBarWidget.showToast(type: SnackBarType.error,
                   message: state.failure.message.toString(),
                 );
               }

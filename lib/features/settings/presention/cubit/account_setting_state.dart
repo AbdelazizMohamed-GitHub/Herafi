@@ -13,7 +13,7 @@ class DeletedAccountLoading extends AccountSettingState {}
 
 class AccountDeleted extends AccountSettingState {}
 
-class ProfileLoggedOut extends AccountSettingState {}
+class AccountLoggedOut extends AccountSettingState {}
 
 class AccountSettingFailure extends AccountSettingState {
   final AppFailure failure;

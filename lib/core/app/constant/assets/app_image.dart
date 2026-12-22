@@ -51,7 +51,6 @@ class AppImage {
   ///////// Transport Image
   static const String rob3Naql = 'assets/category/transport/rob3_naql.svg';
   static const String delivery = 'assets/category/transport/delivery.svg';
-  static const String naqlAfsh = 'assets/category/transport/naql_afsh.svg';
   static const String mashaweer = 'assets/category/transport/mashaweer.svg';
 
 

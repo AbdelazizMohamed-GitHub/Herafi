@@ -19,7 +19,7 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkOnSurface,
+    
       appBar: AppBar(
         title: const Text('إنشاء الحساب'),
         leading: CustomBackButton(),
@@ -33,7 +33,7 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
 
               Card(
                 margin: const EdgeInsets.all(12),
-                color: AppColors.background,
+               
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,

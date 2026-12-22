@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
@@ -12,9 +13,8 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.primaryColor,
         title: Text.rich(
-          TextSpan(text: 'حرفي', style: AppStyles.text26BoldGold),
+          TextSpan(text: 'بلدنا', style: AppStyles.text26BoldGold),
         ),
       ),
 
@@ -41,12 +41,18 @@ class WelcomeScreen extends StatelessWidget {
                               ),
                             ),
                             TextSpan(
-                              text: 'حرفي',
+                              text: 'بلدنا',
                               style: AppStyles.text26BoldGold,
                             ),
                           ],
                         ),
                         textAlign: TextAlign.center,
+                      ),
+                      Image.asset(
+                        AppImage.appLogo,
+                        width: 300,
+                        height: 170,
+                        fit: BoxFit.contain,
                       ),
                       SizedBox(height: 10),
                       Text(
@@ -58,10 +64,6 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 12),
                   Card(
-                    shape: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    color: Theme.of(context).colorScheme.surface,
                     child: Padding(
                       padding: EdgeInsets.all(20),
                       child: Column(
@@ -99,10 +101,6 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 20),
                   Card(
-                    shape: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    color: Theme.of(context).colorScheme.surface,
                     child: Padding(
                       padding: EdgeInsets.all(20),
                       child: Column(
@@ -142,14 +140,14 @@ class WelcomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('هل لديك حساب؟', style: AppStyles.text20Bold),
+                      Text('هل لديك حساب؟', style: AppStyles.text20Regular),
                       TextButton(
                         onPressed: () {
                           context.push(AppRoutes.signIn);
                         },
                         child: Text(
                           'تسجيل الدخول',
-                          style: AppStyles.text20Bold,
+                          style: AppStyles.text20BoldGold,
                         ),
                       ),
                     ],

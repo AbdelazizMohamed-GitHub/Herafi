@@ -2,26 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 
 class AppStyles {
-  static const TextStyle text20Bold = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-  );
-  static const TextStyle text18Bold = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.bold,
-  );
-  static const TextStyle text16Bold = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.bold,
-  );
-  static const TextStyle text14Bold = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-  );
-  static const TextStyle text12Bold = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.bold,
-  );
+ 
   static const TextStyle text26BoldGold = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
@@ -87,6 +68,30 @@ class AppStyles {
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: AppColors.primaryColor,
+  );
+   static const TextStyle text20Bold = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+  );
+   static const TextStyle text20Regular = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w400,
+  );
+  static const TextStyle text18Bold = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.bold,
+  );
+  static const TextStyle text16Bold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+  );
+  static const TextStyle text14Bold = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+  );
+  static const TextStyle text12Bold = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.bold,
   );
 
   static const TextStyle text12Black = TextStyle(

@@ -17,6 +17,7 @@ class CustomProfileSettingsSection extends StatelessWidget {
           label: 'الخصوصية',
           value: 'سياسة الخصوصية وإعدادات الحساب',
           ontap: () async {
+            print("object111111111111111111111111111111");
             await launchUrl(
               Uri.parse('https://your-site.com/privacy'),
               mode: LaunchMode.externalApplication,

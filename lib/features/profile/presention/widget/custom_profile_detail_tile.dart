@@ -34,14 +34,16 @@ class _CustomProfileDetailTileWidgetState
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
-        onTap: () => widget.ontap,
         leading: Container(
-          padding: EdgeInsets.all(5),
+          // padding: EdgeInsets.all(5),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.containerColor,
+            color: AppColors.primaryColor,
           ),
-          child: Icon(widget.icon, size: 30),
+          child: IconButton(
+            onPressed: widget.ontap,
+            icon: Icon(widget.icon, size: 26, color: Colors.white),
+          ),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         title: Text(widget.label, style: AppStyles.text14BoldGold),

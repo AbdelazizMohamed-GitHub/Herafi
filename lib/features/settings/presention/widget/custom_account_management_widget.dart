@@ -114,12 +114,6 @@ class _CustomAccountManagementWidgetState
     if (ok == true) cubit.reauthWithGoogleAndDelete();
   }
 
-  Future<void> _logout() async {
-    await context.read<AccountSettingCubit>().userLogout();
-    if (!mounted) return;
-    context.go(AppRoutes.welcome);
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AccountSettingCubit, AccountSettingState>(
@@ -128,7 +122,7 @@ class _CustomAccountManagementWidgetState
           curr is AccountSettingFailure ||
           curr is AccountDeleteRequiresReauth,
       listener: (context, state) {
-        if (state is AccountDeleted) {
+        if (state is AccountDeleted||state is AccountLoggedOut) {
           context.go(AppRoutes.welcome);
         } else if (state is AccountSettingFailure) {
           CustomSnackBarWidget.showToast(message: state.failure.message);
@@ -147,7 +141,10 @@ class _CustomAccountManagementWidgetState
             const SizedBox(height: 16),
             CustomButton(
               icon: Icons.logout,
-              onPressed: isDeleting ? null : _logout,
+              onPressed: isDeleting
+                  ? null
+                  : () async =>
+                        await context.read<AccountSettingCubit>().userLogout(),
               text: 'تسجيل الخروج',
               color: AppColors.secondaryColor,
               textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
@@ -157,7 +154,7 @@ class _CustomAccountManagementWidgetState
               onPressed: isDeleting ? null : _confirmDeleteAccount,
               isLoading: isDeleting,
               text: isDeleting ? 'جارٍ الحذف...' : 'حذف الحساب',
-              color: AppColors.darkError,
+              color: AppColors.errorColor,
               textStyle: AppStyles.text16BoldWhite,
               icon: Icons.delete,
             ),

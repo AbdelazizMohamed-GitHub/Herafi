@@ -46,7 +46,6 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkOnSurface,
       appBar: AppBar(
         title: const Text('تسجيل الدخول'),
         leading: CustomBackButton(),
@@ -57,7 +56,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
             padding: const EdgeInsets.only(bottom: 16),
             child: Card(
               margin: const EdgeInsets.all(12),
-              color: AppColors.background,
+
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -72,7 +71,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                       style: AppStyles.text16Bold,
                     ),
                     const SizedBox(height: 8),
-                    CustomTextForm(
+                    CustomTextForm(pIcon: Icons.email_outlined,
                       text: 'ادخل البريد الالكتروني',
                       textController: emailController,
                       kType: TextInputType.emailAddress,
@@ -143,14 +142,17 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('هل ليس لديك حساب؟', style: AppStyles.text20Bold),
+                        Text(
+                          'هل ليس لديك حساب؟',
+                          style: AppStyles.text20Regular,
+                        ),
                         TextButton(
                           onPressed: () {
                             context.push(AppRoutes.signUp);
                           },
                           child: Text(
                             ' ءانشاء حساب',
-                            style: AppStyles.text20Bold,
+                            style: AppStyles.text20BoldGold,
                           ),
                         ),
                       ],

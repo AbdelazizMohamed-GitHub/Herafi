@@ -57,6 +57,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
       child: Column(
         children: [
           CustomTextForm(
+            pIcon: Icons.person_2_outlined,
             text: 'الاسم بالكامل',
             textController: nameController,
             kType: TextInputType.name,
@@ -67,6 +68,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
           ),
           const SizedBox(height: 10),
           CustomTextForm(
+            pIcon: Icons.phone,
             text: 'رقم الهاتف',
             textController: phoneController,
             kType: TextInputType.phone,
@@ -141,12 +143,12 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('هل لديك حساب؟', style: AppStyles.text20Bold),
+              Text('هل لديك حساب؟', style: AppStyles.text20Regular),
               TextButton(
                 onPressed: () {
                   context.push(AppRoutes.signIn);
                 },
-                child: Text('تسجيل الدخول', style: AppStyles.text20Bold),
+                child: Text('تسجيل الدخول', style: AppStyles.text20BoldGold),
               ),
             ],
           ),

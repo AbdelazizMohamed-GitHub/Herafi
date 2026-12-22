@@ -37,7 +37,9 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
         return SingleChildScrollView(
           child: Column(
             children: [
-              CustomProviderDataWidget(serviceProvider: displayedServiceProvider),
+              CustomProviderDataWidget(
+                serviceProvider: displayedServiceProvider,
+              ),
 
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -49,6 +51,7 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
                   serviceProvider: displayedServiceProvider,
                 ),
               ),
+              SizedBox(height: 20),
             ],
           ),
         );
