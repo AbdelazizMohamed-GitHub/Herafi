@@ -8,5 +8,6 @@ import 'package:herafi_app/core/app/failure/app_failure.dart';
 
 Future<Either<AppFailure, void>> deleteAccount();
 
+  Future<Either<AppFailure, void>> signOut();
 
 }

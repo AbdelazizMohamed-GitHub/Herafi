@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +19,18 @@ import 'package:url_launcher/url_launcher.dart';
 enum ExternalApplicationUrlType { phone, whats, gmail }
 
 class AppFuncation {
+ static   Future<bool> hasInternetConnection() async {
+    try {
+      final result = await InternetAddress.lookup(
+        'example.com',
+      ).timeout(const Duration(seconds: 5));
+      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
+    } on SocketException {
+      return false;
+    } on TimeoutException {
+      return false;
+    }
+  }
   static Future<void> openUrlFromExternalApplication({
     required BuildContext context,
     required String url,

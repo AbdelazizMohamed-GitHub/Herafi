@@ -29,7 +29,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -50,7 +50,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -64,7 +64,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -80,7 +80,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -105,7 +105,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -127,7 +127,7 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
@@ -142,25 +142,9 @@ class AuthRepoImpl implements AuthRepo {
     } on FirebaseException catch (e) {
       return Left(AppFailure.fromCode(e.code));
     } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
+      return Left(AppFailure(message: e.toString()));
     }
   }
 
-  @override
-  Future<Either<AppFailure, void>> signOut() async {
-    try {
-      await authService.signOut();
-      return const Right(null);
-    } on FirebaseException catch (e) {
-      return Left(AppFailure.fromCode(e.code));
-    } catch (e) {
-      return Left(AppFailure(message: _unexpected(e)));
-    }
-  }
-
-  /// رسالة عامة للمستخدم، والخطأ الأصلي يتسجّل في الـ log
-  String _unexpected(Object e) {
-    debugPrint('AuthRepo unexpected error: $e');
-    return 'حصل خطأ غير متوقع';
-  }
+ 
 }

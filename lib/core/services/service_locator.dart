@@ -90,7 +90,7 @@ void setupServiceLocator() {
   getIt.registerFactory<AccountSettingCubit>(
     () => AccountSettingCubit(
       settingRepo: getIt<SettingRepo>(),
-      authRepo: getIt<AuthRepo>(),
+     
     ),
   );
 }

@@ -59,4 +59,36 @@ class AppImage {
   static const String lockOpening =
       'assets/category/emergency/lock_opening.svg';
   static const String cleaning = 'assets/category/emergency/cleaning.svg';
+
+//////////////////////////  Engineer
+    static const String allEngineer = 'assets/category/engineer/all.svg';
+  static const String civil = 'assets/category/engineer/civil.svg';
+  static const String architecture =
+      'assets/category/engineer/architecture.svg';
+  static const String electrical = 'assets/category/engineer/electrical.svg';
+  static const String mechanical = 'assets/category/engineer/mechanical.svg';
+  static const String decoration = 'assets/category/engineer/decoration.svg';
+  static const String software = 'assets/category/engineer/software.svg';
+  static const String networks = 'assets/category/engineer/networks.svg';
+  static const String surveying = 'assets/category/engineer/surveying.svg';
+
+  // Teacher
+  static const String allTeacher = 'assets/category/teacher/all.svg';
+  static const String arabic = 'assets/category/teacher/arabic.svg';
+  static const String languages = 'assets/category/teacher/languages.svg';
+  static const String math = 'assets/category/teacher/math.svg';
+  static const String physicsChemistry =
+      'assets/category/teacher/physics_chemistry.svg';
+  static const String biology = 'assets/category/teacher/biology.svg';
+  static const String computer = 'assets/category/teacher/computer.svg';
+  static const String foundation = 'assets/category/teacher/foundation.svg';
+  static const String quran = 'assets/category/teacher/quran.svg';
+  static const String history = 'assets/category/teacher/history.svg';
+  static const String geography = 'assets/category/teacher/geography.svg';
+  static const String psychology = 'assets/category/teacher/psychology.svg';
+  static const String statistics = 'assets/category/teacher/statistics.svg';
+  static const String french = 'assets/category/teacher/french.svg';
+  static const String art = 'assets/category/teacher/art.svg';
+  static const String music = 'assets/category/teacher/music.svg';
+  static const String speech = 'assets/category/teacher/speech.svg';
 }

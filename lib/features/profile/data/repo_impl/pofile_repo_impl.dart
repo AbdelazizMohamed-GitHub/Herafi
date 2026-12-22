@@ -8,6 +8,7 @@ import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart'
     show ServiceProviderModel;
 import 'package:herafi_app/core/app/model/user_model.dart';
+import 'package:herafi_app/core/app/utils/app_funcation.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/profile/domin/model/review_model.dart';
@@ -18,18 +19,7 @@ class ProfileRepoImpl implements ProfileRepo {
   final AuthService authService;
   ProfileRepoImpl({required this.userService, required this.authService});
 
-  Future<bool> _hasInternetConnection() async {
-    try {
-      final result = await InternetAddress.lookup(
-        'example.com',
-      ).timeout(const Duration(seconds: 5));
-      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
-    } on SocketException {
-      return false;
-    } on TimeoutException {
-      return false;
-    }
-  }
+  
 
   @override
   Future<Either<AppFailure, UserModel>> getClientData() async {
@@ -50,7 +40,7 @@ class ProfileRepoImpl implements ProfileRepo {
 
   @override
   Future<Either<AppFailure, ServiceProviderModel>> getProviderData() async {
-     if (!await _hasInternetConnection()) {
+     if (!await AppFuncation.hasInternetConnection()) {
       return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
     try {
@@ -148,7 +138,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required UserModel user,
     Uint8List? selectedImage,
   }) async {
-    if (!await _hasInternetConnection()) {
+    if (!await AppFuncation.hasInternetConnection()) {
       return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
 
@@ -171,7 +161,7 @@ class ProfileRepoImpl implements ProfileRepo {
     required ServiceProviderModel provider,
     Uint8List? selectedImage,
   }) async {
-    if (!await _hasInternetConnection()) {
+    if (!await AppFuncation.hasInternetConnection()) {
       return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت'));
     }
 

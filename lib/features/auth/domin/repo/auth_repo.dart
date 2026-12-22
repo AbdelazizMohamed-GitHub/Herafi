@@ -40,5 +40,4 @@ abstract class AuthRepo {
   Future<Either<AppFailure, void>> deleteAccount({
     AuthCredential? reauthCredential,
   });
-  Future<Either<AppFailure, void>> signOut();
 }

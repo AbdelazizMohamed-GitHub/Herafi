@@ -2,18 +2,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:herafi_app/core/app/failure/app_failure.dart';
-import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
-import 'package:herafi_app/features/profile/domin/repo/profile_repo.dart';
+
 import 'package:herafi_app/features/settings/domin/setting_repo.dart';
 import 'package:herafi_app/features/settings/presention/cubit/account_setting_state.dart';
 
 class AccountSettingCubit extends Cubit<AccountSettingState> {
-  AccountSettingCubit({required this.settingRepo, required this.authRepo})
+  AccountSettingCubit({required this.settingRepo})
     : super(AccountSettingInitail());
   final SettingRepo settingRepo ;
-  final AuthRepo authRepo;
+
   Future<void> userLogout() async {
-    final result = await authRepo.signOut();
+    final result = await settingRepo.signOut();
 
     result.fold(
       (failure) => emit(AccountSettingFailure(failure: failure)),
