@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/failure/location_failure.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/loading/custom_image_loading.dart';
-import 'package:herafi_app/core/services/location_service.dart';
-import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
-import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_state.dart';
+import 'package:elBalad_app/core/app/failure/location_failure.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/loading/custom_image_loading.dart';
+import 'package:elBalad_app/core/services/location_service.dart';
+import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
+import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_state.dart';
 
 class CustomSearchResultList extends StatefulWidget {
   const CustomSearchResultList({
@@ -35,10 +35,10 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
   SearchSortOption _sortOption = SearchSortOption.newest;
   bool _isLocating = false;
 
-  void _openHerafi(ServiceProviderModel herafi) {
+  void _openHerafi(ServiceProviderModel elBald) {
     FocusScope.of(context).unfocus();
-    widget.onHerafiSelected(herafi);
-    context.push(AppRoutes.profile, extra: herafi);
+    widget.onHerafiSelected(elBald);
+    context.push(AppRoutes.profile, extra: elBald);
   }
 
   Future<void> _selectSortOption(SearchSortOption option) async {
@@ -117,19 +117,19 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
           child: ListView.builder(
             itemCount: results.length,
             itemBuilder: (context, index) {
-              final herafi = results[index];
+              final elBald = results[index];
 
               return ListTile(
-                onTap: () => _openHerafi(herafi),
+                onTap: () => _openHerafi(elBald),
                 leading: ClipOval(
                   child: CustomImageLoading(
-                    imageUrl: herafi.imageUrl,
+                    imageUrl: elBald.imageUrl,
                     width: 50,
                     height: 50,
                   ),
                 ),
-                title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle!.join(' و ')),
+                title: Text(elBald.name),
+                subtitle: Text(elBald.jobTitle!.join(' و ')),
               );
             },
           ),
@@ -163,19 +163,19 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
             itemCount: widget.recentHerafis.length,
             separatorBuilder: (_, _) => const SizedBox(height: 4),
             itemBuilder: (context, index) {
-              final herafi = widget.recentHerafis[index];
+              final elBald = widget.recentHerafis[index];
 
               return ListTile(
-                onTap: () => _openHerafi(herafi),
+                onTap: () => _openHerafi(elBald),
                 leading: ClipOval(
                   child: CustomImageLoading(
-                    imageUrl: herafi.imageUrl,
+                    imageUrl: elBald.imageUrl,
                     width: 48,
                     height: 48,
                   ),
                 ),
-                title: Text(herafi.name),
-                subtitle: Text(herafi.jobTitle!.join(' و ')),
+                title: Text(elBald.name),
+                subtitle: Text(elBald.jobTitle!.join(' و ')),
               );
             },
           ),

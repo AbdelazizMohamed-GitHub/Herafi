@@ -1,4 +1,4 @@
-name: herafi_app
+name: elBalad_app
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -44,6 +44,7 @@ dependencies:
   flutter_rating_bar: ^5.0.0
   flutter_svg: ^2.3.0
   fluttertoast: ^10.0.3
+  freezed: ^4.0.3
   geolocator: ^14.1.2
   get_it: ^9.3.0
   go_router: ^17.2.3

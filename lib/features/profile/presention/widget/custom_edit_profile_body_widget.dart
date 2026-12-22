@@ -3,32 +3,32 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/model/user_model.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/app/model/service_category_model.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/model/user_model.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
 
-import 'package:herafi_app/core/app/utils/app_validate.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/utils/app_functions.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/core/widget/custom_text_form.dart';
-import 'package:herafi_app/core/widget/cutom_button.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
-import 'package:herafi_app/features/profile/presention/screen/location_picker_screen.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_job_widget.dart';
+import 'package:elBalad_app/core/app/utils/app_validate.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/app/utils/app_functions.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/core/widget/custom_text_form.dart';
+import 'package:elBalad_app/core/widget/cutom_button.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:elBalad_app/features/profile/presention/screen/location_picker_screen.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_job_widget.dart';
 import 'package:latlong2/latlong.dart';
 
 class CustomEditProfileBodyWidget extends StatefulWidget {
   const CustomEditProfileBodyWidget({
     super.key,
-    required this.herafi,
+    required this.elBald,
     required this.selectedImage,
   });
 
-  final ServiceProviderModel herafi;
+  final ServiceProviderModel elBald;
   final Uint8List? selectedImage;
 
   @override
@@ -59,7 +59,7 @@ class _CustomEditProfileBodyWidgetState
   double? _latitude;
   double? _longitude;
 
-  bool get _isProvider => widget.herafi.role != AccountType.client;
+  bool get _isProvider => widget.elBald.role != AccountType.client;
 
   bool get _hasValidLocation =>
       AppFunctions.isValidLocation(_latitude, _longitude);
@@ -69,26 +69,26 @@ class _CustomEditProfileBodyWidgetState
   @override
   void initState() {
     super.initState();
-    final herafi = widget.herafi;
+    final elBald = widget.elBald;
 
-    _nameController.text = herafi.name;
-    _phoneController.text = herafi.phoneNumber;
+    _nameController.text = elBald.name;
+    _phoneController.text = elBald.phoneNumber;
 
     // تهيئة الواتساب
-    final wa = herafi.whatsappNumber?.trim() ?? '';
+    final wa = elBald.whatsappNumber?.trim() ?? '';
     _whatsappController.text = wa;
-    _sameWhatsAppAsPhone = wa.isEmpty || wa == herafi.phoneNumber.trim();
+    _sameWhatsAppAsPhone = wa.isEmpty || wa == elBald.phoneNumber.trim();
 
     if (_isProvider) {
-      _jobCategories = herafi.sector.serviceCategories;
-      _locationController.text = herafi.location ?? '';
-      _latitude = herafi.latitude;
-      _longitude = herafi.longitude;
+      _jobCategories = elBald.sector.serviceCategories;
+      _locationController.text = elBald.location ?? '';
+      _latitude = elBald.latitude;
+      _longitude = elBald.longitude;
 
       // لو description في الموديل مش nullable شيل `?? ''`
-      _descriptionController.text = herafi.description ?? '';
+      _descriptionController.text = elBald.description ?? '';
 
-      final jobs = herafi.jobTitle ?? const <String>[];
+      final jobs = elBald.jobTitle ?? const <String>[];
       _job1 = AppFunctions.validJobOrNull(
         jobs.isNotEmpty ? jobs[0] : null,
         _jobCategories,
@@ -156,7 +156,7 @@ class _CustomEditProfileBodyWidgetState
     final rawWa = _sameWhatsAppAsPhone ? '' : _whatsappController.text.trim();
     final whatsapp = rawWa.isEmpty ? phone : rawWa;
 
-    final base = widget.herafi.copyWith(
+    final base = widget.elBald.copyWith(
       name: _nameController.text.trim(),
       phoneNumber: phone,
       whatsappNumber: whatsapp,

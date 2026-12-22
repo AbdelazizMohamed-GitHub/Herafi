@@ -1,4 +1,4 @@
-import 'package:herafi_app/core/app/failure/app_failure.dart';
+import 'package:elBalad_app/core/app/failure/app_failure.dart';
 
 class AccountSettingState {}
 

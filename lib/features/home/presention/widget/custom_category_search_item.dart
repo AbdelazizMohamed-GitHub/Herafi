@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/app/model/service_category_model.dart';
 
 class CustomCategorySearchItem extends StatelessWidget {
   const CustomCategorySearchItem({
@@ -24,7 +24,9 @@ class CustomCategorySearchItem extends StatelessWidget {
         padding: EdgeInsets.all(8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: currentIndex == index ? AppColors.primaryColor : scheme.surface,
+          color: currentIndex == index
+              ? AppColors.primaryColor
+              : scheme.surface,
           border: Border.all(color: scheme.outline),
           borderRadius: BorderRadius.circular(8),
         ),

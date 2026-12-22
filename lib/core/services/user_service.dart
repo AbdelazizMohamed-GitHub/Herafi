@@ -2,11 +2,11 @@ import 'dart:developer';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/model/user_model.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/services/supabase.dart';
-import 'package:herafi_app/features/profile/domin/model/review_model.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/model/user_model.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/services/supabase.dart';
+import 'package:elBalad_app/features/profile/domin/model/review_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 
 class UserService {

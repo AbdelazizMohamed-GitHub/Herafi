@@ -1,12 +1,12 @@
+import 'package:elBalad_app/core/app/utils/app_keys.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/elbalad_app.dart';
+import 'package:elBalad_app/firebase_options.dart';
+import 'package:elBalad_app/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/herafi_app.dart';
-import 'package:herafi_app/core/app/utils/app_keys.dart';
-import 'package:herafi_app/firebase_options.dart';
-import 'package:herafi_app/observer.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -24,5 +24,5 @@ void main() async {
   );
   setupServiceLocator();
 
-  runApp(const HerafiApp());
+  runApp(const ElBaladApp());
 }

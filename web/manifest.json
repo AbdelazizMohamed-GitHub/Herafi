@@ -1,6 +1,6 @@
 {
-    "name": "herafi_app",
-    "short_name": "herafi_app",
+    "name": "elBalad_app",
+    "short_name": "elBalad_app",
     "start_url": ".",
     "display": "standalone",
     "backgroundColor_color": "#0175C2",

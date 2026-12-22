@@ -1,9 +1,9 @@
 // google_cubit.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/model/user_model.dart';
-import 'package:herafi_app/features/auth/domin/repo/auth_repo.dart';
-import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_state.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/model/user_model.dart';
+import 'package:elBalad_app/features/auth/domin/repo/auth_repo.dart';
+import 'package:elBalad_app/features/auth/presention/cubits/google_cubit/google_state.dart';
 
 class GoogleCubit extends Cubit<GoogleState> {
   GoogleCubit(this._authRepo) : super(const GoogleInitial());

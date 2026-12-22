@@ -1,14 +1,14 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_body_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_edit_profile_header_widget.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_back_button.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_edit_profile_body_widget.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_edit_profile_header_widget.dart';
 
 class EditProfileScreen extends StatefulWidget {
-  const EditProfileScreen({super.key, required this.herafi});
-  final ServiceProviderModel herafi;
+  const EditProfileScreen({super.key, required this.elBald});
+  final ServiceProviderModel elBald;
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -20,14 +20,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading:CustomBackButton(),
+        leading: CustomBackButton(),
         title: Text('تعديل الملف الشخصي'),
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
             CustomEditProfileHeaderWidget(
-              imageUrl: widget.herafi.imageUrl,
+              imageUrl: widget.elBald.imageUrl,
               selectedImageCallback: (selectedImage) {
                 setState(() {
                   this.selectedImage = selectedImage;
@@ -37,7 +37,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: CustomEditProfileBodyWidget(
-                herafi: widget.herafi,
+                elBald: widget.elBald,
                 selectedImage: selectedImage,
               ),
             ),

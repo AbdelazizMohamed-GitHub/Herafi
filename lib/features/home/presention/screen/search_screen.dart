@@ -1,17 +1,17 @@
 import 'dart:async';
 
+import 'package:elBalad_app/core/services/recent_herafi_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/services/recent_herafi_service.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_category_search_item.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_search_result_list.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_search_field.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/core/app/model/service_category_model.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_category_search_item.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_search_result_list.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_search_field.dart';
 
 class SearchScreenArgs {
   const SearchScreenArgs({required this.fanyList, required this.sector});
@@ -35,7 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
   late final List<ServiceCategoryModel> _categories;
   String _selectedCategory = 'الكل';
   String _query = '';
-  late final RecentHerafiService _recentHerafiService;
+  late final RecentProviderService _recentProviderService;
   bool _isHistoryLoading = true;
   bool _historyLoadFailed = false;
 
@@ -49,13 +49,13 @@ class _SearchScreenState extends State<SearchScreen> {
     if (allCategoryIndex >= 0) {
       _currentIndex = allCategoryIndex;
     }
-    _recentHerafiService = getIt<RecentHerafiService>();
+    _recentProviderService = getIt<RecentProviderService>();
     _loadRecentHistory();
   }
 
   Future<void> _loadRecentHistory() async {
     try {
-      await _recentHerafiService.load();
+      await _recentProviderService.load();
     } on Exception {
       if (mounted) {
         setState(() => _historyLoadFailed = true);
@@ -69,7 +69,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Future<void> _clearRecentHistory() async {
     try {
-      await _recentHerafiService.clear();
+      await _recentProviderService.clear();
     } on Exception {
       if (mounted) {
         CustomSnackBarWidget.showToast(message: 'تعذر مسح سجل البحث');
@@ -77,8 +77,8 @@ class _SearchScreenState extends State<SearchScreen> {
     }
   }
 
-  void _onHerafiSelected(ServiceProviderModel herafi) {
-    unawaited(_recentHerafiService.record(herafi.id));
+  void _onHerafiSelected(ServiceProviderModel elBald) {
+    unawaited(_recentProviderService.record(elBald.id));
   }
 
   void _search(SearchCubit cubit, String query, String selectedCategory) {
@@ -142,14 +142,14 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                   ),
                   AnimatedBuilder(
-                    animation: _recentHerafiService,
+                    animation: _recentProviderService,
                     builder: (context, _) {
-                      final herafisById = {
-                        for (final herafi in widget.fanyList) herafi.id: herafi,
+                      final elBaldsById = {
+                        for (final elBald in widget.fanyList) elBald.id: elBald,
                       };
 
-                      final recentHerafis = _recentHerafiService.recentHerafiIds
-                          .map((id) => herafisById[id])
+                      final recentHerafis = _recentProviderService.recentHerafiIds
+                          .map((id) => elBaldsById[id])
                           .whereType<ServiceProviderModel>()
                           .toList();
 

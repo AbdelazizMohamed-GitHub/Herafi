@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/services/location_service.dart';
+import 'package:elBalad_app/core/services/location_service.dart';
 
 class LocationFailure {
   static void show({

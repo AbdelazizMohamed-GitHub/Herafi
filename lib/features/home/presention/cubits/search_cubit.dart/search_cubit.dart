@@ -1,8 +1,8 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/home/domin/repo/search_repo.dart';
-import 'package:herafi_app/features/home/presention/cubits/search_cubit.dart/search_state.dart'
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/features/home/domin/repo/search_repo.dart';
+import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_state.dart'
     show
         SearchState,
         SearchInitial,
@@ -92,9 +92,9 @@ class SearchCubit extends Cubit<SearchState> {
     ).compareTo(_distanceFromCurrentPosition(second));
   }
 
-  double _distanceFromCurrentPosition(ServiceProviderModel herafi) {
-    final latitude = herafi.latitude;
-    final longitude = herafi.longitude;
+  double _distanceFromCurrentPosition(ServiceProviderModel elBald) {
+    final latitude = elBald.latitude;
+    final longitude = elBald.longitude;
     final currentLatitude = _currentLatitude;
     final currentLongitude = _currentLongitude;
     if (latitude == null ||

@@ -69,6 +69,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '317521341923',
     projectId: 'city-3e469',
     storageBucket: 'city-3e469.appspot.com',
-    iosBundleId: 'com.example.herafiApp',
+    iosBundleId: 'com.example.elBaldApp',
   );
 }

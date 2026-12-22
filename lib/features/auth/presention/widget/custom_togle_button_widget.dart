@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
-import 'package:herafi_app/core/app/constant/assets/app_image.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/app/constant/assets/app_image.dart';
 
 class CustomTogleButtonWidget extends StatefulWidget {
   const CustomTogleButtonWidget({super.key, required this.onChanged});
@@ -21,7 +21,9 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
             decoration: BoxDecoration(
-              color: isGoogle ? AppColors.primaryColor : AppColors.containerColor,
+              color: isGoogle
+                  ? AppColors.primaryColor
+                  : AppColors.containerColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: TextButton.icon(
@@ -44,7 +46,9 @@ class _CustomTogleButtonWidgetState extends State<CustomTogleButtonWidget> {
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
             decoration: BoxDecoration(
-              color: isGoogle ? AppColors.containerColor : AppColors.primaryColor,
+              color: isGoogle
+                  ? AppColors.containerColor
+                  : AppColors.primaryColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: TextButton.icon(

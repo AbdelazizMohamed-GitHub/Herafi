@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:317521341923:android:b6ec356cbb27d5dfd044d6",
         "android_client_info": {
-          "package_name": "com.example.herafi_app"
+          "package_name": "com.example.elBalad_app"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "317521341923-dolqo8qiqgav39hvdluc9r9nmcqk4ooa.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.herafi_app",
+            "package_name": "com.example.elBalad_app",
             "certificate_hash": "c3bff2495c2c514d308245ce7c739f4658715078"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "317521341923-lrbob2rk7kc7s7f69b5pan00hou5sh8p.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.herafiApp"
+                "bundle_id": "com.example.elBaldApp"
               }
             }
           ]

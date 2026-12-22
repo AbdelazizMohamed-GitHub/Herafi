@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
-import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_state.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
+import 'package:elBalad_app/features/home/presention/cubits/home_cubit/home_state.dart';
 
 class CustomCategoryList extends StatelessWidget {
   const CustomCategoryList({super.key});
@@ -42,7 +42,9 @@ class CustomCategoryList extends StatelessWidget {
                       height: 50,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: selected ? AppColors.primaryColor : category.color,
+                        color: selected
+                            ? AppColors.primaryColor
+                            : category.color,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           width: selected ? 1.5 : 0.5,

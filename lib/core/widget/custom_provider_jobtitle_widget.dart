@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
 
-class CustomHerafiJobtitleWidget extends StatelessWidget {
-  const CustomHerafiJobtitleWidget({super.key, required this.jobTitle});
+class CustomProviderJobtitleWidget extends StatelessWidget {
+  const CustomProviderJobtitleWidget({super.key, required this.jobTitle});
   final List jobTitle;
   @override
   Widget build(BuildContext context) {

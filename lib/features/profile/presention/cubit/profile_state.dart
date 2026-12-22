@@ -1,6 +1,6 @@
-import 'package:herafi_app/core/app/failure/app_failure.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/model/user_model.dart';
+import 'package:elBalad_app/core/app/failure/app_failure.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/model/user_model.dart';
 
 abstract class ProfileState {}
 
@@ -23,9 +23,9 @@ class ClientProfileLoaded extends ProfileState {
 // ==================== Provider Profile ====================
 
 class ProfileLoaded extends ProfileState {
-  final ServiceProviderModel herafi;
+  final ServiceProviderModel elBald;
 
-  ProfileLoaded({required this.herafi});
+  ProfileLoaded({required this.elBald});
 }
 
 // ==================== Reviews ====================
@@ -38,18 +38,14 @@ class CheckUserReviewedLoading extends ProfileState {
 
 class CheckUserReviewedLoaded extends ProfileState {
   final bool isReviewed;
-  final ServiceProviderModel? herafi;
+  final ServiceProviderModel? elBald;
 
-  CheckUserReviewedLoaded({required this.isReviewed, this.herafi});
+  CheckUserReviewedLoaded({required this.isReviewed, this.elBald});
 }
 
 class AddReviewLoading extends ProfileState {}
 
 class AddReviewSuccess extends ProfileState {}
-
-
-
-
 
 // ==================== Error ====================
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_provider_data_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_review_button.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_provider_data_widget.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_review_button.dart';
 
 class CustomAnotherUserBodyWidget extends StatelessWidget {
   const CustomAnotherUserBodyWidget({super.key, required this.serviceProvider});
@@ -31,7 +31,7 @@ class CustomAnotherUserBodyWidget extends StatelessWidget {
 
       builder: (context, state) {
         final displayedServiceProvider = state is CheckUserReviewedLoaded
-            ? state.herafi ?? serviceProvider
+            ? state.elBald ?? serviceProvider
             : serviceProvider;
 
         return SingleChildScrollView(

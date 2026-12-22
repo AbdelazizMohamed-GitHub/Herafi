@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:herafi_app/core/app/failure/app_failure.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/services/herfa_service.dart';
-import 'package:herafi_app/features/home/domin/repo/home_repo.dart';
+import 'package:elBalad_app/core/app/failure/app_failure.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/services/herfa_service.dart';
+import 'package:elBalad_app/features/home/domin/repo/home_repo.dart';
 
 class HomeRepoImpl implements HomeRepo {
   final HomeService herfaService;
@@ -31,7 +31,9 @@ class HomeRepoImpl implements HomeRepo {
     required String category,
   }) async {
     if (!await _hasInternetConnection()) {
-      return const Left(AppFailure(message: 'لا يوجد اتصال بالإنترنت',isNoInternet: true));
+      return const Left(
+        AppFailure(message: 'لا يوجد اتصال بالإنترنت', isNoInternet: true),
+      );
     }
     try {
       final list = await herfaService.getCategoryList(

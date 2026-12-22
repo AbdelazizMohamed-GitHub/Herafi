@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/utils/app_functions.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/app/utils/app_functions.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 

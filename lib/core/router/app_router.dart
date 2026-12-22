@@ -1,22 +1,22 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/app/theme/app_animation.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/features/auth/presention/screens/sign_in_screen.dart';
-import 'package:herafi_app/features/auth/presention/screens/sign_up_screen.dart';
-import 'package:herafi_app/features/home/presention/screen/search_result_screen.dart';
-import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
-import 'package:herafi_app/features/profile/presention/screen/edit_profile_screen.dart';
-import 'package:herafi_app/features/profile/presention/screen/image_viewer_screen.dart';
-import 'package:herafi_app/features/profile/presention/screen/profile_screen.dart';
-import 'package:herafi_app/features/home/presention/screen/home_screen.dart';
-import 'package:herafi_app/features/settings/presention/screen/settings_screen.dart';
-import 'package:herafi_app/features/welcome/presentation/screen/welcom_screen.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/app/theme/app_animation.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/features/auth/presention/screens/sign_in_screen.dart';
+import 'package:elBalad_app/features/auth/presention/screens/sign_up_screen.dart';
+import 'package:elBalad_app/features/home/presention/screen/search_result_screen.dart';
+import 'package:elBalad_app/features/home/presention/screen/search_screen.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:elBalad_app/features/profile/presention/screen/edit_profile_screen.dart';
+import 'package:elBalad_app/features/profile/presention/screen/image_viewer_screen.dart';
+import 'package:elBalad_app/features/profile/presention/screen/profile_screen.dart';
+import 'package:elBalad_app/features/home/presention/screen/home_screen.dart';
+import 'package:elBalad_app/features/settings/presention/screen/settings_screen.dart';
+import 'package:elBalad_app/features/welcome/presentation/screen/welcom_screen.dart';
 
 class ImageViewerArgs {
   final String imageUrl;
@@ -55,7 +55,7 @@ final appRouter = GoRouter(
         final args = state.extra as SearchScreenArgs?;
         return SearchScreen(
           fanyList: args?.fanyList ?? [],
-          sector: args?.sector ?? Sector.herafi,
+          sector: args?.sector ?? Sector.elBald,
         );
       },
     ),
@@ -64,7 +64,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final fanyList = state.extra as List<ServiceProviderModel>?;
 
-        return SearchResultScreen(herafiResultList: fanyList ?? []);
+        return SearchResultScreen(elBaldResultList: fanyList ?? []);
       },
     ),
     ShellRoute(
@@ -81,8 +81,8 @@ final appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.profile,
           builder: (context, state) {
-            final herafi = state.extra as ServiceProviderModel?;
-            return ProfileScreen(serviceProvider: herafi);
+            final elBald = state.extra as ServiceProviderModel?;
+            return ProfileScreen(serviceProvider: elBald);
           },
         ),
         GoRoute(
@@ -99,7 +99,7 @@ final appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.editProfile,
           builder: (context, state) =>
-              EditProfileScreen(herafi: state.extra as ServiceProviderModel),
+              EditProfileScreen(elBald: state.extra as ServiceProviderModel),
         ),
         GoRoute(
           path: AppRoutes.settings,

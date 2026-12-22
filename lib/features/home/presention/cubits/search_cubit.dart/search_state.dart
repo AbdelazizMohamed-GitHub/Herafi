@@ -1,4 +1,4 @@
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
 
 enum SearchSortOption { newest, rating, distance }
 

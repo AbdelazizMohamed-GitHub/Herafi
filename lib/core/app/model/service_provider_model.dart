@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:herafi_app/core/app/constant/data/app_list.dart';
+import 'package:elBalad_app/core/app/constant/data/app_list.dart';
 
 class ServiceProviderModel {
   final String id;
@@ -115,7 +115,7 @@ class ServiceProviderModel {
       ),
       sector: Sector.values.firstWhere(
         (e) => e.name == map['sector'],
-        orElse: () => Sector.herafi,
+        orElse: () => Sector.elBald,
       ),
       jobTitle: _parseJobTitle(map['jobTitle']),
       location: map['location'] as String?,
@@ -154,7 +154,7 @@ class ServiceProviderModel {
     id: '1',
     name: 'Abdelaziz Mohamed',
     role: AccountType.provider,
-    sector: Sector.herafi,
+    sector: Sector.elBald,
     jobTitle: ['Flutter Dev'],
     location: 'Elshomot, banha, Qlubia',
     latitude: 37.7749,

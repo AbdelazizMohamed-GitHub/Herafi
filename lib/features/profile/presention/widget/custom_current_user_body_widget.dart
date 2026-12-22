@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
-import 'package:herafi_app/core/widget/custom_error_widget.dart';
-import 'package:herafi_app/core/widget/custom_loading_widget.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/core/widget/cutom_button.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_provider_data_widget.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/widget/custom_error_widget.dart';
+import 'package:elBalad_app/core/widget/custom_loading_widget.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/core/widget/cutom_button.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_provider_data_widget.dart';
 
 class CustomCurrentUserBodyWidget extends StatelessWidget {
   const CustomCurrentUserBodyWidget({super.key});
@@ -47,7 +47,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
           return SingleChildScrollView(
             child: Column(
               children: [
-                CustomProviderDataWidget(serviceProvider: state.herafi),
+                CustomProviderDataWidget(serviceProvider: state.elBald),
 
                 const SizedBox(height: 24),
                 Padding(
@@ -57,7 +57,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                       CustomButton(
                         onPressed: () => context.push(
                           AppRoutes.editProfile,
-                          extra: state.herafi,
+                          extra: state.elBald,
                         ),
                         icon: Icons.edit,
                         text: 'تعديل الملف الشخصي',

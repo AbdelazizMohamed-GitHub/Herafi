@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
-import 'package:herafi_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
-import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
-import 'package:herafi_app/features/auth/presention/cubits/google_cubit/google_state.dart';
-import 'package:herafi_app/features/auth/presention/widget/custom_signup_body.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
+import 'package:elBalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
+import 'package:elBalad_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
+import 'package:elBalad_app/features/auth/presention/cubits/google_cubit/google_state.dart';
+import 'package:elBalad_app/features/auth/presention/widget/custom_signup_body.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -32,7 +32,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
               if (state is EmailAndPasswordSignUpSuccess) {
                 context.go(AppRoutes.home);
               } else if (state is EmailAndPasswordFailure) {
-                CustomSnackBarWidget.showToast(type: SnackBarType.error,
+                CustomSnackBarWidget.showToast(
+                  type: SnackBarType.error,
                   message: state.failure.message.toString(),
                 );
               }

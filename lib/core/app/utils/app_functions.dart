@@ -5,13 +5,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/widget/custom_password_dialog.dart';
-import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
+import 'package:elBalad_app/core/app/model/service_category_model.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/widget/custom_password_dialog.dart';
+import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elBalad_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
@@ -111,7 +111,7 @@ class AppFunctions {
   }
 
   static const _playLink =
-      'https://play.google.com/store/apps/details?id=com.yourcompany.herafi';
+      'https://play.google.com/store/apps/details?id=com.yourcompany.elBald';
   static const _isPublished = false;
 
   static Future<void> shareProvider({

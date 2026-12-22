@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
 
 class AppStyles {
- 
   static const TextStyle text26BoldGold = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.bold,
@@ -69,11 +68,11 @@ class AppStyles {
     fontWeight: FontWeight.bold,
     color: AppColors.primaryColor,
   );
-   static const TextStyle text20Bold = TextStyle(
+  static const TextStyle text20Bold = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.bold,
   );
-   static const TextStyle text20Regular = TextStyle(
+  static const TextStyle text20Regular = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w400,
   );

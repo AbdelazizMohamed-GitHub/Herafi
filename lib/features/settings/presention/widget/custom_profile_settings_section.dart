@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/constant/data/app_constantat.dart';
-import 'package:herafi_app/core/app/utils/app_functions.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
+import 'package:elBalad_app/core/app/constant/data/app_constantat.dart';
+import 'package:elBalad_app/core/app/utils/app_functions.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
 
 class AppTheme {
   static OutlineInputBorder _border(Color color, [double width = 1]) =>

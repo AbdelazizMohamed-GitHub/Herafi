@@ -2,13 +2,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class RecentHerafiService extends ChangeNotifier {
-  RecentHerafiService({String? Function()? userIdProvider})
+class RecentProviderService extends ChangeNotifier {
+  RecentProviderService({String? Function()? userIdProvider})
     : _userIdProvider =
           userIdProvider ?? (() => FirebaseAuth.instance.currentUser?.uid);
 
   static const int maxRecentHerafis = 10;
-  static const String _storageKeyPrefix = 'recent_herafi_ids_';
+  static const String _storageKeyPrefix = 'recent_elBald_ids_';
 
   final String? Function() _userIdProvider;
   List<String> _recentHerafiIds = [];

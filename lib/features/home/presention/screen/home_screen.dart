@@ -2,15 +2,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/services/service_locator.dart';
-import 'package:herafi_app/core/app/constant/assets/app_image.dart';
-import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_category_list.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_sector_list.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_home_list.dart';
-import 'package:herafi_app/features/home/presention/screen/search_screen.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/services/service_locator.dart';
+import 'package:elBalad_app/core/app/constant/assets/app_image.dart';
+import 'package:elBalad_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_category_list.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_sector_list.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_home_list.dart';
+import 'package:elBalad_app/features/home/presention/screen/search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

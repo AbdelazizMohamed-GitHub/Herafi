@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/app_functions.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
-import 'package:herafi_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/utils/app_functions.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/features/home/presention/widget/custom_back_button.dart';
+import 'package:elBalad_app/features/profile/presention/cubit/profile_cubit.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_another_user_body_widget.dart';
+import 'package:elBalad_app/features/profile/presention/widget/custom_current_user_body_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.serviceProvider});

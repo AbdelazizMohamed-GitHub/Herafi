@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/model/service_category_model.dart';
-import 'package:herafi_app/core/app/constant/assets/app_image.dart';
+import 'package:elBalad_app/core/app/model/service_category_model.dart';
+import 'package:elBalad_app/core/app/constant/assets/app_image.dart';
 
 enum AccountType { client, provider }
 
-enum Sector { herafi, doctor, trasport, engineer, teacher }
+enum Sector { elBald, doctor, trasport, engineer, teacher }
 
 extension SectorX on Sector {
   List<ServiceCategoryModel> get serviceCategories => switch (this) {
-    Sector.herafi => AppList.fanyList,
+    Sector.elBald => AppList.fanyList,
     Sector.doctor => AppList.doctorList,
     Sector.trasport => AppList.trasportList,
     Sector.engineer => AppList.engineerList,
@@ -217,9 +217,8 @@ class AppList {
       name: 'مشاوير',
       imagePath: AppImage.mashaweer,
       color: Color(0xffECFDF5),
-
     ),
-     ServiceCategoryModel(
+    ServiceCategoryModel(
       name: 'مقل',
       imagePath: AppImage.rob3Naql,
       color: Color(0xffEFF6FF),

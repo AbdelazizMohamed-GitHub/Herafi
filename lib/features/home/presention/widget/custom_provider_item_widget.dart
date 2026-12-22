@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/utils/app_functions.dart';
-import 'package:herafi_app/core/router/app_routes.dart';
-import 'package:herafi_app/core/app/theme/app_style.dart';
-import 'package:herafi_app/core/loading/custom_image_loading.dart';
-import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elBalad_app/core/app/utils/app_functions.dart';
+import 'package:elBalad_app/core/router/app_routes.dart';
+import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elBalad_app/core/loading/custom_image_loading.dart';
+import 'package:elBalad_app/core/widget/custom_provider_jobtitle_widget.dart';
 import 'package:intl/intl.dart';
 
 class CustomProviderItemWidget extends StatelessWidget {
@@ -81,7 +81,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                      CustomHerafiJobtitleWidget(
+                      CustomProviderJobtitleWidget(
                         jobTitle: provider.jobTitle ?? [],
                       ),
 
@@ -90,7 +90,12 @@ class CustomProviderItemWidget extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Icon(Icons.location_on),
+                              Icon(
+                                provider.latitude != null &&
+                                        provider.longitude != null
+                                    ? Icons.location_on
+                                    : Icons.location_off,
+                              ),
                               SizedBox(
                                 width: 100,
                                 child: Text(

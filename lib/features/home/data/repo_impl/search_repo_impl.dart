@@ -1,5 +1,5 @@
-import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/features/home/domin/repo/search_repo.dart';
+import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elBalad_app/features/home/domin/repo/search_repo.dart';
 
 class SearchRepoImpl implements SearchRepo {
   @override
@@ -9,13 +9,13 @@ class SearchRepoImpl implements SearchRepo {
     required String selectedCategory,
   }) {
     // Filter the list of ServiceProviderModel based on the search query and selected category
-    final filteredList = allHerafiList.where((herafi) {
-      final matchesQuery = herafi.name.toLowerCase().contains(
+    final filteredList = allHerafiList.where((elBald) {
+      final matchesQuery = elBald.name.toLowerCase().contains(
         query.toLowerCase(),
       );
       final matchesCategory =
           selectedCategory == 'الكل' ||
-          herafi.jobTitle!.toList().contains(selectedCategory);
+          elBald.jobTitle!.toList().contains(selectedCategory);
       return matchesQuery && matchesCategory;
     }).toList();
 
