@@ -11,7 +11,7 @@ import 'package:herafi_app/core/app/theme/app_style.dart';
 
 import 'package:herafi_app/core/app/utils/app_validate.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/custom_text_form.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -62,7 +62,7 @@ class _CustomEditProfileBodyWidgetState
   bool get _isProvider => widget.herafi.role != AccountType.client;
 
   bool get _hasValidLocation =>
-      AppFuncation.isValidLocation(_latitude, _longitude);
+      AppFunctions.isValidLocation(_latitude, _longitude);
 
   // ───────────────────────────── Lifecycle ─────────────────────────────
 
@@ -89,11 +89,11 @@ class _CustomEditProfileBodyWidgetState
       _descriptionController.text = herafi.description ?? '';
 
       final jobs = herafi.jobTitle ?? const <String>[];
-      _job1 = AppFuncation.validJobOrNull(
+      _job1 = AppFunctions.validJobOrNull(
         jobs.isNotEmpty ? jobs[0] : null,
         _jobCategories,
       );
-      _job2 = AppFuncation.validJobOrNull(
+      _job2 = AppFunctions.validJobOrNull(
         jobs.length > 1 ? jobs[1] : null,
         _jobCategories,
       );
@@ -141,7 +141,7 @@ class _CustomEditProfileBodyWidgetState
   }
 
   bool _validateJobs() {
-    final error = AppFuncation.validateJobs(job1: _job1, job2: _job2);
+    final error = AppFunctions.validateJobs(job1: _job1, job2: _job2);
     if (error != null) {
       _showError(error);
       return false;

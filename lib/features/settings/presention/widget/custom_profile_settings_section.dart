@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/constant/data/app_constantat.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 
 import 'package:url_launcher/url_launcher.dart';
@@ -28,7 +28,7 @@ class CustomProfileSettingsSection extends StatelessWidget {
           icon: Icons.email_outlined,
           label: "المطور",
           value: "التواصل مع مطور التطبيق",
-          ontap: () => AppFuncation.openUrlFromExternalApplication(
+          ontap: () => AppFunctions.openUrlFromExternalApplication(
             context: context,
             url: AppConstantat.appDeveloperEmail,
             type: ExternalApplicationUrlType.gmail,

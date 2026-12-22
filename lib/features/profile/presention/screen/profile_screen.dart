@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:herafi_app/features/profile/presention/cubit/profile_cubit.dart';
@@ -42,7 +42,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         appBar: AppBar(
           centerTitle: true,
           title: Text('الملف الشخصي'),
-          leading:CustomBackButton(),
+          leading: CustomBackButton(),
           actions: [
             isCurrentUser
                 ? IconButton(
@@ -59,7 +59,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 : Builder(
                     builder: (context) => IconButton(
                       icon: const Icon(Icons.share),
-                      onPressed: () => AppFuncation.shareProvider(
+                      onPressed: () => AppFunctions.shareProvider(
                         provider: widget.serviceProvider!,
                       ),
                     ),

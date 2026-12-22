@@ -9,6 +9,7 @@ import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
+import 'package:herafi_app/core/widget/custom_password_dialog.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/features/profile/presention/widget/add_review_bottom_sheet.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -18,8 +19,50 @@ import 'package:url_launcher/url_launcher.dart';
 
 enum ExternalApplicationUrlType { phone, whats, gmail }
 
-class AppFuncation {
- static   Future<bool> hasInternetConnection() async {
+class AppFunctions {
+  static Future<bool> showConfirmDialog(
+    BuildContext context, {
+    required String title,
+    required String message,
+    required String confirmText,
+    bool isDestructive = false,
+  }) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(
+              confirmText,
+              style: isDestructive
+                  ? TextStyle(color: Theme.of(dialogContext).colorScheme.error)
+                  : null,
+            ),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+
+  static Future<String?> showPasswordDialog(
+    BuildContext context, {
+    required String message,
+  }) {
+    return showDialog<String>(
+      context: context,
+      builder: (_) => CustomPasswordDialog(message: message),
+    );
+  }
+
+  static Future<bool> hasInternetConnection() async {
     try {
       final result = await InternetAddress.lookup(
         'example.com',
@@ -31,6 +74,7 @@ class AppFuncation {
       return false;
     }
   }
+
   static Future<void> openUrlFromExternalApplication({
     required BuildContext context,
     required String url,
@@ -124,7 +168,7 @@ class AppFuncation {
 
     final XFile? image = await picker.pickImage(
       source: ImageSource.gallery,
-      imageQuality: 60,
+      imageQuality: 40,
     );
 
     if (image == null) {

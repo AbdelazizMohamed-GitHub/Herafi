@@ -84,10 +84,7 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SliverFillRemaining(
-                    hasScrollBody: true,
-                    child: CustomHomeList(),
-                  ),
+                  const CustomHomeList(),
                 ],
               ),
             );

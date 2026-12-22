@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
@@ -66,7 +66,7 @@ class CustomReviewButton extends StatelessWidget {
 
       return CustomButton(
         onPressed: () =>
-            AppFuncation.openReviewSheet(context, serviceProvider.id),
+            AppFunctions.openReviewSheet(context, serviceProvider.id),
         text: 'أضف تقييم',
         color: AppColors.secondaryColor,
         textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),

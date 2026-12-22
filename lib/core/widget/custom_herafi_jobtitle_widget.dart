@@ -11,7 +11,7 @@ class CustomHerafiJobtitleWidget extends StatelessWidget {
       spacing: 8,
       children: [
         Text(
-          jobTitle.map((title) => title.toString()).join(' و '),
+          jobTitle.map((title) => title.toString()).join(' & '),
           style: AppStyles.text14BoldGold,
         ),
       ],

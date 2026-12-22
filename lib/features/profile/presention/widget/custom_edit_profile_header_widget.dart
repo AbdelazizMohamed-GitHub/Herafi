@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
@@ -62,7 +62,7 @@ class _CustomEditProfileHeaderWidgetState
             backgroundColor: Colors.white,
             child: IconButton(
               onPressed: () async {
-                await AppFuncation.pickImageFromGallery(context).then((value) {
+                await AppFunctions.pickImageFromGallery(context).then((value) {
                   if (value != null) {
                     setState(() {
                       selectedImage = value;

@@ -16,25 +16,29 @@ class CustomHomeList extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         if (state is GetHomeDataLoading) {
-          return const CustomHomeLoadingWidget();
+          return SliverFillRemaining(child: const CustomHomeLoadingWidget());
         }
 
         if (state is HomeError) {
-          return Column(
-            children: [
-              if (state.failure.isNoInternet)
-                Image.asset(
-                  AppImage.noInternet,
-                  width: 260,
-                  height: 300,
-                  fit: BoxFit.cover,
+          return SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              children: [
+                if (state.failure.isNoInternet)
+                  Image.asset(
+                    AppImage.noInternet,
+                    width: 260,
+                    height: 300,
+                    fit: BoxFit.cover,
+                  ),
+                CustomErrorWidget(
+                  isHome: true,
+                  errorMessage: state.failure.message.toString(),
+                  onRetry: () => context.read<HomeCubit>().getHomeData(),
                 ),
-              CustomErrorWidget(
-                isHome: true,
-                errorMessage: state.failure.message.toString(),
-                onRetry: () => context.read<HomeCubit>().getHomeData(),
-              ),
-            ],
+                SizedBox(height: 24),
+              ],
+            ),
           );
         }
 
@@ -44,18 +48,20 @@ class CustomHomeList extends StatelessWidget {
           final sectorName = AppList.serviceList[sector.index].name;
 
           if (state.fanyList.isEmpty) {
-            return Center(
-              child: Text(
-                sector.index == 2
-                    ? 'لا يوجد بيانات'
-                    : 'لا يوجد $sectorName في هذا التصنيف',
-                style: const TextStyle(fontSize: 20),
+            return SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: Text(
+                  sector.index == 2
+                      ? 'لا يوجد بيانات'
+                      : 'لا يوجد $sectorName في هذا التصنيف',
+                  style: const TextStyle(fontSize: 20),
+                ),
               ),
             );
           }
 
-          return ListView.separated(
-            physics: const NeverScrollableScrollPhysics(),
+          return SliverList.separated(
             itemCount: state.fanyList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
@@ -64,7 +70,7 @@ class CustomHomeList extends StatelessWidget {
           );
         }
 
-        return const SizedBox.shrink();
+        return const SliverToBoxAdapter();
       },
     );
   }

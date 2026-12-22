@@ -2,22 +2,23 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/app_failure.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/services/auth_service.dart';
 import 'package:herafi_app/core/services/user_service.dart';
 import 'package:herafi_app/features/settings/domin/setting_repo.dart';
 
 class SettingRepoImpl extends SettingRepo {
-
-   final UserService userService;
+  final UserService userService;
   final AuthService authService;
 
   SettingRepoImpl({required this.userService, required this.authService});
 
-   @override
+  @override
   Future<Either<AppFailure, void>> deleteAccount() async {
-    if (!await AppFuncation.hasInternetConnection()) {
-      return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت',isNoInternet: true));
+    if (!await AppFunctions.hasInternetConnection()) {
+      return const Left(
+        AppFailure(message: 'اتأكد من الاتصال بالإنترنت', isNoInternet: true),
+      );
     }
     try {
       await userService.deleteUserData();
@@ -33,12 +34,15 @@ class SettingRepoImpl extends SettingRepo {
       return Left(AppFailure(message: e.toString()));
     }
   }
-   @override
+
+  @override
   Future<Either<AppFailure, void>> signOut() async {
     try {
-       if (!await AppFuncation.hasInternetConnection()) {
-      return const Left(AppFailure(message: 'اتأكد من الاتصال بالإنترنت',isNoInternet: true));
-    }
+      if (!await AppFunctions.hasInternetConnection()) {
+        return const Left(
+          AppFailure(message: 'اتأكد من الاتصال بالإنترنت', isNoInternet: true),
+        );
+      }
       await authService.signOut();
       return const Right(null);
     } on FirebaseException catch (e) {
@@ -49,7 +53,4 @@ class SettingRepoImpl extends SettingRepo {
   }
 
   /// رسالة عامة للمستخدم، والخطأ الأصلي يتسجّل في الـ log
-
-
-
 }

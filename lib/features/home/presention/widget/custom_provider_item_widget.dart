@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/loading/custom_image_loading.dart';
@@ -116,7 +116,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                             ),
                             child: IconButton(
                               onPressed: () =>
-                                  AppFuncation.openUrlFromExternalApplication(
+                                  AppFunctions.openUrlFromExternalApplication(
                                     context: context,
                                     url: provider.phoneNumber,
                                     type: ExternalApplicationUrlType.phone,

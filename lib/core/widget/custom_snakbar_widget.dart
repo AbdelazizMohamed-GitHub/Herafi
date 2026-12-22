@@ -8,7 +8,7 @@ enum SnackBarType { success, error, warning }
 class CustomSnackBarWidget {
   static Future<bool?> showToast({
     required String message,
-    SnackBarType type = SnackBarType.warning,
+    SnackBarType type = SnackBarType.error,
   }) {
     return Fluttertoast.showToast(
       msg: message,

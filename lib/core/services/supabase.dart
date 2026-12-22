@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
@@ -37,7 +37,7 @@ class SupabaseService {
     if (!url.contains('/storage/v1/object/')) return;
     const bucket = 'users';
 
-    final path = AppFuncation.extractStoragePath(url, bucket: bucket);
+    final path = AppFunctions.extractStoragePath(url, bucket: bucket);
     if (path == null) {
       throw ArgumentError.value(url, 'url', 'Invalid Supabase image URL');
     }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:herafi_app/features/profile/presention/widget/custom_profile_header_widget.dart';
 
@@ -30,7 +30,7 @@ class CustomProviderDataWidget extends StatelessWidget {
           icon: Icons.copy,
           label: 'رقم الهاتف',
           value: serviceProvider.phoneNumber,
-          ontap: () => AppFuncation.copyText(serviceProvider.phoneNumber),
+          ontap: () => AppFunctions.copyText(serviceProvider.phoneNumber),
         ),
         serviceProvider.role != AccountType.client
             ? CustomProfileDetailTileWidget(

@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:herafi_app/core/app/utils/app_funcation.dart';
+import 'package:herafi_app/core/app/utils/app_functions.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
+import 'package:herafi_app/core/loading/custom_image_loading.dart';
 import 'package:herafi_app/core/router/app_router.dart';
 import 'package:herafi_app/core/router/app_routes.dart';
 import 'package:herafi_app/core/widget/custom_herafi_jobtitle_widget.dart';
@@ -52,13 +53,15 @@ class CustomProfileHeaderWidget extends StatelessWidget {
             child: Hero(
               tag: 'profile-image-${serviceProvider.id}',
               child: CircleAvatar(
-                radius: 80,
-                backgroundImage: serviceProvider.imageUrl != null
-                    ? NetworkImage(serviceProvider.imageUrl!)
-                    : null,
-                child: serviceProvider.imageUrl == null
-                    ? const Icon(Icons.person, size: 50)
-                    : null,
+                backgroundColor: Colors.white,
+                radius: 90,
+                child: ClipOval(
+                  child: CustomImageLoading(
+                    imageUrl: serviceProvider.imageUrl,
+                    width: 175,
+                    height: 175,
+                  ),
+                ),
               ),
             ),
           ),
@@ -141,13 +144,13 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                               serviceProvider.whatsappNumber != null &&
                                   serviceProvider.whatsappNumber?.isNotEmpty ==
                                       true
-                              ? AppFuncation.openUrlFromExternalApplication(
+                              ? AppFunctions.openUrlFromExternalApplication(
                                   context: context,
                                   url: serviceProvider.whatsappNumber
                                       .toString(),
                                   type: ExternalApplicationUrlType.whats,
                                 )
-                              : AppFuncation.openUrlFromExternalApplication(
+                              : AppFunctions.openUrlFromExternalApplication(
                                   context: context,
                                   url: serviceProvider.phoneNumber.toString(),
                                   type: ExternalApplicationUrlType.whats,
