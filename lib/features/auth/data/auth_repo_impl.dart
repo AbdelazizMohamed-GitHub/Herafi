@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/app/model/service_provider_model.dart';
 import 'package:herafi_app/core/app/model/user_model.dart';

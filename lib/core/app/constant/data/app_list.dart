@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:herafi_app/core/app/model/service_category_model.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 
-
 enum AccountType { client, provider }
 
 enum Sector { herafi, doctor, trasport, engineer, teacher }
 
 extension SectorX on Sector {
   List<ServiceCategoryModel> get serviceCategories => switch (this) {
-    Sector.herafi => AppList.herafiList,
+    Sector.herafi => AppList.fanyList,
     Sector.doctor => AppList.doctorList,
     Sector.trasport => AppList.trasportList,
     Sector.engineer => AppList.engineerList,
@@ -20,9 +19,9 @@ extension SectorX on Sector {
 class AppList {
   static List<ServiceCategoryModel> serviceList = [
     ServiceCategoryModel(
-      name: 'حرفيون',
+      name: 'فنيين',
       color: Color(0xFFFBE7E7),
-      imagePath: AppImage.allHerafi,
+      imagePath: AppImage.allFany,
     ),
     ServiceCategoryModel(
       name: 'أطباء',
@@ -47,10 +46,10 @@ class AppList {
     ),
   ];
 
-  static List<ServiceCategoryModel> herafiList = [
+  static List<ServiceCategoryModel> fanyList = [
     ServiceCategoryModel(
       name: 'الكل',
-      imagePath: AppImage.allHerafi,
+      imagePath: AppImage.allFany,
       color: Color.fromARGB(255, 213, 216, 221),
     ),
     ServiceCategoryModel(
@@ -72,6 +71,11 @@ class AppList {
       name: 'الدهانات',
       imagePath: AppImage.dehan,
       color: Color(0xffF0FDF4),
+    ),
+    ServiceCategoryModel(
+      name: 'الدش والشاشات',
+      imagePath: AppImage.satelliteTv,
+      color: Color(0xffF0E8E3),
     ),
     ServiceCategoryModel(
       name: 'التكييف',
@@ -195,23 +199,13 @@ class AppList {
       imagePath: AppImage.nutrition,
       color: Color(0xffECFDF5),
     ),
-    ServiceCategoryModel(
-      name: 'أشعة',
-      imagePath: AppImage.radiology,
-      color: Color(0xffEFF6FF),
-    ),
-    ServiceCategoryModel(
-      name: 'تطعيمات',
-      imagePath: AppImage.vaccines,
-      color: Color(0xffF0FDFA),
-    ),
   ];
 
-  // صيدليات وطوارئ
+  //////////// Transport
   static final List<ServiceCategoryModel> trasportList = [
     ServiceCategoryModel(
       name: 'الكل',
-      imagePath: AppImage.allHerafi,
+      imagePath: AppImage.allFany,
       color: Color(0xffFFF1EC),
     ),
     ServiceCategoryModel(
@@ -230,17 +224,22 @@ class AppList {
     ServiceCategoryModel(
       name: 'الكل',
       imagePath: AppImage.allEngineer,
-      color: Color(0xffEFF6FF),
+      color: Color(0xffD5D8DD),
     ),
     ServiceCategoryModel(
       name: 'مدني',
       imagePath: AppImage.civil,
-      color: Color(0xff14162B),
+      color: Color(0xffEFF6FF),
     ),
     ServiceCategoryModel(
       name: 'معماري',
       imagePath: AppImage.architecture,
       color: Color(0xffEFF6FF),
+    ),
+    ServiceCategoryModel(
+      name: 'ديكور',
+      imagePath: AppImage.decoration,
+      color: Color(0xffFFF1F2),
     ),
     ServiceCategoryModel(
       name: 'كهرباء',
@@ -252,33 +251,18 @@ class AppList {
       imagePath: AppImage.mechanical,
       color: Color(0xffFFEDE3),
     ),
-    ServiceCategoryModel(
-      name: 'ديكور',
-      imagePath: AppImage.decoration,
-      color: Color(0xffFFF1F2),
-    ),
-    ServiceCategoryModel(
-      name: 'برمجيات',
-      imagePath: AppImage.software,
-      color: Color(0xffF0FDFA),
-    ),
-    ServiceCategoryModel(
-      name: 'شبكات',
-      imagePath: AppImage.networks,
-      color: Color(0xffEFF6FF),
-    ),
-    ServiceCategoryModel(
-      name: 'مساحة',
-      imagePath: AppImage.surveying,
-      color: Color(0xffECFDF5),
-    ),
   ];
 
   static List<ServiceCategoryModel> teacherList = [
     ServiceCategoryModel(
       name: 'الكل',
       imagePath: AppImage.allTeacher,
-      color: Color(0xffEFF6FF),
+      color: Color(0xffD5D8DD),
+    ),
+    ServiceCategoryModel(
+      name: 'تحفيظ قرآن',
+      imagePath: AppImage.quran,
+      color: Color(0xffFEF9C3),
     ),
     ServiceCategoryModel(
       name: 'لغة عربية',
@@ -286,7 +270,7 @@ class AppList {
       color: Color(0xffECFDF5),
     ),
     ServiceCategoryModel(
-      name: 'لغات',
+      name: 'انجليزي',
       imagePath: AppImage.languages,
       color: Color(0xffEFF6FF),
     ),
@@ -306,6 +290,11 @@ class AppList {
       color: Color(0xffECFDF5),
     ),
     ServiceCategoryModel(
+      name: 'الماني',
+      imagePath: AppImage.languages,
+      color: Color(0xffEFF6FF),
+    ),
+    ServiceCategoryModel(
       name: 'حاسب آلي',
       imagePath: AppImage.computer,
       color: Color(0xffEFF6FF),
@@ -315,18 +304,9 @@ class AppList {
       imagePath: AppImage.foundation,
       color: Color(0xffFFEDE3),
     ),
+
     ServiceCategoryModel(
-      name: 'تحفيظ قرآن',
-      imagePath: AppImage.quran,
-      color: Color(0xffFEF9C3),
-    ),
-    ServiceCategoryModel(
-      name: 'تاريخ',
-      imagePath: AppImage.history,
-      color: Color(0xffFFEDE3),
-    ),
-    ServiceCategoryModel(
-      name: 'جغرافيا',
+      name: 'تاريخ و جغرافيا',
       imagePath: AppImage.geography,
       color: Color(0xffF0FDFA),
     ),
@@ -345,16 +325,7 @@ class AppList {
       imagePath: AppImage.french,
       color: Color(0xffEFF6FF),
     ),
-    ServiceCategoryModel(
-      name: 'رسم وفنون',
-      imagePath: AppImage.art,
-      color: Color(0xffECFDF5),
-    ),
-    ServiceCategoryModel(
-      name: 'موسيقى',
-      imagePath: AppImage.music,
-      color: Color(0xffFEF9C3),
-    ),
+
     ServiceCategoryModel(
       name: 'تخاطب',
       imagePath: AppImage.speech,

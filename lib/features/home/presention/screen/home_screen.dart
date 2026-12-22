@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
               onPressed: () => context.push(
                 AppRoutes.search,
                 extra: SearchScreenArgs(
-                  herafiList: context.read<HomeCubit>().allHerafiList,
+                  fanyList: context.read<HomeCubit>().allHerafiList,
                   sector: context.read<HomeCubit>().selectedSector,
                 ),
               ),
@@ -52,9 +52,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () => context.push(AppRoutes.profile),
                       child: const CircleAvatar(
                         radius: 17,
-                        backgroundImage: AssetImage(
-                          AppImage.emptyUserPicture,
-                        ),
+                        backgroundImage: AssetImage(AppImage.emptyUserPicture),
                       ),
                     ),
                   ),

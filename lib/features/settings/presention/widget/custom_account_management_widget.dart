@@ -6,7 +6,6 @@ import 'package:herafi_app/core/app/theme/app_colors.dart';
 import 'package:herafi_app/core/app/theme/app_style.dart';
 import 'package:herafi_app/core/widget/custom_snakbar_widget.dart';
 import 'package:herafi_app/core/widget/cutom_button.dart';
-import 'package:herafi_app/features/profile/presention/cubit/profile_state.dart';
 import 'package:herafi_app/features/settings/presention/cubit/accoun_setting_cubit.dart';
 import 'package:herafi_app/features/settings/presention/cubit/account_setting_state.dart';
 

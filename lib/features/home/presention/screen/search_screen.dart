@@ -14,20 +14,16 @@ import 'package:herafi_app/features/home/presention/widget/custom_search_result_
 import 'package:herafi_app/features/home/presention/widget/custom_search_field.dart';
 
 class SearchScreenArgs {
-  const SearchScreenArgs({required this.herafiList, required this.sector});
+  const SearchScreenArgs({required this.fanyList, required this.sector});
 
-  final List<ServiceProviderModel> herafiList;
+  final List<ServiceProviderModel> fanyList;
   final Sector sector;
 }
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({
-    super.key,
-    required this.herafiList,
-    required this.sector,
-  });
+  const SearchScreen({super.key, required this.fanyList, required this.sector});
 
-  final List<ServiceProviderModel> herafiList;
+  final List<ServiceProviderModel> fanyList;
   final Sector sector;
 
   @override
@@ -93,7 +89,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     cubit.searchHerafi(
       query: query,
-      allHerafiList: widget.herafiList,
+      allHerafiList: widget.fanyList,
       selectedCategory: selectedCategory,
     );
   }
@@ -149,8 +145,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     animation: _recentHerafiService,
                     builder: (context, _) {
                       final herafisById = {
-                        for (final herafi in widget.herafiList)
-                          herafi.id: herafi,
+                        for (final herafi in widget.fanyList) herafi.id: herafi,
                       };
 
                       final recentHerafis = _recentHerafiService.recentHerafiIds

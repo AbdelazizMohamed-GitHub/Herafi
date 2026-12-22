@@ -41,7 +41,7 @@ class HomeCubit extends Cubit<HomeState> {
 
     result.fold((failure) => emit(HomeError(failure: failure)), (list) {
       if (selectedCategory == 'الكل') allHerafiList = list;
-      emit(HomeLoaded(herafiList: list));
+      emit(HomeLoaded(fanyList: list));
     });
   }
 }

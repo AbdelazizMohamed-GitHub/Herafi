@@ -1,7 +1,5 @@
 import 'dart:typed_data';
 import 'dart:async';
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:herafi_app/core/app/failure/app_failure.dart';

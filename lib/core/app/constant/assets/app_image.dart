@@ -11,6 +11,7 @@ class AppImage {
 
   ////////////////////////  Doctor Image
   static const String allDoctor = 'assets/category/doctor/all.svg';
+    static const String pharmacy = 'assets/category/doctor/pharmacy.svg';
   static const String general = 'assets/category/doctor/general.svg';
   static const String internal = 'assets/category/doctor/internal.svg';
   static const String dentistry = 'assets/category/doctor/dentistry.svg';
@@ -27,25 +28,25 @@ class AppImage {
   static const String physicalTherapy =
       'assets/category/doctor/physical_therapy.svg';
   static const String nutrition = 'assets/category/doctor/nutrition.svg';
-  static const String radiology = 'assets/category/doctor/radiology.svg';
-  static const String vaccines = 'assets/category/doctor/vaccines.svg';
 
-  //////////// Herafi Image
 
-  static const String allHerafi = 'assets/category/herafi/all.svg';
-  static const String almontal = 'assets/category/herafi/almontal.svg';
-  static const String borcolen = 'assets/category/herafi/borcolen.svg';
-  static const String dehan = 'assets/category/herafi/dehan.svg';
-  static const String gebsboard = 'assets/category/herafi/gebsboard.svg';
-  static const String kahraba = 'assets/category/herafi/kahraba.svg';
-  static const String mehara = 'assets/category/herafi/mehara.svg';
-  static const String nagar = 'assets/category/herafi/nagar.svg';
-  static const String sabak = 'assets/category/herafi/sabak.svg';
-  static const String saramek = 'assets/category/herafi/saramek.svg';
+  //////////// fany Image
+
+  static const String allFany = 'assets/category/fany/all.svg';
+  static const String almontal = 'assets/category/fany/almontal.svg';
+  static const String borcolen = 'assets/category/fany/borcolen.svg';
+  static const String dehan = 'assets/category/fany/dehan.svg';
+  static const String gebsboard = 'assets/category/fany/gebsboard.svg';
+  static const String kahraba = 'assets/category/fany/kahraba.svg';
+  static const String mehara = 'assets/category/fany/mehara.svg';
+  static const String nagar = 'assets/category/fany/nagar.svg';
+  static const String sabak = 'assets/category/fany/sabak.svg';
+  static const String saramek = 'assets/category/fany/saramek.svg';
   static const String seyantelaghaza =
-      'assets/category/herafi/seyantelaghaza.svg';
-  static const String takyef = 'assets/category/herafi/takyef.svg';
-  static const String zgag = 'assets/category/herafi/zgag.svg';
+      'assets/category/fany/seyantelaghaza.svg';
+        static const String satelliteTv = 'assets/category/fany/satellite_tv.svg';
+  static const String takyef = 'assets/category/fany/takyef.svg';
+  static const String zgag = 'assets/category/fany/zgag.svg';
 
   ///////// Transport Image
   static const String rob3Naql = 'assets/category/transport/rob3_naql.svg';
@@ -53,15 +54,9 @@ class AppImage {
   static const String naqlAfsh = 'assets/category/transport/naql_afsh.svg';
   static const String mashaweer = 'assets/category/transport/mashaweer.svg';
 
-  ///////// Emergency Services Image
-  static const String pharmacy = 'assets/category/emergency/pharmacy.svg';
-  static const String winch = 'assets/category/emergency/winch.svg';
-  static const String lockOpening =
-      'assets/category/emergency/lock_opening.svg';
-  static const String cleaning = 'assets/category/emergency/cleaning.svg';
 
-//////////////////////////  Engineer
-    static const String allEngineer = 'assets/category/engineer/all.svg';
+//////////////////// allEngineer
+  static const String allEngineer = 'assets/category/engineer/all.svg';
   static const String civil = 'assets/category/engineer/civil.svg';
   static const String architecture =
       'assets/category/engineer/architecture.svg';

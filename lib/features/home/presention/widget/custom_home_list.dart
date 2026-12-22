@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:herafi_app/core/app/constant/assets/app_image.dart';
 import 'package:herafi_app/core/app/constant/data/app_list.dart';
-import 'package:herafi_app/core/app/failure/app_failure.dart';
 import 'package:herafi_app/core/loading/custom_home_loading.dart';
 import 'package:herafi_app/core/widget/custom_error_widget.dart';
 import 'package:herafi_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
@@ -30,7 +29,8 @@ class CustomHomeList extends StatelessWidget {
                   height: 300,
                   fit: BoxFit.cover,
                 ),
-              CustomErrorWidget(isHome: true,
+              CustomErrorWidget(
+                isHome: true,
                 errorMessage: state.failure.message.toString(),
                 onRetry: () => context.read<HomeCubit>().getHomeData(),
               ),
@@ -43,7 +43,7 @@ class CustomHomeList extends StatelessWidget {
           // ...
           final sectorName = AppList.serviceList[sector.index].name;
 
-          if (state.herafiList.isEmpty) {
+          if (state.fanyList.isEmpty) {
             return Center(
               child: Text(
                 sector.index == 2
@@ -56,12 +56,10 @@ class CustomHomeList extends StatelessWidget {
 
           return ListView.separated(
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: state.herafiList.length,
+            itemCount: state.fanyList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
-              return CustomProviderItemWidget(
-                provider: state.herafiList[index],
-              );
+              return CustomProviderItemWidget(provider: state.fanyList[index]);
             },
           );
         }

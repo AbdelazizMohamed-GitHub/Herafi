@@ -21,7 +21,7 @@ class CustomDropdownFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categoryOptions = categories ?? AppList.herafiList.skip(1).toList();
+    final categoryOptions = categories ?? AppList.fanyList.skip(1).toList();
 
     return DropdownButtonFormField<String>(
       initialValue: initialValue,

@@ -78,9 +78,8 @@ flutter:
   assets:
     - assets/images/
     - assets/category/doctor/
-    - assets/category/herafi/
+    - assets/category/fany/
     - assets/category/transport/
-    - assets/category/emergency/
     - assets/category/engineer/
     - assets/category/teacher/
   # An image asset can refer to one or more resolution-specific "variants", see

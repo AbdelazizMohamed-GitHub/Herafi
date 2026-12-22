@@ -54,7 +54,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final args = state.extra as SearchScreenArgs?;
         return SearchScreen(
-          herafiList: args?.herafiList ?? [],
+          fanyList: args?.fanyList ?? [],
           sector: args?.sector ?? Sector.herafi,
         );
       },
@@ -62,9 +62,9 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.searchResult,
       builder: (context, state) {
-        final herafiList = state.extra as List<ServiceProviderModel>?;
+        final fanyList = state.extra as List<ServiceProviderModel>?;
 
-        return SearchResultScreen(herafiResultList: herafiList ?? []);
+        return SearchResultScreen(herafiResultList: fanyList ?? []);
       },
     ),
     ShellRoute(
