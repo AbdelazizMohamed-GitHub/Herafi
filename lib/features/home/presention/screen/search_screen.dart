@@ -21,7 +21,11 @@ class SearchScreenArgs {
 }
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key, required this.providerList, required this.sector});
+  const SearchScreen({
+    super.key,
+    required this.providerList,
+    required this.sector,
+  });
 
   final List<ServiceProviderModel> providerList;
   final Sector sector;
@@ -145,7 +149,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     animation: _recentProviderService,
                     builder: (context, _) {
                       final elBaldsById = {
-                        for (final elBald in widget.providerList) elBald.id: elBald,
+                        for (final elBald in widget.providerList)
+                          elBald.id: elBald,
                       };
 
                       final recentHerafis = _recentProviderService

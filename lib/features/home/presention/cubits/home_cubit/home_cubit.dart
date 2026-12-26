@@ -27,25 +27,26 @@ class HomeCubit extends Cubit<HomeState> {
     selectedCategory = category;
     await getHomeData();
   }
-Future<void> getHomeData() async {
-  final id = ++_requestId;
-  final category = selectedCategory; // احفظ كاتيجوري الطلب ده
-  emit(GetHomeDataLoading());
 
-  final result = await homeRepo.getHomeData(
-    sector: selectedSector,
-    category: category,
-  );
+  Future<void> getHomeData() async {
+    final id = ++_requestId;
+    final category = selectedCategory; // احفظ كاتيجوري الطلب ده
+    emit(GetHomeDataLoading());
 
-  if (category == 'الكل') {
-    result.fold((_) {}, (list) => allHerafiList = list);
+    final result = await homeRepo.getHomeData(
+      sector: selectedSector,
+      category: category,
+    );
+
+    if (category == 'الكل') {
+      result.fold((_) {}, (list) => allHerafiList = list);
+    }
+
+    if (id != _requestId) return;
+
+    result.fold(
+      (failure) => emit(HomeError(failure: failure)),
+      (list) => emit(HomeLoaded(providerList: list)),
+    );
   }
-
-  if (id != _requestId) return;
-
-  result.fold(
-    (failure) => emit(HomeError(failure: failure)),
-    (list) => emit(HomeLoaded(providerList: list)),
-  );
-}
 }
