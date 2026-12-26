@@ -1,12 +1,13 @@
 class AppRoutes {
   static const String welcome = '/welcome';
 
-  static const String checkAuth = '/checkAuth';
+
 
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
-  static const String emailSignUp = '/createAccount';
+
   static const String home = '/home';
+  static const String sector = '/sector';
   static const String search = '/search';
   static const String searchResult = '/searchResult';
 

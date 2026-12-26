@@ -1,3 +1,4 @@
+import 'package:elbalad_app/features/home/presention/screen/sector_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -49,6 +50,11 @@ final appRouter = GoRouter(
       path: AppRoutes.home,
       builder: (context, state) => const HomeScreen(),
     ),
+    GoRoute(
+  path: AppRoutes.sector,
+  builder: (context, state) =>
+      SectorScreen(sector: state.extra as Sector? ?? Sector.elBald),
+),
     GoRoute(
       path: AppRoutes.search,
       builder: (context, state) {
