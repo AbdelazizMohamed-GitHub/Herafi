@@ -13,13 +13,15 @@ import 'package:flutter_test/flutter_test.dart';
 Widget wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
 
 Widget button({required VoidCallback onPressed, bool isLoading = false}) {
-  return wrap(CustomButton(
-    onPressed: onPressed,
-    text: 'دخول',
-    color: Colors.blue,
-    textStyle: const TextStyle(color: Colors.white),
-    isLoading: isLoading,
-  ));
+  return wrap(
+    CustomButton(
+      onPressed: onPressed,
+      text: 'دخول',
+      color: Colors.blue,
+      textStyle: const TextStyle(color: Colors.white),
+      isLoading: isLoading,
+    ),
+  );
 }
 
 void main() {
@@ -30,12 +32,11 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('2. loading button shows spinner and is disabled',
-      (tester) async {
+  testWidgets('2. loading button shows spinner and is disabled', (
+    tester,
+  ) async {
     var taps = 0;
-    await tester.pumpWidget(
-      button(onPressed: () => taps++, isLoading: true),
-    );
+    await tester.pumpWidget(button(onPressed: () => taps++, isLoading: true));
     await tester.tap(find.text('دخول'));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(taps, 0);
@@ -43,10 +44,14 @@ void main() {
 
   testWidgets('3. text form shows default required message', (tester) async {
     final key = GlobalKey<FormState>();
-    await tester.pumpWidget(wrap(Form(
-      key: key,
-      child: const CustomTextForm(text: 'الاسم', kType: TextInputType.name),
-    )));
+    await tester.pumpWidget(
+      wrap(
+        Form(
+          key: key,
+          child: const CustomTextForm(text: 'الاسم', kType: TextInputType.name),
+        ),
+      ),
+    );
 
     expect(key.currentState!.validate(), isFalse);
     await tester.pump();
@@ -55,58 +60,76 @@ void main() {
 
   testWidgets('4. text form passes input to onChanged', (tester) async {
     var value = '';
-    await tester.pumpWidget(wrap(CustomTextForm(
-      text: 'الاسم',
-      kType: TextInputType.name,
-      onChanged: (v) => value = v,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        CustomTextForm(
+          text: 'الاسم',
+          kType: TextInputType.name,
+          onChanged: (v) => value = v,
+        ),
+      ),
+    );
     await tester.enterText(find.byType(TextFormField), 'أحمد');
     expect(value, 'أحمد');
   });
 
   testWidgets('5. password field hides text', (tester) async {
-    await tester.pumpWidget(wrap(const CustomTextForm(
-      text: 'كلمة المرور',
-      kType: TextInputType.visiblePassword,
-      obscureText: true,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        const CustomTextForm(
+          text: 'كلمة المرور',
+          kType: TextInputType.visiblePassword,
+          obscureText: true,
+        ),
+      ),
+    );
     final field = tester.widget<EditableText>(find.byType(EditableText));
     expect(field.obscureText, isTrue);
   });
 
   testWidgets('6. error widget shows message and retries', (tester) async {
     var retries = 0;
-    await tester.pumpWidget(wrap(CustomErrorWidget(
-      errorMessage: 'حصلت مشكلة',
-      onRetry: () => retries++,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        CustomErrorWidget(errorMessage: 'حصلت مشكلة', onRetry: () => retries++),
+      ),
+    );
     await tester.tap(find.text('إعادة المحاولة'));
     expect(find.text('حصلت مشكلة'), findsOneWidget);
     expect(retries, 1);
   });
 
   testWidgets('7. error widget hides error icon on home', (tester) async {
-    await tester.pumpWidget(wrap(CustomErrorWidget(
-      errorMessage: 'حصلت مشكلة',
-      onRetry: () {},
-      isHome: true,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        CustomErrorWidget(
+          errorMessage: 'حصلت مشكلة',
+          onRetry: () {},
+          isHome: true,
+        ),
+      ),
+    );
     expect(find.byIcon(Icons.error), findsNothing);
   });
 
   testWidgets('8. password dialog returns typed password', (tester) async {
     String? result;
-    await tester.pumpWidget(wrap(Builder(
-      builder: (context) => TextButton(
-        onPressed: () async {
-          result = await showDialog<String>(
-            context: context,
-            builder: (_) => const CustomPasswordDialog(message: 'اكتب الباسورد'),
-          );
-        },
-        child: const Text('open'),
+    await tester.pumpWidget(
+      wrap(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () async {
+              result = await showDialog<String>(
+                context: context,
+                builder: (_) =>
+                    const CustomPasswordDialog(message: 'اكتب الباسورد'),
+              );
+            },
+            child: const Text('open'),
+          ),
+        ),
       ),
-    )));
+    );
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
@@ -119,10 +142,9 @@ void main() {
 
   testWidgets('9. dropdown requires a selection', (tester) async {
     final key = GlobalKey<FormState>();
-    await tester.pumpWidget(wrap(Form(
-      key: key,
-      child: const CustomDropdownFormField(),
-    )));
+    await tester.pumpWidget(
+      wrap(Form(key: key, child: const CustomDropdownFormField())),
+    );
 
     expect(key.currentState!.validate(), isFalse);
     await tester.pump();
@@ -135,31 +157,39 @@ void main() {
   });
 
   testWidgets('job titles are joined', (tester) async {
-    await tester.pumpWidget(wrap(
-      const CustomProviderJobtitleWidget(jobTitle: ['سباك', 'نجار']),
-    ));
+    await tester.pumpWidget(
+      wrap(const CustomProviderJobtitleWidget(jobTitle: ['سباك', 'نجار'])),
+    );
     expect(find.text('سباك & نجار'), findsOneWidget);
   });
 
   testWidgets('profile button calls onTap', (tester) async {
     var taps = 0;
-    await tester.pumpWidget(wrap(CustomProfileButton(
-      buttonText: 'تعديل',
-      buttonTextStyle: const TextStyle(),
-      buttonColor: Colors.blue,
-      buttonIcon: const Icon(Icons.edit),
-      onTap: () => taps++,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        CustomProfileButton(
+          buttonText: 'تعديل',
+          buttonTextStyle: const TextStyle(),
+          buttonColor: Colors.blue,
+          buttonIcon: const Icon(Icons.edit),
+          onTap: () => taps++,
+        ),
+      ),
+    );
     await tester.tap(find.text('تعديل'));
     expect(taps, 1);
   });
 
   testWidgets('search field reports query', (tester) async {
     var query = '';
-    await tester.pumpWidget(wrap(CustomSearchField(
-      searchCategory: 'سباك',
-      onQueryChanged: (v) => query = v,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        CustomSearchField(
+          searchCategory: 'سباك',
+          onQueryChanged: (v) => query = v,
+        ),
+      ),
+    );
     expect(find.text('البحث عن سباك'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), 'أحمد');
     expect(query, 'أحمد');
@@ -167,17 +197,21 @@ void main() {
 
   testWidgets('password dialog cancel returns null', (tester) async {
     String? result = 'initial';
-    await tester.pumpWidget(wrap(Builder(
-      builder: (context) => TextButton(
-        onPressed: () async {
-          result = await showDialog<String>(
-            context: context,
-            builder: (_) => const CustomPasswordDialog(message: 'تأكيد'),
-          );
-        },
-        child: const Text('open'),
+    await tester.pumpWidget(
+      wrap(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () async {
+              result = await showDialog<String>(
+                context: context,
+                builder: (_) => const CustomPasswordDialog(message: 'تأكيد'),
+              );
+            },
+            child: const Text('open'),
+          ),
+        ),
       ),
-    )));
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('إلغاء'));

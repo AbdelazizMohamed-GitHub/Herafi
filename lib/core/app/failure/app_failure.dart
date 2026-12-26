@@ -1,6 +1,6 @@
 class AppFailure {
   final String message;
- final bool isNoInternet;
+  final bool isNoInternet;
 
   const AppFailure({required this.message, this.isNoInternet = false});
 

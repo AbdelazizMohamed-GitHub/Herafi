@@ -11,7 +11,7 @@ class AppImage {
 
   ////////////////////////  Doctor Image
   static const String allDoctor = 'assets/category/doctor/all.svg';
-    static const String pharmacy = 'assets/category/doctor/pharmacy.svg';
+  static const String pharmacy = 'assets/category/doctor/pharmacy.svg';
   static const String general = 'assets/category/doctor/general.svg';
   static const String internal = 'assets/category/doctor/internal.svg';
   static const String dentistry = 'assets/category/doctor/dentistry.svg';
@@ -29,7 +29,6 @@ class AppImage {
       'assets/category/doctor/physical_therapy.svg';
   static const String nutrition = 'assets/category/doctor/nutrition.svg';
 
-
   //////////// fany Image
 
   static const String allFany = 'assets/category/fany/all.svg';
@@ -44,7 +43,7 @@ class AppImage {
   static const String saramek = 'assets/category/fany/saramek.svg';
   static const String seyantelaghaza =
       'assets/category/fany/seyantelaghaza.svg';
-        static const String satelliteTv = 'assets/category/fany/satellite_tv.svg';
+  static const String satelliteTv = 'assets/category/fany/satellite_tv.svg';
   static const String takyef = 'assets/category/fany/takyef.svg';
   static const String zgag = 'assets/category/fany/zgag.svg';
 
@@ -53,8 +52,7 @@ class AppImage {
   static const String delivery = 'assets/category/transport/delivery.svg';
   static const String mashaweer = 'assets/category/transport/mashaweer.svg';
 
-
-//////////////////// allEngineer
+  //////////////////// allEngineer
   static const String allEngineer = 'assets/category/engineer/all.svg';
   static const String civil = 'assets/category/engineer/civil.svg';
   static const String architecture =

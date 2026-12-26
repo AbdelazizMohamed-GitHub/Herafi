@@ -79,10 +79,12 @@ class HomeScreen extends StatelessWidget {
                           ),
                           child: Text('التصنيفات', style: AppStyles.text20Bold),
                         ),
-                       SizedBox(
-  height: 58 + MediaQuery.textScalerOf(context).scale(12) * 2.4,
-  child: const CustomCategoryList(),
-),
+                        SizedBox(
+                          height:
+                              58 +
+                              MediaQuery.textScalerOf(context).scale(12) * 2.4,
+                          child: const CustomCategoryList(),
+                        ),
                         const Divider(thickness: 1),
                       ],
                     ),

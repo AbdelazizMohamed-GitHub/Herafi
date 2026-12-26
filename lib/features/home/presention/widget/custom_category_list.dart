@@ -11,13 +11,12 @@ class CustomCategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, _) {
         // فوق الـ return ListView.separated
-final itemWidth = MediaQuery.textScalerOf(context)
-    .scale(62)
-    .clamp(62.0, 90.0);
+        final itemWidth = MediaQuery.textScalerOf(
+          context,
+        ).scale(62).clamp(62.0, 90.0);
         final cubit = context.read<HomeCubit>();
         final scheme = Theme.of(context).colorScheme;
         final categories = cubit.selectedSector.serviceCategories;

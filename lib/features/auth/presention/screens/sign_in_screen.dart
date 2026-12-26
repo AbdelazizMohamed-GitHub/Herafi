@@ -38,7 +38,6 @@ class SignInScreen extends StatelessWidget {
               if (state is GoogleLoginSuccess) {
                 context.go(AppRoutes.home);
               } else if (state is GoogleFailure) {
-                print("${state.failure.message.toString()}");
                 CustomSnackBarWidget.showToast(
                   type: SnackBarType.error,
                   message: state.failure.message.toString(),

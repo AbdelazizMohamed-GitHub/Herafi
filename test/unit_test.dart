@@ -51,8 +51,9 @@ void main() {
     });
 
     test('login emits Loading then LoginSuccess', () async {
-      when(() => repo.loginWithGoogle())
-          .thenAnswer((_) async => const Right(null));
+      when(
+        () => repo.loginWithGoogle(),
+      ).thenAnswer((_) async => const Right(null));
       final cubit = GoogleCubit(repo);
 
       final expectation = expectLater(
@@ -66,8 +67,9 @@ void main() {
     });
 
     test('login emits Loading then Failure', () async {
-      when(() => repo.loginWithGoogle())
-          .thenAnswer((_) async => const Left(failure));
+      when(
+        () => repo.loginWithGoogle(),
+      ).thenAnswer((_) async => const Left(failure));
       final cubit = GoogleCubit(repo);
 
       final expectation = expectLater(
@@ -110,11 +112,17 @@ void main() {
 
   group('AppFailure', () {
     test('network error sets isNoInternet', () {
-      expect(AppFailure.fromCode('network-request-failed').isNoInternet, isTrue);
+      expect(
+        AppFailure.fromCode('network-request-failed').isNoInternet,
+        isTrue,
+      );
     });
 
     test('cancel codes return GoogleSignInCancelledFailure', () {
-      expect(AppFailure.fromCode('cancelled'), isA<GoogleSignInCancelledFailure>());
+      expect(
+        AppFailure.fromCode('cancelled'),
+        isA<GoogleSignInCancelledFailure>(),
+      );
     });
 
     test('unknown code returns default message', () {
@@ -158,10 +166,12 @@ void main() {
     Future<List<EmailAndPasswordState>> login(
       Either<AppFailure, void> result,
     ) async {
-      when(() => repo.loginWithEmailAndPassword(
-            email: 'a@test.com',
-            password: '12345678',
-          )).thenAnswer((_) async => result);
+      when(
+        () => repo.loginWithEmailAndPassword(
+          email: 'a@test.com',
+          password: '12345678',
+        ),
+      ).thenAnswer((_) async => result);
       final cubit = EmailAndPasswordCubit(repo);
       final states = <EmailAndPasswordState>[];
       final sub = cubit.stream.listen(states.add);
@@ -198,8 +208,9 @@ void main() {
     tearDown(() => cubit.close());
 
     void answer(Either<AppFailure, List<ServiceProviderModel>> result) {
-      when(() => repo.getHomeData(sector: Sector.elBald, category: 'الكل'))
-          .thenAnswer((_) async => result);
+      when(
+        () => repo.getHomeData(sector: Sector.elBald, category: 'الكل'),
+      ).thenAnswer((_) async => result);
     }
 
     test('getHomeData success', () async {
