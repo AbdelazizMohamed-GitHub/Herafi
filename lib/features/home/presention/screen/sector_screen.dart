@@ -34,7 +34,7 @@ class SectorScreen extends StatelessWidget {
                   onPressed: () => context.push(
                     AppRoutes.search,
                     extra: SearchScreenArgs(
-                      fanyList: cubit.allHerafiList,
+                      providerList: cubit.allHerafiList,
                       sector: sector,
                     ),
                   ),
@@ -42,28 +42,24 @@ class SectorScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: RefreshIndicator(
-              onRefresh: cubit.getHomeData,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          height:
-                              58 +
-                              MediaQuery.textScalerOf(context).scale(12) * 2.4,
-                          child: const CustomCategoryList(),
-                        ),
-                        const Divider(thickness: 1),
-                      ],
+            body: Column(
+              children: [
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 58 + MediaQuery.textScalerOf(context).scale(12) * 2.4,
+                  child: const CustomCategoryList(),
+                ),
+                const Divider(thickness: 1),
+                Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: cubit.getHomeData,
+                    child: const CustomScrollView(
+                      physics: AlwaysScrollableScrollPhysics(),
+                      slivers: [CustomHomeList()],
                     ),
                   ),
-                  const CustomHomeList(),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         },

@@ -14,16 +14,16 @@ import 'package:elbalad_app/features/home/presention/widget/custom_search_result
 import 'package:elbalad_app/features/home/presention/widget/custom_search_field.dart';
 
 class SearchScreenArgs {
-  const SearchScreenArgs({required this.fanyList, required this.sector});
+  const SearchScreenArgs({required this.providerList, required this.sector});
 
-  final List<ServiceProviderModel> fanyList;
+  final List<ServiceProviderModel> providerList;
   final Sector sector;
 }
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key, required this.fanyList, required this.sector});
+  const SearchScreen({super.key, required this.providerList, required this.sector});
 
-  final List<ServiceProviderModel> fanyList;
+  final List<ServiceProviderModel> providerList;
   final Sector sector;
 
   @override
@@ -89,7 +89,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     cubit.searchHerafi(
       query: query,
-      allHerafiList: widget.fanyList,
+      allHerafiList: widget.providerList,
       selectedCategory: selectedCategory,
     );
   }
@@ -145,7 +145,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     animation: _recentProviderService,
                     builder: (context, _) {
                       final elBaldsById = {
-                        for (final elBald in widget.fanyList) elBald.id: elBald,
+                        for (final elBald in widget.providerList) elBald.id: elBald,
                       };
 
                       final recentHerafis = _recentProviderService

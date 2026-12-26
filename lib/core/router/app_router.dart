@@ -62,7 +62,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final args = state.extra as SearchScreenArgs?;
         return SearchScreen(
-          fanyList: args?.fanyList ?? [],
+          providerList: args?.providerList ?? [],
           sector: args?.sector ?? Sector.elBald,
         );
       },
