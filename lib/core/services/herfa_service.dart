@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
 
 class HomeService {
   HomeService({required this.firestore});

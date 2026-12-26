@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/model/service_category_model.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/widget/custom_drop_down_form_field_widget.dart';
+import 'package:elbalad_app/core/app/model/service_category_model.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/widget/custom_drop_down_form_field_widget.dart';
 
 class CustomJobWidget extends StatefulWidget {
   const CustomJobWidget({

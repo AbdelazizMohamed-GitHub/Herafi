@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/model/user_model.dart';
-import 'package:elBalad_app/features/auth/domin/repo/auth_repo.dart';
-import 'package:elBalad_app/features/profile/domin/repo/profile_repo.dart';
-import 'package:elBalad_app/features/profile/presention/cubit/profile_state.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/features/auth/domin/repo/auth_repo.dart';
+import 'package:elbalad_app/features/profile/domin/repo/profile_repo.dart';
+import 'package:elbalad_app/features/profile/presention/cubit/profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit({required this.profileRepo, required this.authRepo})

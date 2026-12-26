@@ -1,4 +1,4 @@
-package com.example.elBalad_app
+package com.example.elbalad_app
 
 import io.flutter.embedding.android.FlutterActivity
 

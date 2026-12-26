@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/app/constant/assets/app_image.dart';
-import 'package:elBalad_app/core/router/app_routes.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
-import 'package:elBalad_app/core/widget/cutom_button.dart';
+import 'package:elbalad_app/core/app/constant/assets/app_image.dart';
+import 'package:elbalad_app/core/router/app_routes.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/widget/cutom_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});

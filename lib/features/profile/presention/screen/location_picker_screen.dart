@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:elBalad_app/core/services/service_locator.dart';
-import 'package:elBalad_app/core/services/location_service.dart';
-import 'package:elBalad_app/core/app/failure/location_failure.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_back_button.dart';
+import 'package:elbalad_app/core/services/service_locator.dart';
+import 'package:elbalad_app/core/services/location_service.dart';
+import 'package:elbalad_app/core/app/failure/location_failure.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -110,11 +110,11 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.example.elBalad_app',
+                      userAgentPackageName: 'com.example.elbalad_app',
                       tileProvider: NetworkTileProvider(
                         headers: {
                           'User-Agent':
-                              'Herafi/1.0.0 (+https://github.com/AbdelazizMohamed-GitHub/elBalad_app)',
+                              'Herafi/1.0.0 (+https://github.com/AbdelazizMohamed-GitHub/elbalad_app)',
                         },
                       ),
                     ),

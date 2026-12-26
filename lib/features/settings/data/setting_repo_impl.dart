@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
-import 'package:elBalad_app/core/app/utils/app_functions.dart';
-import 'package:elBalad_app/core/services/auth_service.dart';
-import 'package:elBalad_app/core/services/user_service.dart';
-import 'package:elBalad_app/features/settings/domin/setting_repo.dart';
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:elbalad_app/core/services/auth_service.dart';
+import 'package:elbalad_app/core/services/user_service.dart';
+import 'package:elbalad_app/features/settings/domin/setting_repo.dart';
 
 class SettingRepoImpl extends SettingRepo {
   final UserService userService;

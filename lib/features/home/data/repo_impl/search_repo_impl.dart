@@ -1,5 +1,5 @@
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/features/home/domin/repo/search_repo.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/features/home/domin/repo/search_repo.dart';
 
 class SearchRepoImpl implements SearchRepo {
   @override

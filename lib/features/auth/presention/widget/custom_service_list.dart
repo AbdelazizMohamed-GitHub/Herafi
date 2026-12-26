@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
 
 class CustomServiceList extends StatelessWidget {
   const CustomServiceList({

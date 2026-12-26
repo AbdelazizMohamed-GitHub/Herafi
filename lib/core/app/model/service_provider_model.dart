@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
 
 class ServiceProviderModel {
   final String id;

@@ -2,15 +2,15 @@ import 'dart:typed_data';
 import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart'
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart'
     show ServiceProviderModel;
-import 'package:elBalad_app/core/app/model/user_model.dart';
-import 'package:elBalad_app/core/app/utils/app_functions.dart';
-import 'package:elBalad_app/core/services/auth_service.dart';
-import 'package:elBalad_app/core/services/user_service.dart';
-import 'package:elBalad_app/features/profile/domin/model/review_model.dart';
-import 'package:elBalad_app/features/profile/domin/repo/profile_repo.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:elbalad_app/core/services/auth_service.dart';
+import 'package:elbalad_app/core/services/user_service.dart';
+import 'package:elbalad_app/features/profile/domin/model/review_model.dart';
+import 'package:elbalad_app/features/profile/domin/repo/profile_repo.dart';
 
 class ProfileRepoImpl implements ProfileRepo {
   final UserService userService;

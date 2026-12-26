@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
-import 'package:elBalad_app/core/widget/cutom_button.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/widget/cutom_button.dart';
 
 class CustomErrorWidget extends StatelessWidget {
   const CustomErrorWidget({

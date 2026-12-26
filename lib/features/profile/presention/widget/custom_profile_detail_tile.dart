@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
 
 class CustomProfileDetailTileWidget extends StatefulWidget {
   const CustomProfileDetailTileWidget({

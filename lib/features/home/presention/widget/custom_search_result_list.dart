@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/app/failure/location_failure.dart';
-import 'package:elBalad_app/core/services/service_locator.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/router/app_routes.dart';
-import 'package:elBalad_app/core/loading/custom_image_loading.dart';
-import 'package:elBalad_app/core/services/location_service.dart';
-import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
-import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_state.dart';
+import 'package:elbalad_app/core/app/failure/location_failure.dart';
+import 'package:elbalad_app/core/services/service_locator.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/router/app_routes.dart';
+import 'package:elbalad_app/core/loading/custom_image_loading.dart';
+import 'package:elbalad_app/core/services/location_service.dart';
+import 'package:elbalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
+import 'package:elbalad_app/features/home/presention/cubits/search_cubit.dart/search_state.dart';
 
 class CustomSearchResultList extends StatefulWidget {
   const CustomSearchResultList({

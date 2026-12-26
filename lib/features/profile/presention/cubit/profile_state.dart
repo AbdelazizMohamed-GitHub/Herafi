@@ -1,6 +1,6 @@
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
 
 abstract class ProfileState {}
 

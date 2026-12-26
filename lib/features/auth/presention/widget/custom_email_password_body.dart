@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/model/user_model.dart';
-import 'package:elBalad_app/core/router/app_routes.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
-import 'package:elBalad_app/core/app/utils/app_validate.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
-import 'package:elBalad_app/core/widget/custom_text_form.dart';
-import 'package:elBalad_app/core/widget/cutom_button.dart';
-import 'package:elBalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_service_provider_body.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_togle_user_or_provider_button_widget.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/core/router/app_routes.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/app/utils/app_validate.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/widget/custom_text_form.dart';
+import 'package:elbalad_app/core/widget/cutom_button.dart';
+import 'package:elbalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_service_provider_body.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_togle_user_or_provider_button_widget.dart';
 
 class CustomEmailPasswordBody extends StatefulWidget {
   const CustomEmailPasswordBody({super.key, required this.isLoading});

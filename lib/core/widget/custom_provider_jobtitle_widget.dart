@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
 
 class CustomProviderJobtitleWidget extends StatelessWidget {
   const CustomProviderJobtitleWidget({super.key, required this.jobTitle});

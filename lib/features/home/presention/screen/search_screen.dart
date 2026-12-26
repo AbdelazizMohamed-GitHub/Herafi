@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:elBalad_app/core/services/recent_herafi_service.dart';
+import 'package:elbalad_app/core/services/recent_herafi_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:elBalad_app/core/services/service_locator.dart';
-import 'package:elBalad_app/core/app/model/service_category_model.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
-import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
-import 'package:elBalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_category_search_item.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_search_result_list.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_search_field.dart';
+import 'package:elbalad_app/core/services/service_locator.dart';
+import 'package:elbalad_app/core/app/model/service_category_model.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elbalad_app/features/home/presention/cubits/search_cubit.dart/search_cubit.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_category_search_item.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_search_result_list.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_search_field.dart';
 
 class SearchScreenArgs {
   const SearchScreenArgs({required this.fanyList, required this.sector});
@@ -148,7 +148,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         for (final elBald in widget.fanyList) elBald.id: elBald,
                       };
 
-                      final recentHerafis = _recentProviderService.recentHerafiIds
+                      final recentHerafis = _recentProviderService
+                          .recentHerafiIds
                           .map((id) => elBaldsById[id])
                           .whereType<ServiceProviderModel>()
                           .toList();

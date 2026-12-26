@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_provider_item_widget.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_provider_item_widget.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomHomeLoadingWidget extends StatelessWidget {

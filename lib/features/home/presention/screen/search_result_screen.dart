@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_provider_item_widget.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_provider_item_widget.dart';
 
 class SearchResultScreen extends StatelessWidget {
   const SearchResultScreen({super.key, required this.elBaldResultList});

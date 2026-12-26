@@ -1,6 +1,6 @@
 {
-    "name": "elBalad_app",
-    "short_name": "elBalad_app",
+    "name": "elbalad_app",
+    "short_name": "elbalad_app",
     "start_url": ".",
     "display": "standalone",
     "backgroundColor_color": "#0175C2",

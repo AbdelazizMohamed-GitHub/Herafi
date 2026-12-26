@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
 
 class CustomTogleUserOrProviderButtonWidget extends StatelessWidget {
   const CustomTogleUserOrProviderButtonWidget({

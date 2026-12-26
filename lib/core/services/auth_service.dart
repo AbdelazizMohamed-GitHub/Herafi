@@ -2,10 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/model/user_model.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 /// NOTE: call `GoogleSignIn.instance.initialize(serverClientId: ...)`

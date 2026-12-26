@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/model/user_model.dart';
-import 'package:elBalad_app/features/profile/domin/model/review_model.dart';
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/user_model.dart';
+import 'package:elbalad_app/features/profile/domin/model/review_model.dart';
 
 abstract class ProfileRepo {
   Future<Either<AppFailure, UserModel>> getClientData();

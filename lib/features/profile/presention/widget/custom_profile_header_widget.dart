@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/app/utils/app_functions.dart';
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
-import 'package:elBalad_app/core/app/constant/assets/app_image.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
-import 'package:elBalad_app/core/loading/custom_image_loading.dart';
-import 'package:elBalad_app/core/router/app_router.dart';
-import 'package:elBalad_app/core/router/app_routes.dart';
-import 'package:elBalad_app/core/widget/custom_provider_jobtitle_widget.dart';
-import 'package:elBalad_app/features/profile/presention/widget/custom_profile_button.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/core/app/constant/assets/app_image.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/loading/custom_image_loading.dart';
+import 'package:elbalad_app/core/router/app_router.dart';
+import 'package:elbalad_app/core/router/app_routes.dart';
+import 'package:elbalad_app/core/widget/custom_provider_jobtitle_widget.dart';
+import 'package:elbalad_app/features/profile/presention/widget/custom_profile_button.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/constant/data/app_list.dart';
-import 'package:elBalad_app/core/widget/custom_drop_down_form_field_widget.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_service_list.dart';
+import 'package:elbalad_app/core/app/constant/data/app_list.dart';
+import 'package:elbalad_app/core/widget/custom_drop_down_form_field_widget.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_service_list.dart';
 
 class CustomServiceProviderBody extends StatelessWidget {
   const CustomServiceProviderBody({

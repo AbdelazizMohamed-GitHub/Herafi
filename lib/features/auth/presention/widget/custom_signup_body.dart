@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/app/theme/app_style.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_email_password_body.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_google_body.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_togle_button_widget.dart';
-import 'package:elBalad_app/features/home/presention/widget/custom_back_button.dart';
+import 'package:elbalad_app/core/app/theme/app_style.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_email_password_body.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_google_body.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_togle_button_widget.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_back_button.dart';
 
 class CustomSignUpBody extends StatefulWidget {
   const CustomSignUpBody({super.key, required this.isLoading});

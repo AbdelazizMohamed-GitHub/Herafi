@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/constant/data/app_constantat.dart';
-import 'package:elBalad_app/core/app/utils/app_functions.dart';
-import 'package:elBalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
+import 'package:elbalad_app/core/app/constant/data/app_constantat.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:elbalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,9 +17,8 @@ class CustomProfileSettingsSection extends StatelessWidget {
           label: 'الخصوصية',
           value: 'سياسة الخصوصية وإعدادات الحساب',
           ontap: () async {
-            print("object111111111111111111111111111111");
             await launchUrl(
-              Uri.parse('https://your-site.com/privacy'),
+              Uri.parse(AppConstantat.appPrivcyPolicyUrl),
               mode: LaunchMode.externalApplication,
             );
           },

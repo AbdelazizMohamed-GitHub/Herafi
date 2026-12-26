@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elBalad_app/core/router/app_routes.dart';
-import 'package:elBalad_app/core/services/service_locator.dart';
-import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
-import 'package:elBalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
-import 'package:elBalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
-import 'package:elBalad_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
-import 'package:elBalad_app/features/auth/presention/cubits/google_cubit/google_state.dart';
-import 'package:elBalad_app/features/auth/presention/widget/custom_signin_body.dart';
+import 'package:elbalad_app/core/router/app_routes.dart';
+import 'package:elbalad_app/core/services/service_locator.dart';
+import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elbalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
+import 'package:elbalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_state.dart';
+import 'package:elbalad_app/features/auth/presention/cubits/google_cubit/google_cubit.dart';
+import 'package:elbalad_app/features/auth/presention/cubits/google_cubit/google_state.dart';
+import 'package:elbalad_app/features/auth/presention/widget/custom_signin_body.dart';
 
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
@@ -38,6 +38,7 @@ class SignInScreen extends StatelessWidget {
               if (state is GoogleLoginSuccess) {
                 context.go(AppRoutes.home);
               } else if (state is GoogleFailure) {
+                print("${state.failure.message.toString()}");
                 CustomSnackBarWidget.showToast(
                   type: SnackBarType.error,
                   message: state.failure.message.toString(),

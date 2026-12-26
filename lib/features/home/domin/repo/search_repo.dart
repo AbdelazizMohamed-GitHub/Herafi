@@ -1,4 +1,4 @@
-import 'package:elBalad_app/core/app/model/service_provider_model.dart';
+import 'package:elbalad_app/core/app/model/service_provider_model.dart';
 
 abstract class SearchRepo {
   List<ServiceProviderModel> searchHerafi({

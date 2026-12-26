@@ -1,7 +1,6 @@
-import 'package:elBalad_app/core/app/theme/app_theme.dart';
-import 'package:elBalad_app/core/router/app_router.dart';
+import 'package:elbalad_app/core/app/theme/app_theme.dart';
+import 'package:elbalad_app/core/router/app_router.dart';
 import 'package:flutter/material.dart';
-
 
 class ElBaladApp extends StatelessWidget {
   const ElBaladApp({super.key});

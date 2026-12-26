@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:elBalad_app/core/app/utils/app_functions.dart';
-import 'package:elBalad_app/core/app/theme/app_colors.dart';
-import 'package:elBalad_app/core/loading/custom_image_loading.dart';
-import 'package:elBalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:elbalad_app/core/app/theme/app_colors.dart';
+import 'package:elbalad_app/core/loading/custom_image_loading.dart';
+import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
 
 class CustomEditProfileHeaderWidget extends StatefulWidget {
   const CustomEditProfileHeaderWidget({

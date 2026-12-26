@@ -1,10 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:elBalad_app/core/app/failure/app_failure.dart';
+import 'package:elbalad_app/core/app/failure/app_failure.dart';
 
-import 'package:elBalad_app/features/settings/domin/setting_repo.dart';
-import 'package:elBalad_app/features/settings/presention/cubit/account_setting_state.dart';
+import 'package:elbalad_app/features/settings/domin/setting_repo.dart';
+import 'package:elbalad_app/features/settings/presention/cubit/account_setting_state.dart';
 
 class AccountSettingCubit extends Cubit<AccountSettingState> {
   AccountSettingCubit({required this.settingRepo})
