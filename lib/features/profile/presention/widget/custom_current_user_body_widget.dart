@@ -49,7 +49,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
               children: [
                 CustomProviderDataWidget(serviceProvider: state.elBald),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
@@ -68,6 +68,7 @@ class CustomCurrentUserBodyWidget extends StatelessWidget {
                     ],
                   ),
                 ),
+                SizedBox(height: 24,)
               ],
             ),
           );

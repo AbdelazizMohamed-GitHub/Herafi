@@ -62,6 +62,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Row(
                         mainAxisSize: MainAxisSize.min,
@@ -77,7 +78,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${NumberFormat.decimalPattern(Localizations.localeOf(context).toString()).format(provider.rating)} $reviewCountLabel',
-                            style: AppStyles.text14Bold,
+                            style: AppStyles.text12Bold,
                           ),
                         ],
                       ),
@@ -112,24 +113,22 @@ class CustomProviderItemWidget extends StatelessWidget {
                             ],
                           ),
                           Container(
-                            width: 80,
-                            height: 40,
+                            width: 60,
+                            height: 30,
 
                             decoration: BoxDecoration(
                               color: AppColors.primaryColor,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: IconButton(
+                              padding: EdgeInsets.zero,
                               onPressed: () =>
                                   AppFunctions.openUrlFromExternalApplication(
                                     context: context,
                                     url: provider.phoneNumber,
                                     type: ExternalApplicationUrlType.phone,
                                   ),
-                              icon: Icon(
-                                Icons.phone,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
+                              icon: Icon(Icons.phone, color: Colors.white),
                             ),
                           ),
                         ],
