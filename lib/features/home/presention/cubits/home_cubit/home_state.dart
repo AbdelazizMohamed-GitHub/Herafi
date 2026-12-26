@@ -13,8 +13,8 @@ class ChangeCategoryState extends HomeState {
 class GetHomeDataLoading extends HomeState {}
 
 class HomeLoaded extends HomeState {
-  final List<ServiceProviderModel> fanyList;
-  HomeLoaded({required this.fanyList});
+  final List<ServiceProviderModel> providerList;
+  HomeLoaded({required this.providerList});
 }
 
 class HomeError extends HomeState {

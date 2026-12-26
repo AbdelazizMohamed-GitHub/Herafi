@@ -51,10 +51,12 @@ final appRouter = GoRouter(
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
-  path: AppRoutes.sector,
-  builder: (context, state) =>
-      SectorScreen(sector: state.extra as Sector? ?? Sector.elBald),
-),
+      path: AppRoutes.sector,
+      pageBuilder: (context, state) => AppAnimation.buildFadePage(
+        state: state,
+        child: SectorScreen(sector: state.extra as Sector? ?? Sector.elBald),
+      ),
+    ),
     GoRoute(
       path: AppRoutes.search,
       builder: (context, state) {

@@ -9,6 +9,13 @@ class AppImage {
   static const String whatsapp = 'assets/images/whatsapp.svg';
   static const String noInternet = 'assets/images/no_internet.png';
 
+  ////////////////////// sectors
+
+  static const String sectorElBald = 'assets/sectors/fany.webp';
+  static const String sectorDoctor = 'assets/sectors/doctor.webp';
+  static const String sectorTransport = 'assets/sectors/trasport.webp';
+  static const String sectorEngineer = 'assets/sectors/engineer.webp';
+  static const String sectorTeacher = 'assets/sectors/teacher.webp';
   ////////////////////////  Doctor Image
   static const String allDoctor = 'assets/category/doctor/all.svg';
   static const String pharmacy = 'assets/category/doctor/pharmacy.svg';

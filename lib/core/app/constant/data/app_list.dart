@@ -22,27 +22,31 @@ class AppList {
       name: 'فنيين',
       color: Color(0xFFFBE7E7),
       imagePath: AppImage.allFany,
+      coverImage: AppImage.sectorElBald,
     ),
     ServiceCategoryModel(
       name: 'أطباء',
       color: Color(0xFFE8F3F5),
       imagePath: AppImage.allDoctor,
+      coverImage: AppImage.sectorDoctor,
     ),
-
     ServiceCategoryModel(
       name: 'توصيل ونقل',
       color: Color(0xFFE5EEF9),
       imagePath: AppImage.delivery,
-    ),
-    ServiceCategoryModel(
-      name: 'مهندسين',
-      color: Color(0xffEFF6FF),
-      imagePath: AppImage.allEngineer,
+      coverImage: AppImage.sectorTransport,
     ),
     ServiceCategoryModel(
       name: 'معلمين',
       color: Color(0xffEFF6FF),
       imagePath: AppImage.allTeacher,
+      coverImage: AppImage.sectorTeacher,
+    ),
+    ServiceCategoryModel(
+      name: 'مهندسين',
+      color: Color(0xffEFF6FF),
+      imagePath: AppImage.allEngineer,
+      coverImage: AppImage.sectorEngineer,
     ),
   ];
 
@@ -219,7 +223,7 @@ class AppList {
       color: Color(0xffECFDF5),
     ),
     ServiceCategoryModel(
-      name: 'مقل',
+      name: 'نقل',
       imagePath: AppImage.rob3Naql,
       color: Color(0xffEFF6FF),
     ),

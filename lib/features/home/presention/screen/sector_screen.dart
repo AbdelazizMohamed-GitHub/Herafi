@@ -3,6 +3,7 @@ import 'package:elbalad_app/core/router/app_routes.dart';
 import 'package:elbalad_app/core/services/service_locator.dart';
 import 'package:elbalad_app/features/home/presention/cubits/home_cubit/home_cubit.dart';
 import 'package:elbalad_app/features/home/presention/screen/search_screen.dart';
+import 'package:elbalad_app/features/home/presention/widget/custom_back_button.dart';
 import 'package:elbalad_app/features/home/presention/widget/custom_category_list.dart';
 import 'package:elbalad_app/features/home/presention/widget/custom_home_list.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ class SectorScreen extends StatelessWidget {
 
           return Scaffold(
             appBar: AppBar(
+              leading: CustomBackButton(),
               title: Text(AppList.serviceList[sector.index].name),
               actions: [
                 IconButton(

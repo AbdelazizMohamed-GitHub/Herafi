@@ -47,7 +47,7 @@ class CustomHomeList extends StatelessWidget {
           // ...
           final sectorName = AppList.serviceList[sector.index].name;
 
-          if (state.fanyList.isEmpty) {
+          if (state.providerList.isEmpty) {
             return SliverFillRemaining(
               hasScrollBody: false,
               child: Center(
@@ -62,10 +62,12 @@ class CustomHomeList extends StatelessWidget {
           }
 
           return SliverList.separated(
-            itemCount: state.fanyList.length,
+            itemCount: state.providerList.length,
             separatorBuilder: (_, _) => const Divider(thickness: 0.8),
             itemBuilder: (_, index) {
-              return CustomProviderItemWidget(provider: state.fanyList[index]);
+              return CustomProviderItemWidget(
+                provider: state.providerList[index],
+              );
             },
           );
         }
